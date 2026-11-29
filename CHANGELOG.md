@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.1 — 2026-11-28
+
 - Fixed small, medium, and large charm icons to use the item's actual randomly selected classic inventory graphic.
 - Added read-only appraisal details to identified items in character inventory and private-stash hover cards, without requiring bank transfer.
 - Included equipped items in direct character appraisal and identify class-specific skill bonuses that match the selected character.
