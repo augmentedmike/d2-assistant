@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 — 2026-11-28
+
 - Added a Git-ignored local marketing workspace for project pitches, community outreach, and contributor/tester recruitment.
 - Repositioned the README and v0.2.0 release copy around replacing the GoMule/ATMA/character-editor shuffle with one searchable offline workspace.
 - Added an early offline appraisal preview for identified bank items: recognized magic affixes and named unique/set items, observed rolls, and source ranges/percentiles only where their mapping is unambiguous. Unidentified hidden stats remain undisclosed; full affix coverage, base evaluation, and gear suggestions remain planned.
