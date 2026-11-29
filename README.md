@@ -52,14 +52,14 @@ Download the package for your operating system from [GitHub Releases](https://gi
 
 - **macOS:** open the `.dmg`, then move D2 Assistant to Applications. The initial build is unsigned and may require Control-click → Open on first launch.
 - **Windows:** run the `.msi` installer or the `.exe` installer when provided. Windows may show a SmartScreen warning because the release is not code-signed.
-- **Linux:** use the `.AppImage` or `.deb` package. Package support depends on the distribution's WebKitGTK runtime.
+- **Linux:** use the `.AppImage` or `.deb` package. Package support depends on the distribution's WebKitGTK runtime. Releases currently provide x86_64 builds; ARM64 users need an x86_64 compatibility layer such as Parallels Rosetta.
 
 If an installer is missing for your platform, that platform's release build has not completed yet. Download only from this repository's Releases page.
 
 ## First run
 
 1. Launch D2 Assistant.
-2. On **Characters**, choose your Diablo II save folder with **Browse…**. The selection is saved in the app's local settings database on this computer and restored on later launches.
+2. Diablo II does not need to be installed on the computer running D2 Assistant. On **Characters**, choose the folder containing your `.d2s` save files with **Browse…**. The selection is saved in the app's local settings database on this computer and restored on later launches.
 3. Open **Bank** and choose a `.d2x` file only when you intend to back it up, move all its items into the bank, and empty that stash file.
 4. Search and filter the bank, then select items and choose a character and destination.
 5. Check the updated character in game. The app keeps versioned character backups and a verified stash backup.

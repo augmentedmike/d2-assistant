@@ -104,7 +104,9 @@ export default function App() {
       }
     }
     void refreshGameStatus()
-    const interval = window.setInterval(() => void refreshGameStatus(), 1500)
+    // The backend performs an authoritative process check again before every
+    // save write; this interval is only for keeping the read-only UI current.
+    const interval = window.setInterval(() => void refreshGameStatus(), 5000)
     return () => { active = false; window.clearInterval(interval) }
   }, [])
 
@@ -329,8 +331,14 @@ export default function App() {
   }
 
   const chooseSaveDirectory = async () => {
+    setError(null)
     try {
-      const selectedDirectory = await open({ directory: true, multiple: false })
+      const selectedDirectory = await open({
+        directory: true,
+        multiple: false,
+        title: 'Choose Diablo II save folder',
+        defaultPath: saveDir || undefined,
+      })
       if (typeof selectedDirectory === 'string') setSaveDir(selectedDirectory)
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))

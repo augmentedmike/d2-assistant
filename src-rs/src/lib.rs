@@ -109,9 +109,17 @@ fn now_secs() -> Result<i64, String> {
 /// locked for all saves while a game process is present.
 fn diablo_process_running() -> Result<bool, String> {
     #[cfg(target_os = "windows")]
-    let output = Command::new("tasklist")
-        .args(["/FO", "CSV", "/NH"])
-        .output();
+    let output = {
+        use std::os::windows::process::CommandExt;
+
+        // The app is a GUI process. Without CREATE_NO_WINDOW, every status
+        // refresh can flash a console window over the app on Windows.
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        Command::new("tasklist")
+            .creation_flags(CREATE_NO_WINDOW)
+            .args(["/FO", "CSV", "/NH"])
+            .output()
+    };
     #[cfg(not(target_os = "windows"))]
     let output = Command::new("ps").args(["-axo", "comm=,args="]).output();
 
