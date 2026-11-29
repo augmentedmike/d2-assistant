@@ -9,13 +9,13 @@ The repository release command updates the application version, records the rele
 3. Preview the next stable semantic version:
 
    ```sh
-   bun run release -- 0.2.0 --dry-run
+   bun run release -- 0.3.0 --dry-run
    ```
 
 4. When ready to publish, run:
 
    ```sh
-   bun run release -- 0.2.0
+   bun run release -- 0.3.0
    ```
 
 The command refuses a non-main branch, dirty worktree, stale `main`, mismatched app versions, missing release notes, or a version tag that already exists. It updates `package.json`, the Tauri config, Cargo metadata, and the changelog; runs frontend build/tests, Rust formatting/Clippy/tests, and the duplication/complexity reports; commits the version bump; creates an annotated `vX.Y.Z` tag; then atomically pushes `main` and the tag to `origin`.

@@ -92,6 +92,40 @@ export interface BankItem {
   transferred_to: string | null
 }
 
+export interface AppraisedProperty {
+  stat: string
+  value: number
+  minimum: number | null
+  maximum: number | null
+  percentile: number | null
+  range_status: string
+}
+
+export interface AppraisalAffix {
+  id: number
+  kind: string
+  name: string
+  level: number | null
+  max_level: number | null
+  required_level: number | null
+  group: number | null
+  item_types: string[]
+  properties: { code: string; parameter: number | null; minimum: number | null; maximum: number | null }[]
+}
+
+export interface ItemAppraisal {
+  code: string
+  base_item: string
+  item_type: string
+  item_level: number
+  quality: string
+  identified: boolean
+  runeword: boolean
+  named_item: { id: number; name: string; base_code: string; required_level: number | null; properties: AppraisalAffix['properties'] } | null
+  affixes: AppraisalAffix[]
+  properties: AppraisedProperty[]
+}
+
 export interface BankImportResult {
   items: BankItem[]
   backup_path: string | null
@@ -212,6 +246,10 @@ export async function bankAddItem(item: NewBankItem): Promise<BankItem> {
 
 export async function bankGetItems(): Promise<BankItem[]> {
   return await invoke<BankItem[]>('bank_get_items')
+}
+
+export async function bankAppraiseItem(id: number): Promise<ItemAppraisal> {
+  return await invoke<ItemAppraisal>('bank_appraise_item', { id })
 }
 
 export async function bankFindDuplicates(): Promise<BankDuplicateGroup[]> {

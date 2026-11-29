@@ -69,6 +69,7 @@ D2 Assistant is a local desktop item bank and transfer helper for offline charac
 ## Current editor — skills and attributes
 
 - Show the seven classic LoD skill trees with current hard-point levels, skill requirements, and prerequisites.
+- Show each skill's locally bundled classic in-game description, current-rank and next-rank formula-backed effects, and allocation details in a hover/focus popover. Calculations must use shipped classic table data, show hard-point assumptions, and leave unsupported formulas uncalculated rather than guessing.
 - Display the corresponding original classic skill icon for each skill, bundled locally with source and rights attribution.
 - Let players edit and respec skill levels using only unspent plus already allocated skill points. Never increase the character's earned point total.
 - Let players edit and respec strength, dexterity, vitality, and energy using only unspent plus already allocated stat points, while preserving class starting values and the earned total.
@@ -79,6 +80,11 @@ D2 Assistant is a local desktop item bank and transfer helper for offline charac
 ## Next version — character editing
 
 - Add saved build plans that compare skill/stat targets with the character's current allocations and the items/runes in the local bank.
+- Add post-identification item appraisal. Decode an item's base, quality, affix IDs, and rolled properties; show applicable per-property minimum/maximum values and a percentile when the roll has a well-defined linear range. Identify special named items and valid runeword bases under the selected LoD ruleset.
+- Item appraisal and gear suggestions must be deterministic and entirely local, backed by versioned data shipped with the app. No model/LLM calls, network lookup, or remote inference may be required at runtime.
+- Add build-aware gear suggestions using a loaded character's class, level, hard skill allocations, base attributes, equipped items, and selected or inferred build plan. Rank identified items in the character and bank as upgrades, situational alternatives, or poor matches, and explain each result using the build's skill/attribute targets and relevant thresholds.
+- Keep build advice distinct from game facts: show the selected build profile and confidence, allow the user to choose or correct the archetype when skill allocations are ambiguous, and never imply there is one mandatory gear setup for a given stat distribution.
+- Source and version the classic LoD item tables used for base eligibility, affixes, properties, unique/set items, and runewords. Validate each table against the supported game version before using it for appraisal; do not silently substitute D2R/Reign data.
 - Keep original Diablo II + LoD as the supported baseline. Any D2R save support must be a separately versioned, opt-in capability with its own validation.
 
 Community proposals may extend the supported game matrix. D2R work must use its own version-specific parser and fixtures. Battle.net duplicate analysis, if pursued, must remain a local utility unless a supported data source is established; it must not claim to authenticate ownership or prevent server-side duplication.

@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { open } from '@tauri-apps/plugin-dialog'
 import Runewords from './Runewords'
 import CharacterBuildEditor from './CharacterBuildEditor'
+import BankItemAppraisal from './BankItemAppraisal'
 import CharacterStorageGrid from './CharacterStorageGrid'
 import AffixFilter from './AffixFilter'
 import { classicItemIcon } from './itemIcons'
@@ -1207,6 +1208,8 @@ export default function App() {
                       <div className="min-w-0">
                       </div>
                     </dl>}
+
+                    {item.has_item_data && <BankItemAppraisal itemId={item.id} />}
 
                     <footer className="mt-3 flex items-center justify-between gap-2 border-t border-neutral-800 pt-3">
                       <span className="truncate text-[11px] text-gray-500" title={item.transferred_to || formatWhen(item.banked_at)}>{item.transferred_to ? `Moved to ${item.transferred_to}` : item.has_item_data ? `Banked ${formatWhen(item.banked_at)}` : 'No game data'}</span>

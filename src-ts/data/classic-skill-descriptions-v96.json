@@ -1,0 +1,842 @@
+{
+  "6": {
+    "short": "creates a magical arrow",
+    "description": "creates a magical arrow or bolt that does extra damage"
+  },
+  "7": {
+    "short": "enchants arrows with flame",
+    "description": "magically enhances your arrows or bolts with fire"
+  },
+  "8": {
+    "short": "illuminates and weakens nearby monsters",
+    "description": "illuminates nearby enemies making them easier to hit for you and your party"
+  },
+  "9": {
+    "short": "passive - chance of doing double damage",
+    "description": "passive - your attacks have a chance to do double damage"
+  },
+  "10": {
+    "short": "rapid attacks with a thrusting weapon",
+    "description": "attacks with a series of rapid thrusts using a javelin or spear class weapon"
+  },
+  "11": {
+    "short": "enchants arrows to slow targets",
+    "description": "magically enhances your arrows or bolts by adding cold damage and a slowing effect cold arrows only do half of their regular damage"
+  },
+  "12": {
+    "short": "fires multiple arrows",
+    "description": "magically splits one arrow or bolt into many"
+  },
+  "13": {
+    "short": "passive - dodges melee attacks",
+    "description": "passive - you have a chance to dodge a melee attack when attacking or standing still"
+  },
+  "14": {
+    "short": "adds lightning damage",
+    "description": "adds lightning damage to attacks with javelin and spear class weapons"
+  },
+  "15": {
+    "short": "adds poison damage",
+    "description": "magically enhances your javelin to leave a trail of poison clouds"
+  },
+  "16": {
+    "short": "enchant arrows to explode",
+    "description": "enchants an arrow or bolt that explodes on contact, damaging all nearby enemies"
+  },
+  "17": {
+    "short": "slows ranged attacks of enemies",
+    "description": "illuminates nearby enemies and slows their ranged attacks"
+  },
+  "18": {
+    "short": "passive - dodges missiles",
+    "description": "passive - you have a chance to dodge enemy missiles when attacking or standing still"
+  },
+  "19": {
+    "short": "increases damage but degrades weapon",
+    "description": "increases attack damage but rapidly degrades the weapon"
+  },
+  "20": {
+    "short": "changes a thrown javelin into lightning",
+    "description": "magically converts your javelin into a bolt of lightning"
+  },
+  "21": {
+    "short": "enchants arrows to freeze enemies",
+    "description": "magically enhances your arrow or bolt to freeze your enemies"
+  },
+  "22": {
+    "short": "enchants arrows to seek enemies",
+    "description": "enhances your arrows and bolts to track your target or seek one of its own always hits"
+  },
+  "23": {
+    "short": "passive - increases attack rating",
+    "description": "passive - increases your attack rating"
+  },
+  "24": {
+    "short": "enchants thrusting weapons with charged bolts",
+    "description": "adds lightning damage to javelin and spear class weapons and releases charged bolts upon impact"
+  },
+  "25": {
+    "short": "enchants javelins with poison explosions",
+    "description": "magically enhances your javelin to release expanding clouds of poison upon impact"
+  },
+  "26": {
+    "short": "enchants arrows to strike multiple targets",
+    "description": "magically splits one arrow into several that target multiple nearby enemies"
+  },
+  "27": {
+    "short": "enchants arrows to burn enemies",
+    "description": "enhances arrows or bolts to cause severe fire damage and creates a pyre upon impact"
+  },
+  "28": {
+    "short": "creates a duplicate of yourself",
+    "description": "creates a duplicate of yourself that draws fire from enemies"
+  },
+  "29": {
+    "short": "passive - dodges when moving",
+    "description": "passive - you have a chance to dodge a melee or missile attack when walking or running"
+  },
+  "30": {
+    "short": "attacks all adjacent targets",
+    "description": "attacks all adjacent targets"
+  },
+  "31": {
+    "short": "enchants arrows to freeze multiple monsters",
+    "description": "magically enhances an arrow or bolt to freeze entire groups of monsters"
+  },
+  "32": {
+    "short": "summons a powerful Valkyrie ally",
+    "description": "summons a powerful Valkyrie ally"
+  },
+  "33": {
+    "short": "passive - missiles may continue through enemies",
+    "description": "passive - your missiles have a chance to pass through enemies that they hit"
+  },
+  "34": {
+    "short": "enchants thrusting weapons with chain lightning",
+    "description": "adds lightning damage to javelin and spear class weapons and releases chain lightning upon impact"
+  },
+  "35": {
+    "short": "a lightning bolt that splits on impact",
+    "description": "changes a thrown javelin into a powerful bolt of lightning that splits on impact"
+  },
+  "36": {
+    "short": "creates a missile of flame",
+    "description": "creates a magical flaming missile"
+  },
+  "37": {
+    "short": "passive - increases mana recovery rate",
+    "description": "passive - increases the rate at which you recover mana"
+  },
+  "38": {
+    "short": "creates multiple deadly sparks",
+    "description": "creates multiple, randomly directed bolts of electrical energy"
+  },
+  "39": {
+    "short": "creates a shard of ice that slows enemies",
+    "description": "creates a magical bolt of ice that damages and slows your enemies"
+  },
+  "40": {
+    "short": "improves defense and freezes attacker",
+    "description": "increases your defense rating and freezes enemies that hit you"
+  },
+  "41": {
+    "short": "creates a jet of flame",
+    "description": "creates a continuous jet of flame to scorch your enemies"
+  },
+  "42": {
+    "short": "creates a field of deadly sparks",
+    "description": "creates an electrical field that reduces life of all nearby enemies"
+  },
+  "43": {
+    "short": "moves objects with your mind",
+    "description": "uses the power of your mind to pick up items, use objects, and knock back enemies"
+  },
+  "44": {
+    "short": "creates a freezing ring",
+    "description": "creates an expanding ring of ice that damages and slows all nearby enemies"
+  },
+  "45": {
+    "short": "creates an ice bolt that freezes enemies",
+    "description": "creates a magical sphere of ice that damages and freezes your enemy"
+  },
+  "46": {
+    "short": "creates fire in your wake",
+    "description": "creates a wall of fire in your wake to scorch your enemies"
+  },
+  "47": {
+    "short": "creates an explosive sphere of fire",
+    "description": "creates an explosive sphere of fiery death to engulf your enemies"
+  },
+  "48": {
+    "short": "creates an electrically charged ring",
+    "description": "creates an expanding ring of lightning to shock nearby enemies"
+  },
+  "49": {
+    "short": "creates a bolt of lightning",
+    "description": "creates a powerful lightning bolt to lay waste to your enemies"
+  },
+  "50": {
+    "short": "freezes and damages attackers",
+    "description": "increases your defense rating freezes and damages enemies that hit you"
+  },
+  "51": {
+    "short": "creates a wall of flame",
+    "description": "creates a wall of flame that blocks or burns your enemies"
+  },
+  "52": {
+    "short": "enchants melee or ranged weapons with fire",
+    "description": "enchants equipped weapon of targeted character or minion adds fire damage to melee weapons adds one-third fire damage to ranged weapons"
+  },
+  "53": {
+    "short": "creates a bolt of lightning that arcs",
+    "description": "creates a bolt of lightning that arcs through several targets"
+  },
+  "54": {
+    "short": "instantly moves to destination",
+    "description": "instantly moves to a destination within your line of sight"
+  },
+  "55": {
+    "short": "creates a freezing comet of ice",
+    "description": "creates a magical ice comet that freezes or kills nearby enemies"
+  },
+  "56": {
+    "short": "summons a meteor from the heavens",
+    "description": "summons a meteor from the heavens to crush and incinerate your enemies"
+  },
+  "57": {
+    "short": "summons a powerful tempest",
+    "description": "summons a deadly thunderstorm that strikes your enemies with bolts of lightning"
+  },
+  "58": {
+    "short": "uses your mana as a shield",
+    "description": "creates a magical shield that consumes mana instead of health when you take damage"
+  },
+  "59": {
+    "short": "summons a massive ice storm",
+    "description": "summons massive shards of ice to destroy your enemies"
+  },
+  "60": {
+    "short": "retaliates against ranged attackers",
+    "description": "increases defense and discharges an ice bolt in retaliation against ranged attackers"
+  },
+  "61": {
+    "short": "passive - increases fire damage",
+    "description": "passive - increases all damage caused by your fire spells"
+  },
+  "62": {
+    "short": "summons multi-headed fire beast",
+    "description": "summons a multi-headed beast of flame to reduce your enemies to ashes"
+  },
+  "63": {
+    "short": "passive - increases lightning damage",
+    "description": "passive - increases all damage caused by your lightning spells"
+  },
+  "64": {
+    "short": "creates a globe of frozen death",
+    "description": "creates a magical globe that sprays a torrent of ice bolts to lay waste to your enemies"
+  },
+  "65": {
+    "short": "passive - cold attacks become piercing",
+    "description": "passive - increases the damage of your cold attacks by piercing enemies' resistances to cold"
+  },
+  "66": {
+    "short": "curse - amplifies damage taken by enemies",
+    "description": "curses a group of enemies, increasing the non-magic damage they receive"
+  },
+  "67": {
+    "short": "fires barbed teeth",
+    "description": "fires a barrage of summoned barbed teeth"
+  },
+  "68": {
+    "short": "creates a damage absorbing bone shell",
+    "description": "creates an orbiting shield of bone that absorbs melee damage"
+  },
+  "69": {
+    "short": "passive - better skeletons and revived creatures",
+    "description": "passive - increases life and damage of raised skeletons and revived creatures"
+  },
+  "70": {
+    "short": "reanimate skeletal warrior from target corpse",
+    "description": "cast on the corpse of a slain monster, this raises a skeleton warrior that fights for you"
+  },
+  "71": {
+    "short": "curse - reduces vision of monsters",
+    "description": "curses a group of monsters, reducing their vision radius"
+  },
+  "72": {
+    "short": "curse - reduces damage done by enemies",
+    "description": "curses a group of enemies, reducing the amount of damage they inflict"
+  },
+  "73": {
+    "short": "next dagger attack poisons target",
+    "description": "adds poison to your dagger attacks"
+  },
+  "74": {
+    "short": "turns a corpse into a bomb",
+    "description": "cast on the corpse of a slain monster, it explodes, damaging nearby enemies"
+  },
+  "75": {
+    "short": "creates a golem to fight for you",
+    "description": "creates a golem from the earth to fight by your side"
+  },
+  "76": {
+    "short": "curse - enemies damage themselves",
+    "description": "curses a group of enemies, causing them to damage themselves when damaging others"
+  },
+  "77": {
+    "short": "curse - monsters run away in fear",
+    "description": "curses a group of monsters, causing them to flee in terror"
+  },
+  "78": {
+    "short": "creates an impassable barrier",
+    "description": "creates an impassable barrier of bone and debris"
+  },
+  "79": {
+    "short": "Enhances Speed and Life of Golems",
+    "description": "Enhances Speed and Life of all your Golems"
+  },
+  "80": {
+    "short": "reanimate skeletal mage from target corpse",
+    "description": "cast on the corpse of a slain monster, this raises a skeleton mage that fights for you"
+  },
+  "81": {
+    "short": "curse - monster attacks random targets",
+    "description": "curses a monster to force it to attack random targets"
+  },
+  "82": {
+    "short": "curse - enemies return life to attacker",
+    "description": "curses a group of monsters so that damaging them gives the attacker life"
+  },
+  "83": {
+    "short": "turns a corpse into a poison gas bomb",
+    "description": "cast on the corpse of a slain monster, toxic gas is released that poisons nearby monsters"
+  },
+  "84": {
+    "short": "summons a deadly spike of bone",
+    "description": "summons a deadly spike of bone to impale your enemies"
+  },
+  "85": {
+    "short": "a golem that shares life and damage",
+    "description": "creates a golem that shares with you the life it steals and damage it receives"
+  },
+  "86": {
+    "short": "curse - monster becomes universal target",
+    "description": "curses a monster to become the target of all nearby monsters this curse may not be overridden by another curse"
+  },
+  "87": {
+    "short": "curse - greatly slows and weakens enemies",
+    "description": "curses a group of enemies to make them slow, weak and take amplified damage"
+  },
+  "88": {
+    "short": "creates a barrier of bone around target",
+    "description": "creates a barrier of fossilized bone around your target"
+  },
+  "89": {
+    "short": "passive - summoned monsters gain resistances",
+    "description": "passive - increases the resistances of all summoned creatures"
+  },
+  "90": {
+    "short": "creates a golem from an item",
+    "description": "transforms a metallic item into a golem that gains the properties of the item"
+  },
+  "91": {
+    "short": "curse - lowers enemies resistance to magic",
+    "description": "curses an enemy to take more damage from all magical attacks lowers resistances of monsters lowers maximum resistances of hostile players"
+  },
+  "92": {
+    "short": "emits an expanding ring of poison",
+    "description": "emits an expanding ring of concentrated poison"
+  },
+  "93": {
+    "short": "releases an undead specter",
+    "description": "releases a spirit of the restless undead that tracks its target or finds one of its own"
+  },
+  "94": {
+    "short": "creates a golem of fire",
+    "description": "creates a golem that converts the damage it receives from fire into life"
+  },
+  "95": {
+    "short": "raises a monster to fight for you",
+    "description": "returns a monster to life to fight by your side"
+  },
+  "96": {
+    "short": "increased accuracy and damage",
+    "description": "increased accuracy and damage at the cost of life"
+  },
+  "97": {
+    "short": "shield bash",
+    "description": "temporarily stun your enemy by bashing it with your shield"
+  },
+  "98": {
+    "short": "aura - increases damage",
+    "description": "when active, aura increases the damage done by you and your party"
+  },
+  "99": {
+    "short": "aura - regenerates life",
+    "description": "when active, aura slowly regenerates the life of you and your party"
+  },
+  "100": {
+    "short": "aura - protects against fire damage",
+    "description": "when active, aura decreases fire damage done to you and your party"
+  },
+  "101": {
+    "short": "divine energy that damages undead",
+    "description": "a bolt of divine energy that damages undead enemies or heals allies"
+  },
+  "102": {
+    "short": "aura - flames damage nearby enemies",
+    "description": "when active, aura damages nearby enemies with heavenly flames"
+  },
+  "103": {
+    "short": "aura - reflects damage back at enemies",
+    "description": "when active, aura reflects damage done to you back at your attacker"
+  },
+  "104": {
+    "short": "aura - increases defense",
+    "description": "when active, aura increases the defense rating of you and your party"
+  },
+  "105": {
+    "short": "aura - protects against cold damage",
+    "description": "when active, aura decreases cold damage done to you and your party"
+  },
+  "106": {
+    "short": "attacks multiple adjacent enemies",
+    "description": "allows you to attack multiple adjacent enemies with a single attack"
+  },
+  "107": {
+    "short": "charge and attack target",
+    "description": "charge into battle and attack an enemy"
+  },
+  "108": {
+    "short": "aura - increases your attack rating",
+    "description": "when active, aura increases the attack rating for you and your party"
+  },
+  "109": {
+    "short": "aura - reduces poison and curse duration",
+    "description": "when active, aura reduces the length of time you and your party will remain poisoned or cursed"
+  },
+  "110": {
+    "short": "aura - protects against lightning damage",
+    "description": "when active, aura decreases lightning damage done to you and your party"
+  },
+  "111": {
+    "short": "attacks add elemental damage",
+    "description": "fire, lightning and cold damage are added to each successful attack"
+  },
+  "112": {
+    "short": "summon a spiraling magic hammer",
+    "description": "summons an ethereal hammer that spirals outwards damaging enemies it hits 150 Percent Damage to Undead"
+  },
+  "113": {
+    "short": "aura - increases your attack ability",
+    "description": "when active, aura increases the damage and decreases the chance that the attack will be interrupted for you and your party "
+  },
+  "114": {
+    "short": "aura - freezes nearby monsters",
+    "description": "when active, aura freezes nearby monsters"
+  },
+  "115": {
+    "short": "aura - increases speed and stamina recovery",
+    "description": "when active, aura increases stamina recovery rate, maximum stamina and movement speed for you and your party"
+  },
+  "116": {
+    "short": "Change allegiance of monsters",
+    "description": "converts monsters to fight against other foul demons and beasts"
+  },
+  "117": {
+    "short": "enhances your shield",
+    "description": "enhances your shield with divine power"
+  },
+  "118": {
+    "short": "aura - lightning damages nearby enemies",
+    "description": "when active, aura causes pulses of electricity to damage nearby enemies adds lightning damage to your attack"
+  },
+  "119": {
+    "short": "aura - repels and damages undead",
+    "description": "when active, aura damages the undead and knocks them back"
+  },
+  "120": {
+    "short": "aura - increases mana recovery",
+    "description": "when active, aura increases mana recovery for you and your party"
+  },
+  "121": {
+    "short": "target is banished",
+    "description": "lightning strikes your target as holy bolts seek out nearby enemies"
+  },
+  "122": {
+    "short": "aura - increases attack speed and damage",
+    "description": "when active, aura increases damage, attack speed, and attack rating for you and your party"
+  },
+  "123": {
+    "short": "aura - weakens enemies",
+    "description": "when active, aura reduces the defenses and resistances of nearby enemies"
+  },
+  "124": {
+    "short": "aura - redeems the dead for mana and life",
+    "description": "when active, aura attempts to redeem the souls of slain enemies to give you life and mana"
+  },
+  "125": {
+    "short": "aura - protects against elemental damage",
+    "description": "when active, aura decreases fire, cold and lightning damage done to you and your party"
+  },
+  "126": {
+    "short": "powerful blow that increases damage",
+    "description": "powerful blow that increases the damage done to enemies and knocks them back"
+  },
+  "127": {
+    "short": "passive - improves sword fighting skill",
+    "description": "passive - improves sword fighting skill"
+  },
+  "128": {
+    "short": "passive - improves axe fighting skill",
+    "description": "passive - improves axe fighting skill"
+  },
+  "129": {
+    "short": "passive - improves mace fighting skill",
+    "description": "passive - improves mace fighting skill"
+  },
+  "130": {
+    "short": "frightens nearby monsters",
+    "description": "sends nearby monsters scrambling away in fear"
+  },
+  "131": {
+    "short": "targets corpses to find potions",
+    "description": "use on the corpse of a slain monster for a chance to find a potion"
+  },
+  "132": {
+    "short": "jumps over obstacles",
+    "description": "leaps away from danger or into the fray"
+  },
+  "133": {
+    "short": "swings two weapons at once",
+    "description": "when two weapons are equipped attacks two targets if possible, or one target twice"
+  },
+  "134": {
+    "short": "passive - improves pole arm skill",
+    "description": "passive - improves pole arm skill"
+  },
+  "135": {
+    "short": "passive - improves thrown weapon skill",
+    "description": "passive - improves thrown weapon skill"
+  },
+  "136": {
+    "short": "passive - improves spear fighting skill",
+    "description": "passive - improves spear fighting skill"
+  },
+  "137": {
+    "short": "causes a monster to attack",
+    "description": "enrages a monster into relentlessly attacking"
+  },
+  "138": {
+    "short": "alerts party and improves defense",
+    "description": "warns of impending danger and improves the defense rating of you and your party"
+  },
+  "139": {
+    "short": "stuns your target",
+    "description": "stuns your target for a short time and increases your attack rating"
+  },
+  "140": {
+    "short": "throw two weapons at once",
+    "description": "allows you to throw two different throwing weapons at the same time"
+  },
+  "141": {
+    "short": "passive - increases stamina",
+    "description": "passive - increases your stamina"
+  },
+  "142": {
+    "short": "targets corpses to find items",
+    "description": "use on the corpse of a slain monster to find hidden treasures"
+  },
+  "143": {
+    "short": "leaps and attacks target enemy",
+    "description": "leaps to and attacks target enemy in one swift assault"
+  },
+  "144": {
+    "short": "attack that is not interruptible",
+    "description": "attack that is not interruptible and improves attack and defense rating"
+  },
+  "145": {
+    "short": "passive - improves defense rating",
+    "description": "passive - improves defense rating"
+  },
+  "146": {
+    "short": "reduces enemy effectiveness",
+    "description": "fearsome cry that decreases enemies' defense rating and damage"
+  },
+  "147": {
+    "short": "successful double swing hit increases speed",
+    "description": "allows you to swing two weapons at once each successful attack increases your overall speed requires you to equip two weapons"
+  },
+  "148": {
+    "short": "passive - increases walk and run speed",
+    "description": "passive - increases walk and run speed"
+  },
+  "149": {
+    "short": "improves life, mana and stamina of party",
+    "description": "improves the maximum mana, life and stamina of you and your party"
+  },
+  "150": {
+    "short": "creates a frightening totem",
+    "description": "use on the corpse of a slain monster to create a frightening totem that causes nearby monsters to flee"
+  },
+  "151": {
+    "short": "whirling dance of death",
+    "description": "a whirling dance of death that cuts a path through the legions of your enemies"
+  },
+  "152": {
+    "short": "powerful but reckless attack",
+    "description": "a powerful but reckless attack that increases damage and attack rating but decreases defense rating"
+  },
+  "153": {
+    "short": "passive - increases natural resistances",
+    "description": "passive - increases natural resistances to elemental and poison damage"
+  },
+  "154": {
+    "short": "injures and stuns nearby enemies",
+    "description": "injures and stuns all nearby enemies"
+  },
+  "155": {
+    "short": "increases skill levels",
+    "description": "increases all current skill levels for you and your party"
+  },
+  "221": {
+    "short": "summon ravens",
+    "description": "summon ravens to peck out the eyes of your enemies"
+  },
+  "222": {
+    "short": "transform into a werewolf",
+    "description": "transform into a werewolf"
+  },
+  "223": {
+    "short": "transform into a werewolf",
+    "description": "transform into a werewolf"
+  },
+  "224": {
+    "short": "passive - improves shape-shifting ability",
+    "description": "passive - improves duration and life when in werewolf or werebear form"
+  },
+  "225": {
+    "short": "unleash fiery chaos",
+    "description": "unleash fiery chaos to burn your enemies"
+  },
+  "226": {
+    "short": "summon the spirit of the oak",
+    "description": "summon a spirit pet that increases life for you and your party"
+  },
+  "227": {
+    "short": "summon a wolf",
+    "description": "summon a wolf with teleporting ability to fight by your side"
+  },
+  "228": {
+    "short": "transform into a werebear",
+    "description": "transform into a werebear"
+  },
+  "229": {
+    "short": "launch a molten boulder",
+    "description": "launch a boulder of flaming hot magma that knocks back your enemies"
+  },
+  "230": {
+    "short": "shoot a jet of ice",
+    "description": "blast a continuous jet of ice to burn your enemies with frost"
+  },
+  "231": {
+    "short": "summon corpse eating vine",
+    "description": "summon a vine that eats corpses and replenishes your life"
+  },
+  "232": {
+    "short": "life-stealing rage attack - werewolf form",
+    "description": "when in werewolf form, go into a frenzied rage to steal increasing amounts of life from your enemies with successive hits"
+  },
+  "233": {
+    "short": "maul your enemies - werebear form",
+    "description": "when in werebear form, maul your enemies for increasing extra damage with successive hits"
+  },
+  "234": {
+    "short": "open the earth to burn enemies",
+    "description": "open volcanic vents below your enemies, burning them to a crisp"
+  },
+  "235": {
+    "short": "shield from elemental damage",
+    "description": "shield yourself from damage caused by fire, cold, and lightning"
+  },
+  "236": {
+    "short": "summon a wolverine spirit",
+    "description": "summon a spirit pet that adds to the damage and attack rating of you and your party"
+  },
+  "237": {
+    "short": "summon an enraged wolf",
+    "description": "summon a wolf that becomes enraged, eating corpses to increase damage it does to enemies"
+  },
+  "238": {
+    "short": "bite causes disease - werewolf form",
+    "description": "when in werewolf form, bite your enemies to inflict them with disease that spreads to other monsters"
+  },
+  "239": {
+    "short": "fiery, mauling attack",
+    "description": "when in werewolf or werebear form, maul your enemies with a fiery claw attack"
+  },
+  "240": {
+    "short": "release several small whirlwinds",
+    "description": "release several small whirlwinds that cut a path through your enemies"
+  },
+  "241": {
+    "short": "summon corpse eating vine",
+    "description": "summon a vine that eats corpses and replenishes your mana"
+  },
+  "242": {
+    "short": "life-and-mana-stealing bite",
+    "description": "when in werewolf or werebear form, bite your enemies to gain life and mana"
+  },
+  "243": {
+    "short": "create shock waves - werebear form",
+    "description": "when in werebear form, stomp to create a shock wave that stuns nearby enemies"
+  },
+  "244": {
+    "short": "create a volcano",
+    "description": "summon forth a volcano to rain death and destruction over your enemies"
+  },
+  "245": {
+    "short": "create a tornado",
+    "description": "create a funnel of wind and debris to blast your enemies"
+  },
+  "246": {
+    "short": "summon a spirit pet of thorns",
+    "description": "summon spirit pet that reflects damage taken by you and your party back at your enemies"
+  },
+  "247": {
+    "short": "summon a grizzly bear",
+    "description": "summon a ferocious grizzly bear"
+  },
+  "248": {
+    "short": "multiple attacks - werewolf Form",
+    "description": "when in werewolf form, attack either multiple adjacent targets or one target multiple times"
+  },
+  "249": {
+    "short": "rain fire on your enemies",
+    "description": "create a meteor shower to rain fiery destruction on nearby enemies"
+  },
+  "250": {
+    "short": "create a massive wind storm",
+    "description": "create a massive storm of wind and debris to pound your enemies to bits"
+  },
+  "251": {
+    "short": "throw a fire bomb",
+    "description": "throw a fire bomb to blast your enemies to bits"
+  },
+  "252": {
+    "short": "passive - improves claw-class weapons ability",
+    "description": "passive - improves your skill with claw-class weapons"
+  },
+  "253": {
+    "short": "a mind blast to crush your enemies",
+    "description": "use the power of your mind to create a psychic blast to crush and knock back your enemies"
+  },
+  "254": {
+    "short": "increases damage of finishing moves\n\nCharge-up Skill",
+    "description": "Charge-up Skill consecutive hits add damage bonuses to finishing moves must use a dragon finishing move or normal attack to release charges"
+  },
+  "255": {
+    "short": "kick your enemies\n\nFinishing Move",
+    "description": "Finishing Move kick your enemies out of your way adds charged-up bonuses to the kick"
+  },
+  "256": {
+    "short": "throw a web of lightning",
+    "description": "throw a web of lightning to shock your enemies"
+  },
+  "257": {
+    "short": "set a spinning blade",
+    "description": "set a spinning blade to patrol between you and target point"
+  },
+  "258": {
+    "short": "increases attack and movement speed",
+    "description": "increases attack and movement speed for a period of time"
+  },
+  "259": {
+    "short": "adds fire damage to finishing moves\n\nCharge-up Skill",
+    "description": "Charge-up Skill consecutive hits add fire damage to finishing moves can only be used with claw-class weapons must use a dragon finishing move or normal attack to release charges"
+  },
+  "260": {
+    "short": "double claw attack\n\nFinishing Move",
+    "description": "Finishing Move slice and dice your enemies with your dual claw-class weapons adds charged-up bonuses to both claw attacks"
+  },
+  "261": {
+    "short": "a trap that emits charged bolts",
+    "description": "a trap that emits charged bolts at enemies that pass near"
+  },
+  "262": {
+    "short": "a trap that emits waves of fire",
+    "description": "a trap that emits waves of fire"
+  },
+  "263": {
+    "short": "passive - block with two claw-class weapons",
+    "description": "passive - chance to block when you are using dual claw-class weapons"
+  },
+  "264": {
+    "short": "blind your enemies",
+    "description": "cast a shadow to blind nearby enemies lowering their defenses for a period of time"
+  },
+  "265": {
+    "short": "adds life and mana stealing to finishing moves\n\nCharge-up Skill",
+    "description": "Charge-up Skill consecutive hits add life and mana stealing to finishing moves must use a dragon finishing move or normal attack to release charges"
+  },
+  "266": {
+    "short": "throw spinning blades",
+    "description": "throw spinning blades to slice up your enemies"
+  },
+  "267": {
+    "short": "temporary resist all",
+    "description": "raise all resistances and resist curses for a period of time"
+  },
+  "268": {
+    "short": "summon a shadow of yourself",
+    "description": "summon a shadow of yourself that mimics your skills and fights by your side"
+  },
+  "269": {
+    "short": "adds lightning damage to finishing moves\n \nCharge-up Skill",
+    "description": "Charge-up Skill consecutive hits add lightning damage to finishing moves can only be used with claw-class weapons must use a dragon finishing move or normal attack to release charges"
+  },
+  "270": {
+    "short": "explosive kick\n\nFinishing Move",
+    "description": "Finishing Move knock back your enemies with an explosive kick adds charged-up bonuses to the kick"
+  },
+  "271": {
+    "short": "a trap that emits lightning",
+    "description": "a trap that shoots lightning to scorch passing enemies"
+  },
+  "272": {
+    "short": "trap that sprays fire",
+    "description": "trap that sprays fire at passing enemies"
+  },
+  "273": {
+    "short": "compelling psionic blast",
+    "description": "using the power of your mind stun a group of enemies and convert the feeble-minded"
+  },
+  "274": {
+    "short": "adds cold damage to finishing moves\n\nCharge-up Skill",
+    "description": "Charge-up Skill consecutive hits add cold damage to finishing moves can only be used with claw-class weapons must use a dragon finishing move or normal attack to release charges"
+  },
+  "275": {
+    "short": "teleport and kick enemies\n\nFinishing Move",
+    "description": "Finishing Move teleport to your enemies and destroy them with a kick adds charged-up bonuses to the kick"
+  },
+  "276": {
+    "short": "trap that explodes nearby corpses",
+    "description": "trap that shoots lightning at your enemies or explodes nearby corpses laying waste to more enemies"
+  },
+  "277": {
+    "short": "spinning blades of defense",
+    "description": "spinning blades slice enemies who stray too close"
+  },
+  "278": {
+    "short": "poison your weapon",
+    "description": "add poison damage to your weapons"
+  },
+  "279": {
+    "short": "summon your shadow",
+    "description": "summon a powerful shadow of yourself to fight by your side"
+  },
+  "280": {
+    "short": "adds elemental novas to finishing moves\n\nCharge-up Skill",
+    "description": "Charge-up Skill adds elemental novas to finishing moves must use a dragon finishing move or normal attack to release charges"
+  }
+}

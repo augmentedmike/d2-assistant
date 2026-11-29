@@ -2,7 +2,14 @@
 
 ## Unreleased
 
+- Added a Git-ignored local marketing workspace for project pitches, community outreach, and contributor/tester recruitment.
 - Repositioned the README and v0.2.0 release copy around replacing the GoMule/ATMA/character-editor shuffle with one searchable offline workspace.
+- Added an early offline appraisal preview for identified bank items: recognized magic affixes and named unique/set items, observed rolls, and source ranges/percentiles only where their mapping is unambiguous. Unidentified hidden stats remain undisclosed; full affix coverage, base evaluation, and gear suggestions remain planned.
+- Required appraisal and gear suggestions to use shipped, versioned local data and deterministic rules with no runtime model/LLM or network dependency.
+- Fixed skill-point reallocation so prerequisite skills with invested dependents can be reduced to one point; only removing the final required point is blocked.
+- Added current-rank and next-rank skill effects to hover cards using locally bundled classic formulas, including Bone Armor absorption and Bone Wall/Bone Prison synergies.
+- Resolved formula synergies through class skill IDs and allocated hard points; unsupported formulas remain uncalculated instead of guessed.
+- Kept observed appraisal values outside a source range unscored instead of clamping them to a misleading percentile.
 
 ## 0.2.0 — 2026-11-27
 

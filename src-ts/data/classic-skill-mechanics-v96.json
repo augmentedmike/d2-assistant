@@ -1,0 +1,9053 @@
+{
+  "6": {
+    "skillName": "Magic Arrow",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 12,
+      "perLevel": -1,
+      "shift": 5
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "10",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 66,
+        "textA": "Converts %d%% Physical Damage to Magic Damage",
+        "textB": "",
+        "formulaA": "1+(lvl-1)*1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "7": {
+    "skillName": "Fire Arrow",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      12
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 24,
+      "perLevel": 1,
+      "shift": 5
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 66,
+        "textA": "Converts %d%% Physical Damage to Elemental Damage",
+        "textB": "",
+        "formulaA": "3+(lvl-1)*2",
+        "formulaB": ""
+      }
+    ]
+  },
+  "8": {
+    "skillName": "Inner Sight",
+    "parameters": [
+      40,
+      25,
+      200,
+      100,
+      20,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 10,
+      "perLevel": 0,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 5,
+        "textA": "Enemy Defense:",
+        "textB": "",
+        "formulaA": "-edmn",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "9": {
+    "skillName": "Critical Strike",
+    "parameters": [
+      5,
+      80,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 7,
+        "textA": "percent chance",
+        "textB": "",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "10": {
+    "skillName": "Jab",
+    "parameters": [
+      null,
+      null,
+      -15,
+      3,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 8,
+      "perLevel": 1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "11": {
+    "skillName": "Cold Arrow",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      12
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 28,
+      "perLevel": 1,
+      "shift": 5
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 66,
+        "textA": "Converts %d%% Physical Damage to Elemental Damage",
+        "textB": "",
+        "formulaA": "3+(lvl-1)*2",
+        "formulaB": ""
+      }
+    ]
+  },
+  "12": {
+    "skillName": "Multiple Shot",
+    "parameters": [
+      2,
+      1,
+      1,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "arrows",
+        "textB": "",
+        "formulaA": "\"min(24,ln12)\"",
+        "formulaB": ""
+      }
+    ]
+  },
+  "13": {
+    "skillName": "Dodge",
+    "parameters": [
+      10,
+      65,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 7,
+        "textA": "percent chance",
+        "textB": "",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "14": {
+    "skillName": "Power Strike",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 8,
+      "perLevel": 1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "15": {
+    "skillName": "Poison Javelin",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      12
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 16,
+      "perLevel": 1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 14,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "16": {
+    "skillName": "Exploding Arrow",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      12
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 10,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "17": {
+    "skillName": "Slow Missiles",
+    "parameters": [
+      33,
+      0,
+      300,
+      150,
+      20,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 10,
+      "perLevel": 0,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Ranged attacks slowed to",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "18": {
+    "skillName": "Avoid",
+    "parameters": [
+      15,
+      75,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 7,
+        "textA": "percent chance",
+        "textB": "",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "19": {
+    "skillName": "Impale",
+    "parameters": [
+      300,
+      25,
+      0,
+      30,
+      1,
+      50,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 3,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Chance of losing durability:",
+        "textB": "percent",
+        "formulaA": "par6-dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "20": {
+    "skillName": "Lightning Bolt",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 24,
+      "perLevel": 1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "21": {
+    "skillName": "Ice Arrow",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      5,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 16,
+      "perLevel": 1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Freezes for",
+        "textB": "",
+        "formulaA": "edln",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "22": {
+    "skillName": "Guided Arrow",
+    "parameters": [
+      null,
+      null,
+      0,
+      5,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 32,
+      "perLevel": -1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "23": {
+    "skillName": "Penetrate",
+    "parameters": [
+      35,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "To Attack Rating:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "24": {
+    "skillName": "Charged Strike",
+    "parameters": [
+      3,
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 16,
+      "perLevel": 1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Releases",
+        "textB": "charged bolts",
+        "formulaA": "par1 + lvl/par2",
+        "formulaB": ""
+      }
+    ]
+  },
+  "25": {
+    "skillName": "Plague Javelin",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 14,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 14,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "26": {
+    "skillName": "Strafe",
+    "parameters": [
+      5,
+      5,
+      4,
+      10,
+      35,
+      50,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 11,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Attacks up to",
+        "textB": "targets",
+        "formulaA": "\"min(lvl+par3,par4)\"",
+        "formulaB": ""
+      }
+    ]
+  },
+  "27": {
+    "skillName": "Immolation Arrow",
+    "parameters": [
+      3,
+      4,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 12,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 22,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 23,
+        "textA": "Fire Duration:",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 24,
+        "textA": "Fire Explosion Damage:",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "28": {
+    "skillName": "Dopplezon",
+    "parameters": [
+      250,
+      125,
+      50,
+      10,
+      null,
+      null,
+      4,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 76,
+      "perLevel": -3,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Life:",
+        "textB": "percent",
+        "formulaA": "lvl*par4",
+        "formulaB": ""
+      }
+    ]
+  },
+  "29": {
+    "skillName": "Evade",
+    "parameters": [
+      10,
+      65,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 7,
+        "textA": "percent chance",
+        "textB": "",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "30": {
+    "skillName": "Fend",
+    "parameters": [
+      1,
+      60,
+      70,
+      10,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 5,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack Bonus:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "31": {
+    "skillName": "Freezing Arrow",
+    "parameters": [
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      5,
+      12
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 18,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Freezes for",
+        "textB": "",
+        "formulaA": "edln",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "32": {
+    "skillName": "Valkyrie",
+    "parameters": [
+      20,
+      25,
+      10,
+      12,
+      25,
+      3,
+      2,
+      20
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 25,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Defense Bonus:",
+        "textB": "percent",
+        "formulaA": "(lvl-1)*par3",
+        "formulaB": ""
+      },
+      {
+        "line": 4,
+        "textA": "Attack:",
+        "textB": "",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "par2*(lvl-1)",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "par1 * (lvl - 1) + skill('Dopplezon'.blvl) * par8",
+        "formulaB": ""
+      }
+    ]
+  },
+  "33": {
+    "skillName": "Pierce",
+    "parameters": [
+      10,
+      100,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 7,
+        "textA": "percent chance",
+        "textB": "",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "34": {
+    "skillName": "Lightning Strike",
+    "parameters": [
+      20,
+      null,
+      2,
+      1,
+      null,
+      null,
+      null,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 9,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "hits",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "35": {
+    "skillName": "Lightning Fury",
+    "parameters": [
+      2,
+      1,
+      15,
+      null,
+      null,
+      null,
+      null,
+      1
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 20,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Releases",
+        "textB": "bolts",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "36": {
+    "skillName": "Fire Bolt",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      16
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 5,
+      "perLevel": 0,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "37": {
+    "skillName": "Warmth",
+    "parameters": [
+      30,
+      12,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 7,
+        "textA": "percent",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "38": {
+    "skillName": "Charged Bolt",
+    "parameters": [
+      3,
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      6
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 24,
+      "perLevel": 4,
+      "shift": 5
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "bolts",
+        "textB": "",
+        "formulaA": "\"min(24,ln12)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "39": {
+    "skillName": "Ice Bolt",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      15
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 3,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "40": {
+    "skillName": "Frozen Armor",
+    "parameters": [
+      30,
+      5,
+      3000,
+      300,
+      30,
+      3,
+      250,
+      5
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 7,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Freezes for",
+        "textB": "",
+        "formulaA": "ln56*(100+((skill('Shiver Armor'.blvl)+skill('Chilling Armor'.blvl))*par8))/100",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34+(skill('Shiver Armor'.blvl)+skill('Chilling Armor'.blvl))*par7",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Defense Bonus:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "41": {
+    "skillName": "Inferno",
+    "parameters": [
+      20,
+      3,
+      6,
+      null,
+      null,
+      null,
+      null,
+      13
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 36,
+      "perLevel": 1,
+      "shift": 2
+    },
+    "effects": [
+      {
+        "line": 3,
+        "textA": "Mana Cost:",
+        "textB": "per second",
+        "formulaA": "mps",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Range:",
+        "textB": "",
+        "formulaA": "ln12/4",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 26,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "42": {
+    "skillName": "Static Field",
+    "parameters": [
+      5,
+      1,
+      0,
+      25,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 9,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "43": {
+    "skillName": "Telekinesis",
+    "parameters": [
+      25,
+      35,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 7,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "44": {
+    "skillName": "Frost Nova",
+    "parameters": [
+      9,
+      3,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 9,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "45": {
+    "skillName": "Ice Blast",
+    "parameters": [
+      75,
+      5,
+      null,
+      null,
+      null,
+      null,
+      10,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 12,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Freezes for",
+        "textB": "",
+        "formulaA": "edln",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "46": {
+    "skillName": "Blaze",
+    "parameters": [
+      50,
+      500,
+      null,
+      null,
+      null,
+      null,
+      1,
+      4
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 22,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 27,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 23,
+        "textA": "Fire Duration:",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "47": {
+    "skillName": "Fire Ball",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      14
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 10,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "48": {
+    "skillName": "Nova",
+    "parameters": [
+      12,
+      4,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 15,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "49": {
+    "skillName": "Lightning",
+    "parameters": [
+      10,
+      20,
+      4,
+      null,
+      null,
+      null,
+      null,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 16,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "50": {
+    "skillName": "Shiver Armor",
+    "parameters": [
+      45,
+      6,
+      3000,
+      300,
+      null,
+      null,
+      250,
+      9
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 11,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Defense Bonus:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34+(skill('Frozen Armor'.blvl)+skill('Chilling Armor'.blvl))*par7",
+        "formulaB": ""
+      }
+    ]
+  },
+  "51": {
+    "skillName": "Fire Wall",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      1,
+      4
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 22,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 29,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 27,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 30,
+        "textA": "Fire Duration:",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "52": {
+    "skillName": "Enchant",
+    "parameters": [
+      3600,
+      600,
+      33,
+      null,
+      null,
+      null,
+      null,
+      9
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 25,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack Bonus:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "53": {
+    "skillName": "Chain Lightning",
+    "parameters": [
+      20,
+      null,
+      26,
+      1,
+      5,
+      null,
+      null,
+      4
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 9,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "hits",
+        "textB": "",
+        "formulaA": "ln34/par5",
+        "formulaB": ""
+      }
+    ]
+  },
+  "54": {
+    "skillName": "Teleport",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 24,
+      "perLevel": -1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "55": {
+    "skillName": "Glacial Spike",
+    "parameters": [
+      4,
+      0,
+      50,
+      3,
+      null,
+      null,
+      3,
+      5
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 20,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Freezes for",
+        "textB": "",
+        "formulaA": "ln34 * (100 + skill('Blizzard'.blvl) * par7) / 100",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "56": {
+    "skillName": "Meteor",
+    "parameters": [
+      6,
+      0,
+      30,
+      15,
+      null,
+      null,
+      null,
+      5
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 34,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 22,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "57": {
+    "skillName": "Thunder Storm",
+    "parameters": [
+      800,
+      200,
+      25,
+      100,
+      0,
+      100,
+      17,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 19,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "58": {
+    "skillName": "Energy Shield",
+    "parameters": [
+      3600,
+      1500,
+      null,
+      null,
+      32,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 5,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Absorbs",
+        "textB": "percent",
+        "formulaA": "\"min(edmn,95)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "59": {
+    "skillName": "Blizzard",
+    "parameters": [
+      7,
+      null,
+      4,
+      0,
+      null,
+      null,
+      null,
+      5
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 23,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 23,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "60": {
+    "skillName": "Chilling Armor",
+    "parameters": [
+      45,
+      5,
+      3600,
+      150,
+      null,
+      null,
+      250,
+      7
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 17,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34+(skill('Frozen Armor'.blvl)+skill('Shiver Armor'.blvl))*par7",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Defense Bonus:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "61": {
+    "skillName": "Fire Mastery",
+    "parameters": [
+      30,
+      7,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Fire Damage:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "62": {
+    "skillName": "Hydra",
+    "parameters": [
+      250,
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 40,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 24,
+        "textA": "Hydra Fire Damage:",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "63": {
+    "skillName": "Lightning Mastery",
+    "parameters": [
+      50,
+      12,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Lightning Damage:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "64": {
+    "skillName": "Frozen Orb",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      2
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 50,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "65": {
+    "skillName": "Cold Mastery",
+    "parameters": [
+      20,
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 7,
+        "textA": "percent",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "66": {
+    "skillName": "Amplify Damage",
+    "parameters": [
+      3,
+      1,
+      200,
+      75,
+      100,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "67": {
+    "skillName": "Teeth",
+    "parameters": [
+      2,
+      1,
+      0,
+      null,
+      null,
+      null,
+      null,
+      15
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 6,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "teeth",
+        "textB": "",
+        "formulaA": "\"min(ln12,24)\"",
+        "formulaB": ""
+      }
+    ]
+  },
+  "68": {
+    "skillName": "Bone Armor",
+    "parameters": [
+      20,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      15
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 11,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Absorbs",
+        "textB": "damage",
+        "formulaA": "(ln12 + (skill('Bone Wall'.blvl) + skill('Bone Prison'.blvl)) * par8)",
+        "formulaB": ""
+      }
+    ]
+  },
+  "69": {
+    "skillName": "Skeleton Mastery",
+    "parameters": [
+      8,
+      2,
+      5,
+      10,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 32,
+        "textA": "Monsters:",
+        "textB": "Damage:",
+        "formulaA": "lvl*par4",
+        "formulaB": ""
+      },
+      {
+        "line": 32,
+        "textA": "Monsters:",
+        "textB": "Life:",
+        "formulaA": "lvl*par3",
+        "formulaB": ""
+      },
+      {
+        "line": 33,
+        "textA": "Magi:",
+        "textB": "skeleton mage",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 70,
+        "textA": "Magi:",
+        "textB": "Life:",
+        "formulaA": "lvl*par1",
+        "formulaB": ""
+      },
+      {
+        "line": 70,
+        "textA": "Skeletons:",
+        "textB": "Damage:",
+        "formulaA": "lvl*par2",
+        "formulaB": ""
+      },
+      {
+        "line": 70,
+        "textA": "Skeletons:",
+        "textB": "Life:",
+        "formulaA": "lvl*par1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "70": {
+    "skillName": "Raise Skeleton",
+    "parameters": [
+      5,
+      50,
+      7,
+      15,
+      15,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 6,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 36,
+        "textA": "skeleton total",
+        "textB": "skeleton magi",
+        "formulaA": "(lvl < 4) ?lvl:(2+lvl/3)",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(lvl < 4) ? 0 : (par2 * (lvl - 3))",
+        "formulaB": "skill('Skeleton Mastery'.lvl) * skill('Skeleton Mastery'.par1)"
+      },
+      {
+        "line": 5,
+        "textA": "Defense:",
+        "textB": "",
+        "formulaA": "5+(lvl+skill('Skeleton Mastery'.lvl))*par5",
+        "formulaB": ""
+      },
+      {
+        "line": 5,
+        "textA": "Attack:",
+        "textB": "",
+        "formulaA": "5+(lvl+skill('Skeleton Mastery'.lvl))*par4",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "((lvl < 4) ? 0 : ((lvl-3)*par3))",
+        "formulaB": ""
+      }
+    ]
+  },
+  "71": {
+    "skillName": "Dim Vision",
+    "parameters": [
+      4,
+      1,
+      175,
+      50,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 9,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 31,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "72": {
+    "skillName": "Weaken",
+    "parameters": [
+      9,
+      1,
+      350,
+      60,
+      33,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "73": {
+    "skillName": "Poison Dagger",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      20
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 12,
+      "perLevel": 1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 14,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "74": {
+    "skillName": "Corpse Explosion",
+    "parameters": [
+      70,
+      120,
+      8,
+      1,
+      50,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 15,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 37,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "75": {
+    "skillName": "Clay Golem",
+    "parameters": [
+      35,
+      35,
+      0,
+      75,
+      null,
+      null,
+      null,
+      20
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 15,
+      "perLevel": 3,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Slows Enemies:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 4,
+        "textA": "Attack Bonus:",
+        "textB": "",
+        "formulaA": "lvl*par8",
+        "formulaB": ""
+      },
+      {
+        "line": 39,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(100+(par1 * (lvl - 1)))*(100+skill('Golem Mastery'.ln12) + (skill('BloodGolem'.blvl)*skill('BloodGolem'.par8)))/100-100",
+        "formulaB": ""
+      }
+    ]
+  },
+  "76": {
+    "skillName": "Iron Maiden",
+    "parameters": [
+      7,
+      0,
+      300,
+      60,
+      200,
+      25,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 5,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "percent damage returned",
+        "textB": "",
+        "formulaA": "ln56",
+        "formulaB": ""
+      }
+    ]
+  },
+  "77": {
+    "skillName": "Terror",
+    "parameters": [
+      4,
+      0,
+      200,
+      25,
+      24,
+      2,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 7,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "78": {
+    "skillName": "Bone Wall",
+    "parameters": [
+      25,
+      600,
+      8,
+      0,
+      null,
+      null,
+      null,
+      10
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 17,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "par2",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(par1 * (lvl-1)) + ((skill('Bone Armor'.blvl)+skill('Bone Prison'.blvl))*par8)",
+        "formulaB": ""
+      }
+    ]
+  },
+  "79": {
+    "skillName": "Golem Mastery",
+    "parameters": [
+      20,
+      20,
+      0,
+      40,
+      25,
+      25,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Walk/Run Speed:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 4,
+        "textA": "Attack Bonus:",
+        "textB": "",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Life:",
+        "textB": "percent",
+        "formulaA": "lvl*par1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "80": {
+    "skillName": "Raise Skeletal Mage",
+    "parameters": [
+      null,
+      7,
+      null,
+      null,
+      10,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 8,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 36,
+        "textA": "skeleton mage",
+        "textB": "skeleton magi",
+        "formulaA": "(lvl < 4) ?lvl:(2+lvl/3)",
+        "formulaB": ""
+      },
+      {
+        "line": 5,
+        "textA": "Defense:",
+        "textB": "",
+        "formulaA": "(lvl+skill('Skeleton Mastery'.lvl))*par5",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": "skill('Skeleton Mastery'.lvl) * skill('Skeleton Mastery'.par1)"
+      }
+    ]
+  },
+  "81": {
+    "skillName": "Confuse",
+    "parameters": [
+      6,
+      1,
+      250,
+      50,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 13,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 31,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "82": {
+    "skillName": "Life Tap",
+    "parameters": [
+      4,
+      1,
+      400,
+      60,
+      50,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 9,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "83": {
+    "skillName": "Poison Explosion",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      15
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 8,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 14,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "84": {
+    "skillName": "Bone Spear",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      7
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 28,
+      "perLevel": 1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "85": {
+    "skillName": "BloodGolem",
+    "parameters": [
+      75,
+      150,
+      30,
+      35,
+      0,
+      25,
+      null,
+      5
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 25,
+      "perLevel": 4,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 39,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Converts",
+        "textB": "percent damage to life",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "86": {
+    "skillName": "Attract",
+    "parameters": [
+      9,
+      0,
+      300,
+      90,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 17,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 31,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "87": {
+    "skillName": "Decrepify",
+    "parameters": [
+      6,
+      0,
+      100,
+      15,
+      -50,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 11,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "88": {
+    "skillName": "Bone Prison",
+    "parameters": [
+      25,
+      600,
+      null,
+      null,
+      null,
+      null,
+      null,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 27,
+      "perLevel": -1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "par2",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(par1 * (lvl-1)) + ((skill('Bone Armor'.blvl)+skill('Bone Wall'.blvl))*par8)",
+        "formulaB": ""
+      }
+    ]
+  },
+  "89": {
+    "skillName": "Summon Resist",
+    "parameters": [
+      20,
+      75,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 44,
+      "perLevel": -3,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Resist All:",
+        "textB": "percent",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "90": {
+    "skillName": "IronGolem",
+    "parameters": [
+      150,
+      15,
+      null,
+      null,
+      null,
+      null,
+      null,
+      35
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 35,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 4,
+        "textA": "Defense Bonus:",
+        "textB": "",
+        "formulaA": "lvl*par8",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "percent damage returned",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 18,
+        "textA": "Thorns damage",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "91": {
+    "skillName": "Lower Resist",
+    "parameters": [
+      7,
+      1,
+      500,
+      50,
+      25,
+      70,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 22,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Resist All:",
+        "textB": "percent",
+        "formulaA": "-dm56",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "92": {
+    "skillName": "Poison Nova",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 20,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 14,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "93": {
+    "skillName": "Bone Spirit",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      6
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 24,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "94": {
+    "skillName": "FireGolem",
+    "parameters": [
+      25,
+      100,
+      100,
+      35,
+      8,
+      1,
+      null,
+      6
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 50,
+      "perLevel": 10,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 35,
+        "textA": "Holy Fire",
+        "textB": "",
+        "formulaA": "sklvl('Holy Fire'.ln56.edmn)",
+        "formulaB": "sklvl('Holy Fire'.ln56.edmx)"
+      },
+      {
+        "line": 41,
+        "textA": "",
+        "textB": "",
+        "formulaA": "edmn+sklvl('Holy Fire'.ln56.edmn)*sklvl('Holy Fire'.ln56.par5)",
+        "formulaB": "edmx+sklvl('Holy Fire'.ln56.edmx)*sklvl('Holy Fire'.ln56.par5)"
+      },
+      {
+        "line": 3,
+        "textA": "Absorbs",
+        "textB": "percent fire damage",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "95": {
+    "skillName": "Revive",
+    "parameters": [
+      200,
+      null,
+      4500,
+      0,
+      50,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 45,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 5,
+        "textA": "Monsters:",
+        "textB": "",
+        "formulaA": "lvl",
+        "formulaB": " "
+      }
+    ]
+  },
+  "96": {
+    "skillName": "Sacrifice",
+    "parameters": [
+      180,
+      15,
+      8,
+      null,
+      null,
+      null,
+      5,
+      15
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln12+skill('Redemption'.blvl)*par8+skill('Fanaticism'.blvl)*par7",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "To Attack Rating:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "97": {
+    "skillName": "Smite",
+    "parameters": [
+      15,
+      5,
+      15,
+      15,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 2,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Stun Length:",
+        "textB": "",
+        "formulaA": "\"min(250,ln12)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "98": {
+    "skillName": "Might",
+    "parameters": [
+      16,
+      2,
+      40,
+      10,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "99": {
+    "skillName": "Prayer",
+    "parameters": [
+      16,
+      2,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 16,
+      "perLevel": 3,
+      "shift": 4
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 4,
+        "textA": "Heals:",
+        "textB": "",
+        "formulaA": "edmn",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "100": {
+    "skillName": "Resist Fire",
+    "parameters": [
+      16,
+      2,
+      35,
+      150,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Resist Fire:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "101": {
+    "skillName": "Holy Bolt",
+    "parameters": [
+      1,
+      2,
+      6,
+      4,
+      null,
+      null,
+      15,
+      50
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 32,
+      "perLevel": 1,
+      "shift": 4
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 47,
+        "textA": "Heals:",
+        "textB": "",
+        "formulaA": "ln12 * (100 + skill('Prayer'.blvl) * par7) / 100",
+        "formulaB": "ln34 * (100 + skill('Prayer'.blvl) * par7) / 100"
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "102": {
+    "skillName": "Holy Fire",
+    "parameters": [
+      6,
+      1,
+      null,
+      null,
+      6,
+      null,
+      6,
+      18
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 43,
+        "textA": "Fire Damage:",
+        "textB": "",
+        "formulaA": "edns",
+        "formulaB": "edxs"
+      },
+      {
+        "line": 38,
+        "textA": "Fire Damage:",
+        "textB": "to your attack",
+        "formulaA": "edns*par5/256",
+        "formulaB": "edxs*par5/256"
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "103": {
+    "skillName": "Thorns",
+    "parameters": [
+      16,
+      2,
+      250,
+      40,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 7,
+        "textA": "percent damage returned",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "104": {
+    "skillName": "Defiance",
+    "parameters": [
+      16,
+      2,
+      70,
+      10,
+      0,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Defense Bonus:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "105": {
+    "skillName": "Resist Cold",
+    "parameters": [
+      16,
+      2,
+      35,
+      150,
+      0,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Resist Cold:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "106": {
+    "skillName": "Zeal",
+    "parameters": [
+      null,
+      100,
+      0,
+      6,
+      2,
+      5,
+      null,
+      12
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 2,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "hits",
+        "textB": "",
+        "formulaA": "\"min((par5 + lvl -1), par6)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "((lvl < 5) ? 0 : ((lvl-4) * par4) )+skill('Sacrifice'.blvl)*par8",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack Bonus:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "107": {
+    "skillName": "Charge",
+    "parameters": [
+      150,
+      0,
+      100,
+      25,
+      2,
+      0,
+      null,
+      20
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 9,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln34+(skill('Vigor'.blvl)+skill('Might'.blvl))*par8",
+        "formulaB": ""
+      }
+    ]
+  },
+  "108": {
+    "skillName": "Blessed Aim",
+    "parameters": [
+      16,
+      2,
+      75,
+      15,
+      0,
+      0,
+      null,
+      5
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "109": {
+    "skillName": "Cleansing",
+    "parameters": [
+      16,
+      2,
+      30,
+      90,
+      0,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 4,
+        "textA": "Heals:",
+        "textB": "",
+        "formulaA": "skill('Prayer'.edmn)",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Duration reduced by",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "110": {
+    "skillName": "Resist Lightning",
+    "parameters": [
+      16,
+      2,
+      35,
+      150,
+      0,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Resist Lightning:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "111": {
+    "skillName": "Vengeance",
+    "parameters": [
+      70,
+      6,
+      0,
+      0,
+      0,
+      0,
+      2,
+      10
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 16,
+      "perLevel": 1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Lightning Damage:",
+        "textB": "percent",
+        "formulaA": "ln12+skill('Resist Lightning'.blvl)*par8+skill('Salvation'.blvl)*par7",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Cold Damage:",
+        "textB": "percent",
+        "formulaA": "ln12+skill('Resist Cold'.blvl)*par8+skill('Salvation'.blvl)*par7",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Fire Damage:",
+        "textB": "percent",
+        "formulaA": "ln12+skill('Resist Fire'.blvl)*par8+skill('Salvation'.blvl)*par7",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "112": {
+    "skillName": "Blessed Hammer",
+    "parameters": [
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null,
+      14
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 20,
+      "perLevel": 1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 48,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "113": {
+    "skillName": "Concentration",
+    "parameters": [
+      16,
+      2,
+      60,
+      15,
+      20,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Chance uninterruptable",
+        "textB": "percent",
+        "formulaA": "par5",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "114": {
+    "skillName": "Holy Freeze",
+    "parameters": [
+      6,
+      1,
+      25,
+      60,
+      5,
+      0,
+      7,
+      15
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 3,
+        "textA": "Enemies slowed",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 38,
+        "textA": "Cold Damage:",
+        "textB": "to your attack",
+        "formulaA": "edns*par5/256",
+        "formulaB": "edxs*par5/256"
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "115": {
+    "skillName": "Vigor",
+    "parameters": [
+      16,
+      3,
+      50,
+      25,
+      7,
+      50,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Stamina Recovery Rate:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Stamina Bonus:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Velocity:",
+        "textB": "percent",
+        "formulaA": "dm56",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "116": {
+    "skillName": "Conversion",
+    "parameters": [
+      400,
+      0,
+      0,
+      50,
+      0,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Chance to convert:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "117": {
+    "skillName": "Holy Shield",
+    "parameters": [
+      750,
+      625,
+      25,
+      15,
+      10,
+      40,
+      null,
+      15
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 35,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Successful Blocking:",
+        "textB": "percent",
+        "formulaA": "dm56",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Defense Bonus:",
+        "textB": "percent",
+        "formulaA": "ln34+skill('Defiance'.blvl)*par8",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 49,
+        "textA": "Smite Damage:",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "118": {
+    "skillName": "Holy Shock",
+    "parameters": [
+      6,
+      1,
+      null,
+      null,
+      6,
+      0,
+      4,
+      12
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 38,
+        "textA": "Lightning Damage:",
+        "textB": "to your attack",
+        "formulaA": "1",
+        "formulaB": "edxs*par5/256"
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "119": {
+    "skillName": "Sanctuary",
+    "parameters": [
+      5,
+      1,
+      150,
+      30,
+      100,
+      50,
+      null,
+      7
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 1,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 67,
+        "textA": "Damage to Undead",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "120": {
+    "skillName": "Meditation",
+    "parameters": [
+      16,
+      2,
+      300,
+      25,
+      0,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 4,
+        "textA": "Heals:",
+        "textB": "",
+        "formulaA": "skill('Prayer'.edmn)",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Mana Recovery Rate:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "121": {
+    "skillName": "Fist of the Heavens",
+    "parameters": [
+      6,
+      1,
+      1,
+      2,
+      6,
+      2,
+      null,
+      7
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 25,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 50,
+        "textA": "Holy Bolt Damage:",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "122": {
+    "skillName": "Fanaticism",
+    "parameters": [
+      11,
+      1,
+      10,
+      40,
+      50,
+      17,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack Speed:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Your Damage:",
+        "textB": "percent",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Party Damage:",
+        "textB": "percent",
+        "formulaA": "ln56/2",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "123": {
+    "skillName": "Conviction",
+    "parameters": [
+      20,
+      0,
+      30,
+      5,
+      40,
+      100,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 3,
+        "textA": "Resistances:",
+        "textB": "percent",
+        "formulaA": "\"-min(ln34,150)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Defense:",
+        "textB": "percent",
+        "formulaA": "-dm56",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "124": {
+    "skillName": "Redemption",
+    "parameters": [
+      16,
+      0,
+      10,
+      100,
+      25,
+      5,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 3,
+        "textA": "Life/Mana Recovered:",
+        "textB": "points",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Chance to redeem soul:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "125": {
+    "skillName": "Salvation",
+    "parameters": [
+      16,
+      2,
+      50,
+      120,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Resist All:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "126": {
+    "skillName": "Bash",
+    "parameters": [
+      50,
+      5,
+      1,
+      1,
+      null,
+      null,
+      5,
+      5
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 2,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 4,
+        "textA": "Damage:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "clc1",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "127": {
+    "skillName": "Sword Mastery",
+    "parameters": [
+      28,
+      8,
+      28,
+      5,
+      0,
+      35,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 51,
+        "textA": "%d Percent Chance of Critical Strike",
+        "textB": "",
+        "formulaA": "macr",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "math",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "madm",
+        "formulaB": ""
+      }
+    ]
+  },
+  "128": {
+    "skillName": "Axe Mastery",
+    "parameters": [
+      28,
+      8,
+      28,
+      5,
+      0,
+      35,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 51,
+        "textA": "%d Percent Chance of Critical Strike",
+        "textB": "",
+        "formulaA": "macr",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "math",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "madm",
+        "formulaB": ""
+      }
+    ]
+  },
+  "129": {
+    "skillName": "Mace Mastery",
+    "parameters": [
+      28,
+      8,
+      28,
+      5,
+      0,
+      35,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 51,
+        "textA": "%d Percent Chance of Critical Strike",
+        "textB": "",
+        "formulaA": "macr",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "math",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "madm",
+        "formulaB": ""
+      }
+    ]
+  },
+  "130": {
+    "skillName": "Howl",
+    "parameters": [
+      2,
+      1,
+      24,
+      5,
+      75,
+      25,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Enemy runs for",
+        "textB": "",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Enemy runs up to",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "131": {
+    "skillName": "Find Potion",
+    "parameters": [
+      0,
+      100,
+      30,
+      10,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 2,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "percent chance",
+        "textB": "",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "132": {
+    "skillName": "Leap",
+    "parameters": [
+      4,
+      30,
+      4,
+      1,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 2,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "133": {
+    "skillName": "Double Swing",
+    "parameters": [
+      50,
+      null,
+      null,
+      null,
+      50,
+      null,
+      null,
+      10
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 8,
+      "perLevel": -1,
+      "shift": 5
+    },
+    "effects": [
+      {
+        "line": 5,
+        "textA": "Mana Cost:",
+        "textB": "",
+        "formulaA": "usmc/128",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "134": {
+    "skillName": "Pole Arm Mastery",
+    "parameters": [
+      30,
+      8,
+      28,
+      5,
+      0,
+      35,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 51,
+        "textA": "%d Percent Chance of Critical Strike",
+        "textB": "",
+        "formulaA": "macr",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "math",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "madm",
+        "formulaB": ""
+      }
+    ]
+  },
+  "135": {
+    "skillName": "Throwing Mastery",
+    "parameters": [
+      30,
+      8,
+      28,
+      5,
+      0,
+      35,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 51,
+        "textA": "%d Percent Chance of Critical Strike",
+        "textB": "",
+        "formulaA": "macr",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "math",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "madm",
+        "formulaB": ""
+      }
+    ]
+  },
+  "136": {
+    "skillName": "Spear Mastery",
+    "parameters": [
+      30,
+      8,
+      28,
+      5,
+      0,
+      35,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 51,
+        "textA": "%d Percent Chance of Critical Strike",
+        "textB": "",
+        "formulaA": "macr",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "math",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "madm",
+        "formulaB": ""
+      }
+    ]
+  },
+  "137": {
+    "skillName": "Taunt",
+    "parameters": [
+      -5,
+      -2,
+      -5,
+      -2,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 3,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Target's Attack:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Target's Damage:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "138": {
+    "skillName": "Shout",
+    "parameters": [
+      100,
+      10,
+      500,
+      250,
+      null,
+      null,
+      null,
+      125
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 6,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "len",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Defense:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "139": {
+    "skillName": "Stun",
+    "parameters": [
+      30,
+      5,
+      null,
+      null,
+      null,
+      5,
+      5,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 2,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "\"min(250,edln)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "140": {
+    "skillName": "Double Throw",
+    "parameters": [
+      0,
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 1,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 5,
+        "textA": "Mana Cost:",
+        "textB": "",
+        "formulaA": "usmc/128",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "141": {
+    "skillName": "Increased Stamina",
+    "parameters": [
+      30,
+      15,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Stamina Bonus:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "142": {
+    "skillName": "Find Item",
+    "parameters": [
+      5,
+      60,
+      30,
+      5,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 7,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "percent chance",
+        "textB": "",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "143": {
+    "skillName": "Leap Attack",
+    "parameters": [
+      4,
+      30,
+      100,
+      30,
+      4,
+      2,
+      null,
+      10
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 9,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "clc1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "144": {
+    "skillName": "Concentrate",
+    "parameters": [
+      70,
+      5,
+      100,
+      10,
+      null,
+      null,
+      10,
+      5
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 2,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "clc1",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Defense Bonus:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "145": {
+    "skillName": "Iron Skin",
+    "parameters": [
+      30,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 6,
+        "textA": "percent",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "146": {
+    "skillName": "Battle Cry",
+    "parameters": [
+      300,
+      60,
+      -50,
+      -2,
+      -25,
+      -1,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 5,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Defense:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "147": {
+    "skillName": "Frenzy",
+    "parameters": [
+      90,
+      5,
+      20,
+      200,
+      0,
+      50,
+      150,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 3,
+      "perLevel": 0,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 5,
+        "textA": "Mana Cost:",
+        "textB": "",
+        "formulaA": "usmc/128",
+        "formulaB": ""
+      },
+      {
+        "line": 52,
+        "textA": "Walk/Run Speed:",
+        "textB": "percent",
+        "formulaA": "15*(par4-par3)/100+par3",
+        "formulaB": "dm34"
+      },
+      {
+        "line": 52,
+        "textA": "Attack Speed:",
+        "textB": "percent",
+        "formulaA": "15*(par6-par5)/100+par5",
+        "formulaB": "dm56"
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "clc1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "148": {
+    "skillName": "Increased Speed",
+    "parameters": [
+      7,
+      50,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Walk/Run Speed:",
+        "textB": "percent",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "149": {
+    "skillName": "Battle Orders",
+    "parameters": [
+      750,
+      250,
+      35,
+      3,
+      null,
+      null,
+      null,
+      125
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 7,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Max Mana:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Max Life:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Max Stamina:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "len",
+        "formulaB": ""
+      }
+    ]
+  },
+  "150": {
+    "skillName": "Grim Ward",
+    "parameters": [
+      3,
+      1,
+      1000,
+      0,
+      10,
+      60,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "151": {
+    "skillName": "Whirlwind",
+    "parameters": [
+      -50,
+      8,
+      1,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 25,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "clc1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "152": {
+    "skillName": "Berserk",
+    "parameters": [
+      150,
+      15,
+      25,
+      75,
+      0,
+      null,
+      null,
+      10
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "\"par4-min(((110*lvl)/(lvl+6)*(par4-par3)/100),(par4-par3))\"",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Magic Damage:",
+        "textB": "percent",
+        "formulaA": "clc1",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "153": {
+    "skillName": "Natural Resistance",
+    "parameters": [
+      0,
+      80,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Resistances:",
+        "textB": "percent",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "154": {
+    "skillName": "War Cry",
+    "parameters": [
+      25,
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      6
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 10,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Stun Length:",
+        "textB": "",
+        "formulaA": "\"min(250,ln12)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "155": {
+    "skillName": "Battle Command",
+    "parameters": [
+      125,
+      250,
+      null,
+      null,
+      null,
+      null,
+      null,
+      125
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 11,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "len",
+        "formulaB": ""
+      }
+    ]
+  },
+  "221": {
+    "skillName": "Raven",
+    "parameters": [
+      -2,
+      5,
+      0,
+      0,
+      12,
+      1,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 6,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 5,
+        "textA": "Ravens:",
+        "textB": "",
+        "formulaA": "\"min(lvl,par2)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "hits",
+        "textB": "",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "222": {
+    "skillName": "Plague Poppy",
+    "parameters": [
+      3,
+      1,
+      25,
+      0,
+      0,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 8,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 14,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(lvl-1)*par3",
+        "formulaB": ""
+      }
+    ]
+  },
+  "223": {
+    "skillName": "Wearwolf",
+    "parameters": [
+      25,
+      25,
+      10,
+      80,
+      0,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 15,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Attack Speed:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "To Attack Rating:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "224": {
+    "skillName": "Shape Shifting",
+    "parameters": [
+      1000,
+      500,
+      20,
+      5,
+      0,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 57,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Max Life:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "225": {
+    "skillName": "Firestorm",
+    "parameters": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null,
+      23
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 27,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "226": {
+    "skillName": "Oak Sage",
+    "parameters": [
+      30,
+      5,
+      250,
+      0,
+      0,
+      0,
+      30,
+      2
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 15,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln78",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Life:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(lvl-1)*par1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "227": {
+    "skillName": "Summon Spirit Wolf",
+    "parameters": [
+      50,
+      25,
+      5,
+      7,
+      50,
+      10,
+      0,
+      5
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 15,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Defense:",
+        "textB": "percent",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 5,
+        "textA": "Wolves:",
+        "textB": "",
+        "formulaA": "\"min(lvl,par3)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "skill('Summon Grizzly'.ln12)",
+        "formulaB": ""
+      }
+    ]
+  },
+  "228": {
+    "skillName": "Wearbear",
+    "parameters": [
+      55,
+      8,
+      25,
+      6,
+      75,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 15,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Defense:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "229": {
+    "skillName": "Molten Boulder",
+    "parameters": [
+      7,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 20,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 22,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "230": {
+    "skillName": "Arctic Blast",
+    "parameters": [
+      35,
+      2,
+      4,
+      null,
+      null,
+      null,
+      null,
+      15
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 24,
+      "perLevel": 1,
+      "shift": 2
+    },
+    "effects": [
+      {
+        "line": 3,
+        "textA": "Mana Cost:",
+        "textB": "per second",
+        "formulaA": "mps",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Range:",
+        "textB": "",
+        "formulaA": "ln12/4",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 26,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "231": {
+    "skillName": "Cycle of Life",
+    "parameters": [
+      10,
+      0,
+      25,
+      0,
+      3,
+      12,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 10,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Heals:",
+        "textB": "percent",
+        "formulaA": "dm56",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(lvl-1)*par3",
+        "formulaB": ""
+      }
+    ]
+  },
+  "232": {
+    "skillName": "Feral Rage",
+    "parameters": [
+      500,
+      4,
+      10,
+      70,
+      50,
+      5,
+      2,
+      3
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 3,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 52,
+        "textA": "Life Steal:",
+        "textB": "percent",
+        "formulaA": "4",
+        "formulaB": "par2 * lvl + 8"
+      },
+      {
+        "line": 52,
+        "textA": "Walk/Run Speed:",
+        "textB": "percent",
+        "formulaA": "19",
+        "formulaB": "((110*(par8+lvl/par7)) * (par4-par3))/(100 * ((par8+lvl/par7)+6)) + par3"
+      }
+    ]
+  },
+  "233": {
+    "skillName": "Maul",
+    "parameters": [
+      null,
+      null,
+      20,
+      500,
+      10,
+      100,
+      2,
+      3
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 3,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 52,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "par3",
+        "formulaB": "par3 * (lvl/par7+par8)"
+      },
+      {
+        "line": 12,
+        "textA": "Stun Length:",
+        "textB": "",
+        "formulaA": "dm56",
+        "formulaB": ""
+      }
+    ]
+  },
+  "234": {
+    "skillName": "Eruption",
+    "parameters": [
+      7,
+      6,
+      0,
+      null,
+      null,
+      null,
+      null,
+      12
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 15,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 23,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "235": {
+    "skillName": "Cyclone Armor",
+    "parameters": [
+      40,
+      12,
+      null,
+      null,
+      null,
+      null,
+      null,
+      7
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 5,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Absorbs",
+        "textB": "damage",
+        "formulaA": "(ln12*(100+(skill('Twister'.blvl)+skill('Tornado'.blvl)+skill('Hurricane'.blvl))*par8)/100)",
+        "formulaB": ""
+      }
+    ]
+  },
+  "236": {
+    "skillName": "Heart of Wolverine",
+    "parameters": [
+      25,
+      3,
+      25,
+      7,
+      20,
+      7,
+      30,
+      2
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 20,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln78",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(lvl-1)*par1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "237": {
+    "skillName": "Summon Fenris",
+    "parameters": [
+      50,
+      25,
+      3,
+      500,
+      100,
+      4,
+      0,
+      5
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 20,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Life:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 5,
+        "textA": "Wolves:",
+        "textB": "",
+        "formulaA": "\"min(lvl,par3)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "skill('Summon Grizzly'.ln12)",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "238": {
+    "skillName": "Rabies",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      18
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 10,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 14,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      }
+    ]
+  },
+  "239": {
+    "skillName": "Fire Claws",
+    "parameters": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      22
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "240": {
+    "skillName": "Twister",
+    "parameters": [
+      3,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 7,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "241": {
+    "skillName": "Vines",
+    "parameters": [
+      3,
+      1,
+      20,
+      0,
+      1,
+      8,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 14,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Mana Recovery Rate:",
+        "textB": "percent",
+        "formulaA": "dm56",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(lvl-1)*par3",
+        "formulaB": ""
+      }
+    ]
+  },
+  "242": {
+    "skillName": "Hunger",
+    "parameters": [
+      50,
+      200,
+      50,
+      200,
+      -75,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 3,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Mana Steal:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Life Steal:",
+        "textB": "percent",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "243": {
+    "skillName": "Shock Wave",
+    "parameters": [
+      40,
+      15,
+      null,
+      null,
+      null,
+      null,
+      null,
+      5
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 7,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Stun Length:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "244": {
+    "skillName": "Volcano",
+    "parameters": [
+      12,
+      2,
+      null,
+      null,
+      null,
+      null,
+      12,
+      12
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 25,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "245": {
+    "skillName": "Tornado",
+    "parameters": [
+      15,
+      3,
+      null,
+      null,
+      null,
+      null,
+      null,
+      9
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 10,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 8,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "246": {
+    "skillName": "Spirit of Barbs",
+    "parameters": [
+      25,
+      0,
+      50,
+      20,
+      null,
+      null,
+      30,
+      2
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 25,
+      "perLevel": 1,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "ln78",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "percent damage returned",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(lvl-1)*par1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "247": {
+    "skillName": "Summon Grizzly",
+    "parameters": [
+      25,
+      10,
+      null,
+      null,
+      null,
+      null,
+      0,
+      5
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 40,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "248": {
+    "skillName": "Fury",
+    "parameters": [
+      null,
+      100,
+      100,
+      17,
+      2,
+      5,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln34",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack Bonus:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 7,
+        "textA": "hits",
+        "textB": "",
+        "formulaA": "\"min((par5+lvl-1),par6)\"",
+        "formulaB": ""
+      }
+    ]
+  },
+  "249": {
+    "skillName": "Armageddon",
+    "parameters": [
+      250,
+      0,
+      8,
+      8,
+      null,
+      null,
+      50,
+      14
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 35,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 22,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "250": {
+    "skillName": "Hurricane",
+    "parameters": [
+      250,
+      0,
+      9,
+      20,
+      null,
+      null,
+      50,
+      9
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 30,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "251": {
+    "skillName": "Fire Trauma",
+    "parameters": [
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      9
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 24,
+      "perLevel": 1,
+      "shift": 5
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "252": {
+    "skillName": "Claw Mastery",
+    "parameters": [
+      30,
+      10,
+      35,
+      4,
+      0,
+      25,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 51,
+        "textA": "%d Percent Chance of Critical Strike",
+        "textB": "",
+        "formulaA": "macr",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "math",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "madm",
+        "formulaB": ""
+      }
+    ]
+  },
+  "253": {
+    "skillName": "Psychic Hammer",
+    "parameters": [
+      100,
+      null,
+      50,
+      100,
+      25,
+      99,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 16,
+      "perLevel": 1,
+      "shift": 6
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "100",
+        "formulaB": ""
+      },
+      {
+        "line": 11,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "254": {
+    "skillName": "Tiger Strike",
+    "parameters": [
+      100,
+      20,
+      375,
+      50,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 1,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Charge 3 -",
+        "textB": "percent damage",
+        "formulaA": "3*ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Charge 2 -",
+        "textB": "percent damage",
+        "formulaA": "2*ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Charge 1 -",
+        "textB": "percent damage",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "255": {
+    "skillName": "Dragon Talon",
+    "parameters": [
+      5,
+      7,
+      50,
+      100,
+      25,
+      99,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 6,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Kick Damage:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 36,
+        "textA": "Kick",
+        "textB": "Kicks",
+        "formulaA": "lvl/6+1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "256": {
+    "skillName": "Shock Field",
+    "parameters": [
+      6,
+      4,
+      null,
+      null,
+      null,
+      null,
+      null,
+      11
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 6,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 38,
+        "textA": "Lightning Damage:",
+        "textB": "per second",
+        "formulaA": "edmn",
+        "formulaB": "edmx"
+      },
+      {
+        "line": 23,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 5,
+        "textA": "Spikes:",
+        "textB": "",
+        "formulaA": "par1+lvl/par2+skill('Fire Trauma'.blvl)/3",
+        "formulaB": ""
+      }
+    ]
+  },
+  "257": {
+    "skillName": "Blade Sentinel",
+    "parameters": [
+      100,
+      12,
+      5,
+      3,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 7,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 72,
+        "textA": "Weapon Damage",
+        "textB": "",
+        "formulaA": "3",
+        "formulaB": "8"
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "258": {
+    "skillName": "Quickness",
+    "parameters": [
+      15,
+      70,
+      15,
+      60,
+      3000,
+      300,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 10,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Walk/Run Speed:",
+        "textB": "percent",
+        "formulaA": "dm12",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack Speed:",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "259": {
+    "skillName": "Fists of Fire",
+    "parameters": [
+      4,
+      4,
+      375,
+      50,
+      null,
+      null,
+      null,
+      12
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 2,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 17,
+        "textA": "fire damage:",
+        "textB": "Charge 3 -",
+        "formulaA": "m1eo*50/256",
+        "formulaB": "m1ey*50/256"
+      },
+      {
+        "line": 19,
+        "textA": "fire damage radius:",
+        "textB": "Charge 2 -",
+        "formulaA": "par1",
+        "formulaB": ""
+      },
+      {
+        "line": 24,
+        "textA": "fire damage:",
+        "textB": "Charge 1 -",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "260": {
+    "skillName": "Dragon Claw",
+    "parameters": [
+      50,
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      4
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 2,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Damage:",
+        "textB": "percent",
+        "formulaA": "ln12 + (skill('Claw Mastery'.blvl)) * par8",
+        "formulaB": ""
+      }
+    ]
+  },
+  "261": {
+    "skillName": "Charged Bolt Sentry",
+    "parameters": [
+      5,
+      null,
+      5,
+      0,
+      null,
+      null,
+      null,
+      6
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 13,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "262": {
+    "skillName": "Wake of Fire Sentry",
+    "parameters": [
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 13,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "263": {
+    "skillName": "Weapon Block",
+    "parameters": [
+      20,
+      65,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 0,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 7,
+        "textA": "percent chance",
+        "textB": "",
+        "formulaA": "dm12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "264": {
+    "skillName": "Cloak of Shadows",
+    "parameters": [
+      30,
+      30,
+      200,
+      25,
+      15,
+      3,
+      10,
+      3
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 13,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 2,
+        "textA": "Enemy Defense:",
+        "textB": "percent",
+        "formulaA": "\"-min(ln56,95)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Defense Bonus:",
+        "textB": "percent",
+        "formulaA": "ln78",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "265": {
+    "skillName": "Cobra Strike",
+    "parameters": [
+      40,
+      5,
+      375,
+      50,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 2,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Charge 3 -",
+        "textB": "percent life and mana stealing",
+        "formulaA": "2*ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Charge 2 -",
+        "textB": "percent life and mana stealing",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Charge 1 -",
+        "textB": "percent life stealing",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "266": {
+    "skillName": "Blade Fury",
+    "parameters": [
+      0,
+      0,
+      3,
+      5,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 0,
+      "base": 8,
+      "perLevel": 1,
+      "shift": 5
+    },
+    "effects": [
+      {
+        "line": 61,
+        "textA": "Mana Cost:",
+        "textB": "per blade",
+        "formulaA": "usmc",
+        "formulaB": "10"
+      },
+      {
+        "line": 72,
+        "textA": "Weapon Damage",
+        "textB": "",
+        "formulaA": "3",
+        "formulaB": "4"
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "267": {
+    "skillName": "Fade",
+    "parameters": [
+      10,
+      75,
+      40,
+      90,
+      3000,
+      300,
+      1,
+      1
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 10,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln56",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Resist All:",
+        "textB": "percent",
+        "formulaA": "dm12",
+        "formulaB": ""
+      },
+      {
+        "line": 3,
+        "textA": "Reduces curse duration by",
+        "textB": "percent",
+        "formulaA": "dm34",
+        "formulaB": ""
+      }
+    ]
+  },
+  "268": {
+    "skillName": "Shadow Warrior",
+    "parameters": [
+      15,
+      40,
+      12,
+      0,
+      18,
+      2,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 54,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Defense Bonus:",
+        "textB": "percent",
+        "formulaA": "(lvl-1)*par3",
+        "formulaB": ""
+      },
+      {
+        "line": 4,
+        "textA": "Attack:",
+        "textB": "",
+        "formulaA": "lvl*par2",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(lvl-1)*par1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "269": {
+    "skillName": "Claws of Thunder",
+    "parameters": [
+      4,
+      null,
+      375,
+      50,
+      null,
+      null,
+      null,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 62,
+        "textA": "Charge 3 -",
+        "textB": "charged bolt damage:",
+        "formulaA": "m3en",
+        "formulaB": "m3ex"
+      },
+      {
+        "line": 62,
+        "textA": "Charge 2 -",
+        "textB": "nova damage:",
+        "formulaA": "m2en",
+        "formulaB": "m2ex"
+      },
+      {
+        "line": 24,
+        "textA": "lightning damage:",
+        "textB": "Charge 1 -",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "270": {
+    "skillName": "Dragon Tail",
+    "parameters": [
+      50,
+      10,
+      6,
+      -40,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 10,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "fire damage:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "271": {
+    "skillName": "Lightning Sentry",
+    "parameters": [
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      12
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 20,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "272": {
+    "skillName": "Inferno Sentry",
+    "parameters": [
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10,
+      7
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 20,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 59,
+        "textA": "Fire Damage:",
+        "textB": "",
+        "formulaA": "edns*25/768",
+        "formulaB": "edxs*25/768"
+      }
+    ]
+  },
+  "273": {
+    "skillName": "Mind Blast",
+    "parameters": [
+      50,
+      5,
+      150,
+      100,
+      15,
+      40,
+      4,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 15,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 3,
+        "textA": "Chance to convert:",
+        "textB": "percent",
+        "formulaA": "dm56",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Stun Length:",
+        "textB": "",
+        "formulaA": "\"min(250,edln)\"",
+        "formulaB": ""
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "274": {
+    "skillName": "Blades of Ice",
+    "parameters": [
+      6,
+      3,
+      375,
+      50,
+      1,
+      null,
+      null,
+      8
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 3,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "freeze duration:",
+        "textB": "Charge 3 -",
+        "formulaA": "edln",
+        "formulaB": ""
+      },
+      {
+        "line": 19,
+        "textA": "cold damage radius:",
+        "textB": "Charge 2 -",
+        "formulaA": "par1",
+        "formulaB": ""
+      },
+      {
+        "line": 24,
+        "textA": "cold damage:",
+        "textB": "Charge 1 -",
+        "formulaA": "par1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "275": {
+    "skillName": "Dragon Flight",
+    "parameters": [
+      100,
+      25,
+      null,
+      null,
+      null,
+      null,
+      27,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 15,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Kick Damage:",
+        "textB": "percent",
+        "formulaA": "ln12",
+        "formulaB": ""
+      }
+    ]
+  },
+  "276": {
+    "skillName": "Death Sentry",
+    "parameters": [
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      12
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 20,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 10,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 37,
+        "textA": "Radius:",
+        "textB": "",
+        "formulaA": "skill('mon death sentry'.par3) + skill('mon death sentry'.par4) * (lvl - 1)",
+        "formulaB": ""
+      }
+    ]
+  },
+  "277": {
+    "skillName": "Blade Shield",
+    "parameters": [
+      500,
+      125,
+      25,
+      6,
+      null,
+      null,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 27,
+      "perLevel": 2,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 72,
+        "textA": "Weapon Damage",
+        "textB": "",
+        "formulaA": "1",
+        "formulaB": "4"
+      },
+      {
+        "line": 9,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "278": {
+    "skillName": "Venom",
+    "parameters": [
+      3000,
+      100,
+      0,
+      0,
+      0,
+      0,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 12,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 12,
+        "textA": "Duration:",
+        "textB": "",
+        "formulaA": "ln12",
+        "formulaB": ""
+      },
+      {
+        "line": 14,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      }
+    ]
+  },
+  "279": {
+    "skillName": "Shadow Master",
+    "parameters": [
+      15,
+      40,
+      5,
+      90,
+      24,
+      3,
+      null,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 70,
+      "perLevel": 1,
+      "shift": 7
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Resist All:",
+        "textB": "percent",
+        "formulaA": "((110*(lvl-1))/(lvl+5)*(par4-par3))/100+par3",
+        "formulaB": ""
+      },
+      {
+        "line": 4,
+        "textA": "Attack:",
+        "textB": "",
+        "formulaA": "lvl*par2",
+        "formulaB": ""
+      },
+      {
+        "line": 13,
+        "textA": "",
+        "textB": "",
+        "formulaA": "(lvl-1)*par1",
+        "formulaB": ""
+      }
+    ]
+  },
+  "280": {
+    "skillName": "Royal Strike",
+    "parameters": [
+      8,
+      6,
+      30,
+      15,
+      16,
+      10,
+      25,
+      null
+    ],
+    "mana": {
+      "minimum": 1,
+      "base": 4,
+      "perLevel": 0,
+      "shift": 8
+    },
+    "effects": [
+      {
+        "line": 1,
+        "textA": "",
+        "textB": "",
+        "formulaA": "",
+        "formulaB": ""
+      },
+      {
+        "line": 2,
+        "textA": "Attack:",
+        "textB": "percent",
+        "formulaA": "toht",
+        "formulaB": ""
+      },
+      {
+        "line": 62,
+        "textA": "Charge 3 -",
+        "textB": "chaos ice bolt damage:",
+        "formulaA": "m3en",
+        "formulaB": "m3ex"
+      },
+      {
+        "line": 62,
+        "textA": "Charge 2 -",
+        "textB": "chain lightning damage:",
+        "formulaA": "m2en",
+        "formulaB": "m2ex"
+      },
+      {
+        "line": 38,
+        "textA": "Fire Explosion Damage:",
+        "textB": "per second",
+        "formulaA": "miss('royalstrikemeteorfire'.edns)*75/256",
+        "formulaB": "miss('royalstrikemeteorfire'.edxs)*75/256"
+      },
+      {
+        "line": 62,
+        "textA": "Charge 1 -",
+        "textB": "meteor damage:",
+        "formulaA": "m1en",
+        "formulaB": "m1ex"
+      }
+    ]
+  }
+}

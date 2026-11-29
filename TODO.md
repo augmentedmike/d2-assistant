@@ -17,7 +17,11 @@ This is the public project task list. Completed work is recorded in `CHANGELOG.m
 - [x] Record the engineering standards and measured quality baseline, including complexity hotspots and test limitations.
 - [x] Save and restore the selected game-save folder in the app's local settings database, migrating the previous WebView preference.
 - [ ] Improve decoding for magical, rare, set, unique, crafted, and runeword item requirements.
-- [ ] Add starter build knowledge and build-aware item matching.
+- [x] Bundle an initial versioned classic LoD item-data snapshot with documented provenance and patch scope.
+- [x] Keep appraisal deterministic and offline using shipped data; make no runtime model, LLM, or network request.
+- [x] Add an early post-identification bank appraisal for recognized magic affixes and named unique/set items; compare observed stats with a source range only when the mapping is unambiguous.
+- [ ] Expand appraisal for automatic/crafted affixes, broader stat mappings, runeword-base eligibility, and meaningful scoring across more item types.
+- [ ] Add build-aware gear suggestions from a loaded character's skills, attributes, level, and current equipment; let users choose/correct ambiguous build profiles and explain every recommendation.
 - [ ] Add a broader, sanitized fixture set for supported classic save formats.
 - [ ] Invite current-release D2R players to help design/validate a separate D2R offline-save adapter and item tables.
 - [ ] Design a local item fingerprint/duplicate-screening utility; specify inputs, collision limits, and confidence labels before implementation.
@@ -26,12 +30,14 @@ This is the public project task list. Completed work is recorded in `CHANGELOG.m
 - [ ] Review accessibility, keyboard use, and small-window layouts.
 - [ ] Add code signing and notarization if credentials become available.
 
-## Next version — character editing and backup recovery
+## Character editing and backup recovery
 
 - [x] Lock save-changing operations while a Diablo II or D2R process is running; identify the loaded character if a reliable platform signal becomes available.
 
 - [x] Add classic LoD skill trees with current allocations, prerequisites, and unspent points.
 - [x] Add locally bundled original classic skill icons to the Character Lab skill trees.
+- [x] Add hover/focus skill popovers with the classic in-game description, hard-point limit, allocation, level gate, and prerequisites.
+- [x] Show table-calculated current-rank and next-rank skill effects where the bundled classic formula can be evaluated; identify calculations as hard-point-only and do not guess unsupported formulas.
 - [x] Allow skill allocation only from unspent earned skill points; permit respec/reallocation of already spent points without increasing the earned total.
 - [x] Allow attribute allocation only from unspent earned stat points; permit respec/reallocation of already spent points without increasing the earned total.
 - [x] Allow direct target-value entry for attribute points, capped at the character's available earned points.

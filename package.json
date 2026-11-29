@@ -27,6 +27,7 @@
     "test:frontend": "bun test tests-ts",
     "test:rust": "cargo test --manifest-path src-rs/Cargo.toml",
     "release": "bun scripts/release.ts",
+    "data:extract-skill-descriptions": "bun scripts/extract-classic-skill-descriptions.ts",
     "preview": "vite preview",
     "tauri:dev": "tauri dev --config src-rs/tauri.conf.json",
     "tauri:build": "tauri build --config src-rs/tauri.conf.json"

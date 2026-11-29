@@ -17,8 +17,9 @@ D2 Assistant helps organize classic Diablo II items and move selected gear back 
 - **Bulk item movement:** select items from a character's inventory or private stash to deposit into the shared bank, or select bank items and place them into a chosen character's inventory or private stash. Every character write targets the chosen save in place, with a verified backup and output validation.
 - **Duplicate review:** detect matching nonzero item fingerprints in the bank and avoid repeat transfers. Batch deposits skip individually identified repeats while allowing other selected items to move. Seed-zero items cannot be distinguished by that fingerprint method.
 - **Detailed item inspection:** hover or keyboard-focus an item for its decoded properties, sockets, quality, requirements, and other available details. Properties are formatted by item type, and unknown values remain explicitly unknown.
+- **Offline item appraisal preview:** inspect an identified bank item’s recognized magic affixes or named unique/set item, compare decoded property rolls with bundled classic LoD source ranges where the mapping is unambiguous, and see when a value cannot be scored. Unidentified items do not reveal guessed hidden stats. This is an early appraisal pass; full affix coverage, runeword-base evaluation, and gear recommendations are still in development.
 - **Character pages:** inspect character class, level, stats, equipment, inventory, and private stash in separate Overview, Items, Skills & stats, and Backups tabs.
-- **Skill and attribute editing:** view all seven classic LoD skill trees with original skill icons. Spend only earned unspent points, observe level/prerequisite rules, reallocate spent points, or respec. Writes are confirmed, backed up, validated, and limited to supported version 96 saves.
+- **Skill and attribute editing:** view all seven classic LoD skill trees with original skill icons. Hover or focus a skill for its classic description and supported table-calculated effects at the current and next rank. Spend only earned unspent points, observe level/prerequisite rules, reallocate spent points, or respec. Writes are confirmed, backed up, validated, and limited to supported version 96 saves.
 - **Gold editing:** edit carried (belt/inventory) and stash gold separately, with game limits applied and a Max out action for each balance.
 - **Versioned recovery:** automatic local character backups are on by default. New versions are created only when save contents change; the history shows the newest five first and supports restore with a preserved current save.
 - **Live-game write protection:** while Diablo II or D2R is running, character and stash files are read only. The game process does not reliably reveal which character is loaded, so the lock covers all save files until the game exits.
@@ -96,7 +97,7 @@ See the [desktop release process](docs/RELEASING.md) for the preflight command a
 
 ## Roadmap
 
-- **Next version:** add saved build plans that compare a character's target skills and stats with gear already in the local bank. The development build now includes classic skill trees, point-conserving skill/attribute respecs, separate carried and stash gold editing, default-on changed-save backups, and five-at-a-time backup history.
+- **Next version:** expand appraisal coverage and add saved build plans that compare a character's target skills and stats with gear already in the local bank.
 - Invite D2R contributors to bring current-version save-format knowledge and sanitized fixtures; explore local fingerprint analysis for duplicate screening without connecting to Battle.net.
 - Improve item-property and requirement decoding.
 - Add optional, user-controlled experimental features.

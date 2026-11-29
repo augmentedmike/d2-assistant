@@ -4,12 +4,14 @@ mod d2s;
 mod d2x;
 mod database;
 mod grid;
+mod item_knowledge;
 mod items;
 
 use ::d2s::{D2Save, StatId};
 use bank_commands::{
-    bank_add_item, bank_delete_item, bank_deposit_character_items, bank_export_items,
-    bank_find_duplicates, bank_get_items, bank_import_stash_items, character_storage_items,
+    bank_add_item, bank_appraise_item, bank_delete_item, bank_deposit_character_items,
+    bank_export_items, bank_find_duplicates, bank_get_items, bank_import_stash_items,
+    character_storage_items,
 };
 use d2s::{CharacterData, parse_d2s};
 use d2x::{StashData, parse_d2x};
@@ -819,6 +821,7 @@ pub fn run() {
             bank_add_item,
             bank_delete_item,
             bank_get_items,
+            bank_appraise_item,
             bank_find_duplicates,
             bank_import_stash_items,
             bank_deposit_character_items,

@@ -4,6 +4,7 @@ use crate::bank::BankItem;
 use crate::d2x::{empty_d2x_stash, read_transferable_stash_items};
 use crate::database::open_app_db;
 use crate::grid::{find_grid_space, mark_grid};
+use crate::item_knowledge::{self, ItemAppraisal};
 use crate::{
     capture_character_backup, ensure_diablo_closed, now_secs, unique_sidecar_path,
     update_character_save_state,
@@ -162,6 +163,27 @@ pub fn bank_get_items(app: tauri::AppHandle) -> Result<Vec<BankItem>, String> {
         .map_err(|e| format!("collect error: {}", e))?;
 
     Ok(items)
+}
+
+/// Return a local, deterministic appraisal for a single item already in the bank.
+#[command]
+pub fn bank_appraise_item(app: tauri::AppHandle, id: i64) -> Result<ItemAppraisal, String> {
+    let conn = open_app_db(&app)?;
+    let item_data: Vec<u8> = conn
+        .query_row(
+            "SELECT item_data FROM bank_items WHERE id = ?1",
+            [id],
+            |row| row.get(0),
+        )
+        .map_err(|error| format!("could not read bank item data: {error}"))?;
+    let txt = TxtData::embedded();
+    let item = Item::read(&mut BitReader::new(&item_data), txt, 96)
+        .map_err(|error| format!("could not decode item for appraisal: {error}"))?;
+    let mut appraisal = item_knowledge::appraise(&item, 96, txt);
+    let (base_item, item_type) = bank_base_details(&appraisal.code, txt);
+    appraisal.base_item = base_item;
+    appraisal.item_type = item_type;
+    Ok(appraisal)
 }
 
 /// Find high-confidence duplicate fingerprints in the bank. Seed-zero items are omitted

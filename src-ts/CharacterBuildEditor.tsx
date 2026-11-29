@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import skillCatalogJson from './data/classic-skills-v96.json'
+import skillDescriptionsJson from './data/classic-skill-descriptions-v96.json'
+import { getSkillEffectValues } from './skillMechanics'
 import { characterBuildData, editCharacterBuild } from './lib/tauri'
 import type { CharacterBuildData, CharacterData, CharacterListing } from './lib/tauri'
 
@@ -17,6 +19,7 @@ type SkillDefinition = {
 
 type ClassSkillData = { name: string; skillOffset: number; skills: SkillDefinition[] }
 const skillCatalog = skillCatalogJson as Record<string, ClassSkillData>
+const skillDescriptions = skillDescriptionsJson as Record<string, { short: string; description: string }>
 const attributeBase: Record<string, [number, number, number, number]> = {
   Amazon: [20, 25, 20, 15], Sorceress: [10, 25, 10, 35], Necromancer: [15, 25, 15, 25],
   Paladin: [25, 20, 25, 15], Barbarian: [30, 20, 25, 10], Druid: [15, 20, 25, 20], Assassin: [20, 20, 20, 25],
@@ -131,15 +134,17 @@ export default function CharacterBuildEditor({ selected, character, onSaved, rea
         const hasPrerequisites = skill.prerequisites.every((required) => current[required] > 0)
         if (character.level < skill.requiredLevel || !hasPrerequisites || value >= skill.maxLevel || skillBudget - spent < 1) return current
       } else {
-        const hasAllocatedDependents = rules.skills.some((dependent, dependentIndex) =>
-          (current[dependentIndex] ?? 0) > 0 && dependent.prerequisites.includes(index))
-        if (value === 0 || hasAllocatedDependents) return current
+        if (value === 0 || (value === 1 && hasAllocatedDependents(index, current))) return current
       }
       const next = [...current]
       next[index] = value + delta
       return next
     })
   }
+
+  const hasAllocatedDependents = (skillIndex: number, levels: number[]) => rules?.skills.some((dependent, dependentIndex) =>
+    (levels[dependentIndex] ?? 0) > 0 && dependent.prerequisites.includes(skillIndex),
+  ) ?? false
 
   const resetAllocations = () => {
     if (!bases || !rules) return
@@ -193,7 +198,7 @@ export default function CharacterBuildEditor({ selected, character, onSaved, rea
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-200">Skills & character points</h2>
-          <p className="mt-1 text-xs text-gray-400">Points already spent can be reclaimed and reassigned. The editor never increases the earned point total.</p>
+          <p className="mt-1 text-xs text-gray-400">Points already spent can be reclaimed and reassigned. Keep one point in a prerequisite while dependent skills have points. The editor never increases the earned point total.</p>
           {readOnly && <p className="mt-2 text-xs text-amber-300">Read only while Diablo II or D2R is running.</p>}
         </div>
         <button type="button" onClick={resetAllocations} disabled={busy || !hasAllocations} className="rounded border border-neutral-700 px-3 py-1.5 text-xs text-gray-200 hover:border-red-700 disabled:opacity-40">Respec all</button>
@@ -234,9 +239,39 @@ export default function CharacterBuildEditor({ selected, character, onSaved, rea
         {activeTreeNames.map((name, index) => <button key={name} type="button" onClick={() => setActiveTree(index)} className={`rounded px-3 py-1.5 text-sm ${activeTree === index ? 'bg-red-900/60 text-amber-100' : 'text-gray-400 hover:text-white'}`}>{name}</button>)}
       </div>
       <div className="grid grid-cols-3 gap-2" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gridAutoRows: 'minmax(5.5rem, auto)' }}>
-        {rules.skills.map((skill, index) => skill.tree === activeTree && <article key={skill.id} style={{ gridColumn: skill.column + 1, gridRow: skill.row + 1 }} className="flex min-w-0 flex-col justify-between rounded border border-neutral-800 bg-neutral-950 p-2">
+        {rules.skills.map((skill, index) => skill.tree === activeTree && <article key={skill.id} style={{ gridColumn: skill.column + 1, gridRow: skill.row + 1 }} className="group/skill relative z-0 flex min-w-0 flex-col justify-between rounded border border-neutral-800 bg-neutral-950 p-2 hover:z-30 focus-within:z-30">
+          {(() => {
+            const rank = skills[index] ?? 0
+            const nextRank = rank < skill.maxLevel ? rank + 1 : null
+            const currentEffects = getSkillEffectValues(skill.id, rank, skills, rules.skills)
+            const nextEffects = nextRank === null ? [] : getSkillEffectValues(skill.id, nextRank, skills, rules.skills)
+            return <>
           <div className="flex items-start justify-between gap-2"><div className="flex min-w-0 items-start gap-2"><img src={`/skill-icons/${skill.icon}`} alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded border border-neutral-800 bg-black object-contain" /><div className="min-w-0"><h4 className="text-sm font-medium text-gray-100">{skill.name}</h4><p className="mt-0.5 text-[11px] text-gray-500">Level {skill.requiredLevel}{skill.prerequisites.length ? ` · needs ${skill.prerequisites.map((prerequisite) => rules.skills[prerequisite]?.name).join(', ')}` : ''}</p></div></div><span className="rounded bg-neutral-800 px-2 py-0.5 text-sm font-semibold text-amber-200">{skills[index] ?? 0}</span></div>
-          <div className="mt-2 flex justify-end gap-2"><button type="button" aria-label={`Remove point from ${skill.name}`} disabled={busy || (skills[index] ?? 0) === 0 || rules.skills.some((dependent, depIndex) => (skills[depIndex] ?? 0) > 0 && dependent.prerequisites.includes(index))} onClick={() => changeSkill(index, -1)} className="h-7 w-8 rounded border border-neutral-700 text-gray-300 hover:border-red-700 disabled:opacity-30">−</button><button type="button" aria-label={`Add point to ${skill.name}`} title={character.level < skill.requiredLevel ? `Requires character level ${skill.requiredLevel}` : undefined} disabled={busy || unspentSkills < 1 || (skills[index] ?? 0) >= skill.maxLevel || character.level < skill.requiredLevel || !skill.prerequisites.every((required) => skills[required] > 0)} onClick={() => changeSkill(index, 1)} className="h-7 w-8 rounded border border-amber-900 text-amber-300 hover:bg-amber-950/50 disabled:opacity-30">+</button></div>
+          <div role="tooltip" className={`invisible absolute top-[calc(100%+0.4rem)] ${skill.column === 2 ? 'right-0' : 'left-0'} z-50 w-72 max-w-[85vw] rounded-md border border-amber-800/70 bg-neutral-900 p-3 text-left opacity-0 shadow-xl transition-opacity group-hover/skill:visible group-hover/skill:opacity-100 group-focus-within/skill:visible group-focus-within/skill:opacity-100`}>
+            <h4 className="text-sm font-semibold text-amber-100">{skill.name}</h4>
+            <p className="mt-1 text-xs leading-relaxed text-gray-200">{skillDescriptions[String(skill.id)]?.description || skillDescriptions[String(skill.id)]?.short || 'Skill description is unavailable in the bundled classic data.'}</p>
+            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-neutral-700 pt-2 text-[11px]">
+              <div className="rounded bg-neutral-950/70 p-2">
+                <h5 className="font-semibold text-gray-300">{rank > 0 ? `At rank ${rank}` : 'Current rank'}</h5>
+                {rank > 0 && currentEffects.length > 0 ? <ul className="mt-1 space-y-1 text-gray-200">{currentEffects.map((effect, effectIndex) => <li key={effectIndex}>{effect.label}: <strong className="text-amber-200">{effect.value}</strong></li>)}</ul> : <p className="mt-1 text-gray-500">{rank > 0 ? 'No table formula available for this skill’s effects yet.' : 'Not allocated.'}</p>}
+              </div>
+              <div className="rounded bg-neutral-950/70 p-2">
+                <h5 className="font-semibold text-gray-300">{nextRank === null ? 'Maximum rank' : `At rank ${nextRank}`}</h5>
+                {nextRank !== null && nextEffects.length > 0 ? <ul className="mt-1 space-y-1 text-gray-200">{nextEffects.map((effect, effectIndex) => <li key={effectIndex}>{effect.label}: <strong className="text-amber-200">{effect.value}</strong></li>)}</ul> : <p className="mt-1 text-gray-500">{nextRank === null ? 'This skill is at its hard-point limit.' : 'No table formula available for this skill’s effects yet.'}</p>}
+              </div>
+            </div>
+            <p className="mt-2 text-[10px] text-gray-500">Calculated from bundled classic LoD skill tables using hard skill points; item skill bonuses are not included.</p>
+            <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-neutral-700 pt-2 text-[11px]">
+              <div><dt className="text-gray-500">Required level</dt><dd className="text-gray-200">{skill.requiredLevel}</dd></div>
+              <div><dt className="text-gray-500">Hard point limit</dt><dd className="text-gray-200">{skill.maxLevel}</dd></div>
+              <div><dt className="text-gray-500">Points allocated</dt><dd className="text-amber-200">{skills[index] ?? 0}</dd></div>
+              <div className="col-span-2"><dt className="text-gray-500">Prerequisites</dt><dd className="text-gray-200">{skill.prerequisites.length ? skill.prerequisites.map((prerequisite) => rules.skills[prerequisite]?.name).join(', ') : 'None'}</dd></div>
+            </dl>
+            <span className="sr-only">Focus the skill controls to keep this description open.</span>
+          </div>
+          <div className="mt-2 flex justify-end gap-2"><button type="button" aria-label={`Remove point from ${skill.name}`} title={hasAllocatedDependents(index, skills) && (skills[index] ?? 0) <= 1 ? 'Keep one point because another allocated skill requires it' : undefined} disabled={busy || (skills[index] ?? 0) === 0 || ((skills[index] ?? 0) === 1 && hasAllocatedDependents(index, skills))} onClick={() => changeSkill(index, -1)} className="h-7 w-8 rounded border border-neutral-700 text-gray-300 hover:border-red-700 disabled:opacity-30">−</button><button type="button" aria-label={`Add point to ${skill.name}`} title={character.level < skill.requiredLevel ? `Requires character level ${skill.requiredLevel}` : undefined} disabled={busy || unspentSkills < 1 || (skills[index] ?? 0) >= skill.maxLevel || character.level < skill.requiredLevel || !skill.prerequisites.every((required) => skills[required] > 0)} onClick={() => changeSkill(index, 1)} className="h-7 w-8 rounded border border-amber-900 text-amber-300 hover:bg-amber-950/50 disabled:opacity-30">+</button></div>
+            </>
+          })()}
         </article>)}
       </div>
 
