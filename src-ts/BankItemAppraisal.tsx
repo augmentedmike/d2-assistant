@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { bankAppraiseItem } from './lib/tauri'
 import type { ItemAppraisal } from './lib/tauri'
+import { formatStoredProperty } from './bankItemPresentation'
 
 export default function BankItemAppraisal({ itemId }: { itemId: number }) {
   const [open, setOpen] = useState(false)
@@ -60,7 +61,7 @@ export default function BankItemAppraisal({ itemId }: { itemId: number }) {
                 <h5 className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Observed rolls</h5>
                 <ul className="mt-1 space-y-1">
                   {appraisal.properties.map((property, index) => <li key={`${property.stat}-${index}`} className="flex flex-wrap items-baseline justify-between gap-x-3 text-xs">
-                    <span className="text-gray-200">{property.stat}</span>
+                    <span className="text-gray-200">{formatStoredProperty(`${property.stat} ${property.value >= 0 ? '+' : ''}${property.value}${property.layer ? ` (layer ${property.layer})` : ''}`)}</span>
                     <span className="text-right text-amber-100">{property.value}{property.minimum !== null && property.maximum !== null ? <span className="ml-1 text-gray-400">({property.minimum}–{property.maximum}{property.percentile !== null ? ` · ${property.percentile.toFixed(0)}% roll` : ''})</span> : <span className="ml-1 text-gray-500">({property.range_status})</span>}</span>
                   </li>)}
                 </ul>

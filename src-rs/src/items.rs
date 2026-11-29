@@ -53,6 +53,7 @@ pub struct ParsedItem {
     pub quality: Option<u8>,
     pub parent: u8,
     pub equipped_slot: u8,
+    pub variable_gfx_id: Option<u8>,
 }
 
 /// Parse one item starting at a `JM` header. Returns item + next byte offset.
@@ -112,6 +113,7 @@ pub fn parse_item_at(data: &[u8], offset: usize) -> Option<(ParsedItem, usize)> 
                 quality: None,
                 parent,
                 equipped_slot,
+                variable_gfx_id: None,
             },
             br.byte_pos(),
         ));
@@ -142,12 +144,18 @@ pub fn parse_item_at(data: &[u8], offset: usize) -> Option<(ParsedItem, usize)> 
                 quality: Some(2),
                 parent,
                 equipped_slot,
+                variable_gfx_id: None,
             },
             br.byte_pos(),
         ));
     }
 
     let quality = br.read(4).map(|value| value as u8);
+    let variable_gfx_id = if br.read(1)? == 1 {
+        Some(br.read(3)? as u8)
+    } else {
+        None
+    };
 
     // Complex items: length varies. Find the next top-level JM after current byte.
     // Nested socketed JM items are still `JM` — for bank gem import we only need simples.
@@ -169,6 +177,7 @@ pub fn parse_item_at(data: &[u8], offset: usize) -> Option<(ParsedItem, usize)> 
             quality,
             parent,
             equipped_slot,
+            variable_gfx_id,
         },
         next,
     ))

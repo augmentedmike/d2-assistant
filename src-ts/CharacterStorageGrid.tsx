@@ -3,9 +3,11 @@ import { createPortal } from 'react-dom'
 import type { CharacterStorageItem } from './lib/tauri'
 import { classicItemIcon } from './itemIcons'
 import { formatStoredProperty } from './bankItemPresentation'
+import ItemAppraisalSummary from './ItemAppraisalSummary'
 
 type Props = {
   title: string
+  characterClass: string
   columns: number
   rows: number
   items: CharacterStorageItem[]
@@ -20,6 +22,7 @@ type Props = {
 
 export default function CharacterStorageGrid({
   title,
+  characterClass,
   columns,
   rows,
   items,
@@ -35,10 +38,11 @@ export default function CharacterStorageGrid({
 
   function showDetails(item: CharacterStorageItem, element: HTMLElement) {
     const rect = element.getBoundingClientRect()
+    const maxHeight = Math.min(Math.floor(window.innerHeight * 0.8), window.innerHeight - 24)
     setHoverCard({
       item,
       left: Math.min(rect.right + 12, window.innerWidth - 336),
-      top: Math.min(rect.top, window.innerHeight - 340),
+      top: Math.max(12, Math.min(rect.top, window.innerHeight - maxHeight - 12)),
     })
   }
 
@@ -64,14 +68,13 @@ export default function CharacterStorageGrid({
         ))}
         {items.map((item) => {
           const isSelected = selected.has(item.item_index)
-          const icon = classicItemIcon(item.code)
+          const icon = classicItemIcon(item.code, item.variable_gfx_id)
           return (
             <button
               key={item.item_index}
               type="button"
               aria-pressed={isSelected}
               aria-label={`${isSelected ? 'Deselect' : 'Select'} ${item.name}`}
-              title={`${item.name} · ${item.code}`}
               onMouseEnter={(event) => showDetails(item, event.currentTarget)}
               onMouseLeave={() => setHoverCard(null)}
               onFocus={(event) => showDetails(item, event.currentTarget)}
@@ -93,8 +96,8 @@ export default function CharacterStorageGrid({
       {hoverCard && createPortal(
         <aside
           role="tooltip"
-          className="pointer-events-none fixed z-[1000] w-[min(320px,calc(100vw-24px))] max-h-[min(320px,calc(100vh-24px))] overflow-auto rounded-md border border-amber-700/70 bg-neutral-950/95 p-3 text-sm shadow-2xl shadow-black/70"
-          style={{ left: Math.max(12, hoverCard.left), top: Math.max(12, hoverCard.top) }}
+          className="pointer-events-none fixed z-[1000] w-[min(320px,calc(100vw-24px))] overflow-auto rounded-md border border-amber-700/70 bg-neutral-950/95 p-3 text-sm shadow-2xl shadow-black/70"
+          style={{ left: Math.max(12, hoverCard.left), top: Math.max(12, hoverCard.top), maxHeight: `${Math.min(Math.floor(window.innerHeight * 0.8), window.innerHeight - 24)}px` }}
         >
           <div className="mb-2 border-b border-neutral-800 pb-2">
             <h3 className="font-semibold text-amber-100">{hoverCard.item.name}</h3>
@@ -103,6 +106,7 @@ export default function CharacterStorageGrid({
           <ul className="space-y-1 text-xs text-gray-200">
             {hoverCard.item.details.map((detail, index) => <li key={`${index}-${detail}`}>{formatStoredProperty(detail)}</li>)}
           </ul>
+          {hoverCard.item.appraisal && <ItemAppraisalSummary appraisal={hoverCard.item.appraisal} characterClass={characterClass} />}
         </aside>,
         document.body,
       )}

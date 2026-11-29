@@ -51,15 +51,18 @@ export interface EquippedItem {
   identified: boolean
   ethereal: boolean
   socketed: boolean
+  variable_gfx_id: number | null
 }
 
 export interface CharacterStorageItem {
   item_index: number
   code: string
+  variable_gfx_id: number | null
   name: string
   seed: number
   fingerprint: string
   details: string[]
+  appraisal: ItemAppraisal | null
   x: number
   y: number
   width: number
@@ -69,6 +72,17 @@ export interface CharacterStorageItem {
 export interface CharacterStorageItems {
   inventory: CharacterStorageItem[]
   stash: CharacterStorageItem[]
+  equipped: CharacterEquippedItem[]
+}
+
+export interface CharacterEquippedItem {
+  item_index: number
+  code: string
+  variable_gfx_id: number | null
+  name: string
+  slot: string
+  identified: boolean
+  appraisal: ItemAppraisal | null
 }
 
 export interface StashData {
@@ -85,6 +99,7 @@ export interface BankItem {
   class_req: string
   sockets: number
   icon_path: string | null
+  variable_gfx_id: number | null
   source_character: string
   banked_at: number
   updated_at: number
@@ -94,6 +109,7 @@ export interface BankItem {
 
 export interface AppraisedProperty {
   stat: string
+  layer: number
   value: number
   minimum: number | null
   maximum: number | null

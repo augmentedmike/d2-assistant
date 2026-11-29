@@ -72,6 +72,7 @@ pub struct EquippedItem {
     pub identified: bool,
     pub ethereal: bool,
     pub socketed: bool,
+    pub variable_gfx_id: Option<u8>,
 }
 
 #[derive(Default)]
@@ -210,6 +211,7 @@ fn parse_equipped_items(data: &[u8], stats_end: usize) -> Vec<EquippedItem> {
             identified: item.identified,
             ethereal: item.ethereal,
             socketed: item.socketed,
+            variable_gfx_id: item.variable_gfx_id,
         });
     }
     equipped

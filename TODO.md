@@ -20,6 +20,10 @@ This is the public project task list. Completed work is recorded in `CHANGELOG.m
 - [x] Bundle an initial versioned classic LoD item-data snapshot with documented provenance and patch scope.
 - [x] Keep appraisal deterministic and offline using shipped data; make no runtime model, LLM, or network request.
 - [x] Add an early post-identification bank appraisal for recognized magic affixes and named unique/set items; compare observed stats with a source range only when the mapping is unambiguous.
+- [x] Show the same read-only appraisal data on identified items in the selected character's inventory and private stash without banking them.
+- [x] Show read-only appraisal on equipped character items and preserve hover-card access while the game is open.
+- [x] Preserve property layers so class-specific skill bonuses can be labeled and matched to the selected character.
+- [ ] Add build-aware usefulness and keep/drop guidance, distinct from the item's raw affix roll percentiles.
 - [ ] Expand appraisal for automatic/crafted affixes, broader stat mappings, runeword-base eligibility, and meaningful scoring across more item types.
 - [ ] Add build-aware gear suggestions from a loaded character's skills, attributes, level, and current equipment; let users choose/correct ambiguous build profiles and explain every recommendation.
 - [ ] Add a broader, sanitized fixture set for supported classic save formats.

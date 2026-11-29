@@ -2,10 +2,10 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { open } from '@tauri-apps/plugin-dialog'
 import Runewords from './Runewords'
 import CharacterBuildEditor from './CharacterBuildEditor'
+import CharacterEquipmentCard from './CharacterEquipmentCard'
 import BankItemAppraisal from './BankItemAppraisal'
 import CharacterStorageGrid from './CharacterStorageGrid'
 import AffixFilter from './AffixFilter'
-import { classicItemIcon } from './itemIcons'
 import { bankItemDetails, filterBankItems, itemCompatibility, validateGoldDrafts } from './bankItemPresentation'
 import type { Compatibility } from './bankItemPresentation'
 import {
@@ -65,7 +65,7 @@ export default function App() {
   const [characters, setCharacters] = useState<CharacterListing[]>([])
   const [selected, setSelected] = useState<CharacterListing | null>(null)
   const [characterData, setCharacterData] = useState<CharacterData | null>(null)
-  const [characterStorage, setCharacterStorage] = useState<CharacterStorageItems>({ inventory: [], stash: [] })
+  const [characterStorage, setCharacterStorage] = useState<CharacterStorageItems>({ inventory: [], stash: [], equipped: [] })
   const [characterStorageSelection, setCharacterStorageSelection] = useState<{ inventory: Set<number>; stash: Set<number> }>({ inventory: new Set(), stash: new Set() })
   const [characterBackups, setCharacterBackups] = useState<CharacterBackupVersion[]>([])
   const [showAllCharacterBackups, setShowAllCharacterBackups] = useState(false)
@@ -239,7 +239,7 @@ export default function App() {
       setCharacterSubtab('overview')
       setCharacterData(null)
       setCharacterBackups([])
-      setCharacterStorage({ inventory: [], stash: [] })
+      setCharacterStorage({ inventory: [], stash: [], equipped: [] })
       setCharacterStorageSelection({ inventory: new Set(), stash: new Set() })
     }
     setLoading(true)
@@ -262,7 +262,7 @@ export default function App() {
       if (resetSubtab) {
         setCharacterData(null)
         setCharacterBackups([])
-        setCharacterStorage({ inventory: [], stash: [] })
+        setCharacterStorage({ inventory: [], stash: [], equipped: [] })
         setCarriedGoldDraft('')
         setStashGoldDraft('')
       }
@@ -690,6 +690,7 @@ export default function App() {
                   {characterSubtab === 'items' && <div className="mb-6 space-y-4">
                     <CharacterStorageGrid
                       title="Inventory (10 × 4)"
+                      characterClass={characterData.class}
                       columns={10}
                       rows={4}
                       items={characterStorage.inventory}
@@ -708,6 +709,7 @@ export default function App() {
                     />
                     <CharacterStorageGrid
                       title="Private stash (6 × 8)"
+                      characterClass={characterData.class}
                       columns={6}
                       rows={8}
                       items={characterStorage.stash}
@@ -959,26 +961,10 @@ export default function App() {
                         <p className="text-sm text-gray-500">No equipped items were recognized in this save.</p>
                       ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {characterData.equipped_items.map((item) => (
-                            <div key={`${item.slot}-${item.code}`} className="flex items-start justify-between gap-3 rounded border border-neutral-800 bg-neutral-950/50 p-3">
-                              <div className="flex min-w-0 items-center gap-3">
-                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded border border-neutral-800 bg-black/40 p-1">
-                                  {classicItemIcon(item.code) ? <img src={classicItemIcon(item.code)!} alt="" className="max-h-full max-w-full object-contain" draggable={false} /> : <span className="font-mono text-[9px] text-neutral-600">{item.code}</span>}
-                                </div>
-                                <div className="min-w-0">
-                                  <div className="text-sm font-medium text-white">{item.name}</div>
-                                  <div className="mt-1 text-xs text-gray-400">{item.slot} · {item.item_type} · {item.code}</div>
-                                </div>
-                              </div>
-                              <div className="flex shrink-0 flex-wrap justify-end gap-1">
-                                <span className="rounded bg-neutral-800 px-1.5 py-0.5 text-[10px] text-gray-300">
-                                  {item.identified ? 'Identified' : 'Unidentified'}
-                                </span>
-                                {item.ethereal && <span className="rounded bg-neutral-800 px-1.5 py-0.5 text-[10px] text-neutral-300">Ethereal</span>}
-                                {item.socketed && <span className="rounded bg-amber-950/50 px-1.5 py-0.5 text-[10px] text-amber-300">Socketed</span>}
-                              </div>
-                            </div>
-                          ))}
+                          {characterData.equipped_items.map((item) => {
+                            const appraisal = characterStorage.equipped.find((savedItem) => savedItem.code === item.code && savedItem.identified)?.appraisal ?? null
+                            return <CharacterEquipmentCard key={`${item.slot}-${item.code}`} item={item} appraisal={appraisal} characterClass={characterData.class} />
+                          })}
                         </div>
                       )}
                     </section>}

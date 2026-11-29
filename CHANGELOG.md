@@ -12,6 +12,11 @@
 - Added current-rank and next-rank skill effects to hover cards using locally bundled classic formulas, including Bone Armor absorption and Bone Wall/Bone Prison synergies.
 - Resolved formula synergies through class skill IDs and allocated hard points; unsupported formulas remain uncalculated instead of guessed.
 - Kept observed appraisal values outside a source range unscored instead of clamping them to a misleading percentile.
+- Fixed small, medium, and large charm icons to use the item's actual randomly selected classic inventory graphic.
+- Added read-only appraisal details to identified items in character inventory and private-stash hover cards, without requiring bank transfer.
+- Included equipped items in direct character appraisal and identify class-specific skill bonuses that match the selected character.
+- Removed the browser's native item-title tooltip so it no longer covers the custom item detail card.
+- Expanded character item hover cards to fit the viewport and scroll when item details exceed the available height.
 
 ## 0.2.0 — 2026-11-27
 

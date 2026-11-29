@@ -227,7 +227,7 @@ export function bankItemDetails(item: BankItem): BankItemDetails {
     })
   }
 
-  return { type, rarity, iconPath: item.icon_path ?? classicItemIcon(code), properties, attributes }
+  return { type, rarity, iconPath: item.icon_path ?? classicItemIcon(code, item.variable_gfx_id), properties, attributes }
 }
 
 export function itemCompatibility(item: BankItem, character: CharacterListing | undefined): Compatibility {

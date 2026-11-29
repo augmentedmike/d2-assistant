@@ -46,6 +46,7 @@ pub(crate) struct NamedItemKnowledge {
 #[derive(Debug, Clone, Serialize)]
 pub(crate) struct AppraisedProperty {
     pub stat: String,
+    pub layer: i32,
     pub value: i64,
     pub minimum: Option<i32>,
     pub maximum: Option<i32>,
@@ -311,6 +312,7 @@ pub(crate) fn appraise(item: &::d2s::Item, version: u32, txt: &::d2s::TxtData) -
         };
         properties.push(AppraisedProperty {
             stat: stat_name,
+            layer: stat.layer,
             value,
             minimum,
             maximum,

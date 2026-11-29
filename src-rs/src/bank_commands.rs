@@ -34,10 +34,12 @@ pub struct BankImportResult {
 pub struct CharacterStorageItem {
     item_index: usize,
     code: String,
+    variable_gfx_id: Option<u8>,
     name: String,
     seed: u32,
     fingerprint: String,
     details: Vec<String>,
+    appraisal: Option<ItemAppraisal>,
     x: u8,
     y: u8,
     width: u8,
@@ -56,6 +58,18 @@ pub struct CharacterItemSelection {
 pub struct CharacterStorageItems {
     inventory: Vec<CharacterStorageItem>,
     stash: Vec<CharacterStorageItem>,
+    equipped: Vec<CharacterEquippedItem>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct CharacterEquippedItem {
+    item_index: usize,
+    code: String,
+    variable_gfx_id: Option<u8>,
+    name: String,
+    slot: String,
+    identified: bool,
+    appraisal: Option<ItemAppraisal>,
 }
 
 #[derive(Debug, Serialize)]
@@ -120,6 +134,7 @@ pub fn bank_add_item(
         class_req,
         sockets,
         icon_path,
+        variable_gfx_id: None,
         source_character,
         banked_at: now,
         updated_at: now,
@@ -131,11 +146,12 @@ pub fn bank_add_item(
 #[command]
 pub fn bank_get_items(app: tauri::AppHandle) -> Result<Vec<BankItem>, String> {
     let conn = open_app_db(&app)?;
+    let txt = TxtData::embedded();
 
     let mut stmt = conn
         .prepare(
             "SELECT id, base_item, affixes_json, level_req, class_req, sockets, icon_path, source_character, banked_at, updated_at,
-                    item_data IS NOT NULL, transferred_to
+                    item_data IS NOT NULL, transferred_to, item_data
              FROM bank_items
              ORDER BY banked_at DESC",
         )
@@ -143,6 +159,12 @@ pub fn bank_get_items(app: tauri::AppHandle) -> Result<Vec<BankItem>, String> {
 
     let items: Vec<BankItem> = stmt
         .query_map([], |row| {
+            let item_data: Option<Vec<u8>> = row.get(12)?;
+            let variable_gfx_id = item_data.and_then(|bytes| {
+                Item::read(&mut BitReader::new(&bytes), txt, 96)
+                    .ok()
+                    .and_then(|item| item.variable_gfx_id)
+            });
             Ok(BankItem {
                 id: row.get(0)?,
                 base_item: row.get(1)?,
@@ -151,6 +173,7 @@ pub fn bank_get_items(app: tauri::AppHandle) -> Result<Vec<BankItem>, String> {
                 class_req: row.get(4)?,
                 sockets: row.get(5)?,
                 icon_path: row.get(6)?,
+                variable_gfx_id,
                 source_character: row.get(7)?,
                 banked_at: row.get(8)?,
                 updated_at: row.get(9)?,
@@ -360,6 +383,7 @@ pub fn bank_import_stash_items(
             class_req: parsed.class_req,
             sockets,
             icon_path: None,
+            variable_gfx_id: None,
             source_character: STASH_SOURCE.into(),
             banked_at: now,
             updated_at: now,
@@ -415,7 +439,23 @@ pub fn character_storage_items(character_path: String) -> Result<CharacterStorag
         .collect::<Vec<_>>();
     let mut inventory = Vec::new();
     let mut stash = Vec::new();
+    let mut equipped = Vec::new();
     for (item_index, item) in save.items.0.iter().enumerate() {
+        if item.position.mode == ItemMode::Equipped {
+            let code = item.code_string();
+            let (name, _) = bank_base_details(&code, txt);
+            let appraisal = appraise_character_item(item, save.version, txt);
+            equipped.push(CharacterEquippedItem {
+                item_index,
+                code,
+                variable_gfx_id: item.variable_gfx_id,
+                name,
+                slot: format!("{:?}", item.position.body_location),
+                identified: item.flags.contains(::d2s::ItemFlags::IDENTIFIED),
+                appraisal,
+            });
+            continue;
+        }
         if item.position.mode != ItemMode::Stored
             || !matches!(
                 item.position.store_page,
@@ -501,10 +541,12 @@ pub fn character_storage_items(character_path: String) -> Result<CharacterStorag
         let storage_item = CharacterStorageItem {
             item_index,
             code: item.code_string(),
+            variable_gfx_id: item.variable_gfx_id,
             name,
             seed: item.seed,
             fingerprint: item_selection_fingerprint(item, txt, save.version)?,
             details,
+            appraisal: appraise_character_item(item, save.version, txt),
             x: item.position.inv_x,
             y: item.position.inv_y,
             width: info.inv_width.unwrap_or(1),
@@ -532,7 +574,22 @@ pub fn character_storage_items(character_path: String) -> Result<CharacterStorag
             _ => unreachable!(),
         }
     }
-    Ok(CharacterStorageItems { inventory, stash })
+    Ok(CharacterStorageItems {
+        inventory,
+        stash,
+        equipped,
+    })
+}
+
+fn appraise_character_item(item: &Item, version: u32, txt: &TxtData) -> Option<ItemAppraisal> {
+    if !item.flags.contains(::d2s::ItemFlags::IDENTIFIED) {
+        return None;
+    }
+    let mut appraisal = item_knowledge::appraise(item, version, txt);
+    let (base_item, item_type) = bank_base_details(&appraisal.code, txt);
+    appraisal.base_item = base_item;
+    appraisal.item_type = item_type;
+    Some(appraisal)
 }
 
 /// Move selected complete item records from a character's private stash or inventory to the bank.
