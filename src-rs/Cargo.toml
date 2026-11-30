@@ -1,6 +1,6 @@
 [package]
 name = "d2-assistant"
-version = "0.3.3"
+version = "0.3.4"
 description = "A safer, searchable item bank for offline Diablo II: Lord of Destruction."
 authors = ["augmentedmike"]
 license = "MIT"
