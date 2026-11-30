@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reinstated the game-running lock for transfers into and out of character saves after live-session testing showed Diablo II could overwrite those edits on logout.
+- Added a visible item-detail popover example to the character-storage illustration on the product site.
 - Replaced the sparse, unbalanced character-storage screenshot on the product site with a responsive, clearly labeled inventory/stash illustration using classic item sprites. Updated the Stealth runeword example to show the base item, ordered rune sockets, preserved base stats, level requirement, and completed bonuses.
 - Improved product-site SEO with canonical/Open Graph/Twitter metadata, SoftwareApplication structured data, and a sitemap referenced from robots.txt. Fixed responsive hero-logo distortion, added keyboard focus indicators, and increased mobile menu touch targets.
 - Added a footer credit linking to AugmentedMike's GitHub profile.

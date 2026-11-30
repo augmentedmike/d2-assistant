@@ -122,10 +122,10 @@
             <div class="feature-copy">
               <span class="feature-number">02 / CHARACTER STORAGE</span>
               <h3>Move exactly what you picked</h3>
-              <p>See the actual inventory and private-stash grids. Select individual items or a group; the app backs up and updates the selected character save in place.</p>
+              <p>Hover or focus an item to see its decoded details. Select items in inventory or private stash to move them to the shared bank, or transfer bank items back to a character. The app backs up and updates the selected save in place.</p>
             </div>
             <figure class="screen-frame">
-              <div class="storage-demo" role="img" aria-label="Illustration of a well-stocked character inventory and private stash with varied classic Diablo II items">
+              <div class="storage-demo" role="img" aria-label="Illustration of a well-stocked character inventory and private stash, a selected Grand Charm, and its item detail popover">
                 <div class="storage-demo-title"><span>NECROMANCER · LEVEL 25</span><span>INVENTORY <i>·</i> PRIVATE STASH</span></div>
                 <div class="storage-demo-boards">
                   <section class="demo-board-wrap" aria-label="Character inventory">
@@ -135,7 +135,7 @@
                       <span class="demo-item item-ring"><img src="/assets/item-icons/rin.png" alt=""></span>
                       <span class="demo-item item-amulet"><img src="/assets/item-icons/amu.png" alt=""></span>
                       <span class="demo-item item-sword"><img src="/assets/item-icons/crs.png" alt=""></span>
-                      <span class="demo-item item-charm"><img src="/assets/item-icons/ch3.png" alt=""></span>
+                      <span class="demo-item item-charm is-inspected"><img src="/assets/item-icons/ch3.png" alt=""></span>
                       <span class="demo-item item-shield"><img src="/assets/item-icons/kit.png" alt=""></span>
                       <span class="demo-item item-boots"><img src="/assets/item-icons/tbt.png" alt=""></span>
                       <span class="demo-item item-small-charm-a"><img src="/assets/item-icons/ch1.png" alt=""></span>
@@ -171,9 +171,22 @@
                     </div>
                   </section>
                 </div>
+                <aside class="demo-popover" aria-label="Example Grand Charm item details popover">
+                  <div class="demo-popover-header">
+                    <img src="/assets/item-icons/ch3.png" alt="">
+                    <div><span>ITEM DETAILS</span><strong>Grand Charm</strong><small>Code: cm3</small></div>
+                    <b>IDENTIFIED</b>
+                  </div>
+                  <div class="demo-popover-body">
+                    <span>Charm · Magic quality</span>
+                    <span>Level requirement: 42 · Class: Any</span>
+                    <ul><li>Item level 50</li><li>+1 to Summoning Skills (Necromancer Only)</li><li>+6 to Life</li></ul>
+                  </div>
+                  <div class="demo-popover-appraisal"><span>APPRAISAL</span><b>Recognized affixes · local roll data</b></div>
+                </aside>
                 <div class="demo-transfer"><span>4 selected across both grids</span><b>Move to shared bank <i aria-hidden="true">↗</i></b></div>
               </div>
-              <figcaption>Illustrative layout using classic item sprites; no character save data shown.</figcaption>
+              <figcaption>Illustrative inventory, stash, transfer, and item-detail popover using classic sprites; no character save data shown.</figcaption>
             </figure>
           </article>
 
