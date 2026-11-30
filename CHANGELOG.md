@@ -2,7 +2,6 @@
 
 ## Unreleased
 
-- Enabled item movement between character inventory/private stash and the shared bank while Diablo II is running. The UI warns that the game may overwrite the file from in-memory character state; disk backups remain verified, and all other character editing stays locked during play.
 - Replaced the sparse, unbalanced character-storage screenshot on the product site with a responsive, clearly labeled inventory/stash illustration using classic item sprites. Updated the Stealth runeword example to show the base item, ordered rune sockets, preserved base stats, level requirement, and completed bonuses.
 - Improved product-site SEO with canonical/Open Graph/Twitter metadata, SoftwareApplication structured data, and a sitemap referenced from robots.txt. Fixed responsive hero-logo distortion, added keyboard focus indicators, and increased mobile menu touch targets.
 - Added a footer credit linking to AugmentedMike's GitHub profile.

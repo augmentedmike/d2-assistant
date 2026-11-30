@@ -58,7 +58,7 @@ export default function CharacterStorageGrid({
         <button onClick={onSelectAll} disabled={items.length === 0 || loading} className="rounded border border-neutral-700 px-2 py-1.5 text-xs text-gray-300 hover:bg-neutral-800 disabled:opacity-40">Select all</button>
         <button onClick={onClear} disabled={selected.size === 0 || loading} className="rounded border border-neutral-700 px-2 py-1.5 text-xs text-gray-300 hover:bg-neutral-800 disabled:opacity-40">Clear</button>
         <button onClick={onRefresh} disabled={loading} title="Reload inventory and stash from the character save" className="rounded border border-neutral-700 px-2 py-1.5 text-xs text-gray-300 hover:bg-neutral-800 disabled:opacity-40">Refresh</button>
-        <button onClick={onMoveSelected} disabled={selected.size === 0 || loading || readOnly} title={readOnly ? 'Waiting to verify Diablo II process status' : undefined} className="rounded bg-red-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-40">Move selected to bank</button>
+        <button onClick={onMoveSelected} disabled={selected.size === 0 || loading || readOnly} title={readOnly ? 'Quit Diablo II before changing character saves' : undefined} className="rounded bg-red-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-40">Move selected to bank</button>
       </div>
 
       <div

@@ -58,7 +58,6 @@ function formatWhen(epochSecs: number): string {
 export default function App() {
   const [gameStatus, setGameStatus] = useState<'checking' | 'running' | 'stopped' | 'unknown'>('checking')
   const savesReadOnly = gameStatus !== 'stopped'
-  const itemTransfersLocked = gameStatus === 'checking' || gameStatus === 'unknown'
   const [tab, setTab] = useState<Tab>('characters')
   const [characterSubtab, setCharacterSubtab] = useState<'overview' | 'items' | 'skills' | 'backups'>('overview')
   const [saveDir, setSaveDir] = useState('')
@@ -110,8 +109,8 @@ export default function App() {
       }
     }
     void refreshGameStatus()
-    // The backend performs its own status check before character transfers;
-    // this interval keeps the transfer and editor controls current.
+    // The backend performs an authoritative process check again before every
+    // save write; this interval is only for keeping the read-only UI current.
     const interval = window.setInterval(() => void refreshGameStatus(), 5000)
     return () => { active = false; window.clearInterval(interval) }
   }, [])
@@ -380,6 +379,7 @@ export default function App() {
   }
 
   const handleImportStashItems = async () => {
+    if (savesReadOnly) return
     setLoading(true)
     setError(null)
     setNotice(null)
@@ -403,20 +403,17 @@ export default function App() {
   }
 
   const handleDepositCharacterItems = async (source: 'stash' | 'inventory') => {
-    if (itemTransfersLocked) return
+    if (savesReadOnly) return
     if (!selected) return
     const sourceLabel = source === 'stash' ? 'private stash' : 'inventory'
     const selection = characterStorage[source].filter((item) => characterStorageSelection[source].has(item.item_index))
     if (selection.length === 0) return
-    const liveGameWarning = gameStatus === 'running'
-      ? '\n\nDiablo II is open. It may overwrite this file from its in-memory character when it saves or exits, losing this transfer or duplicating items. A verified disk backup will be created first, but it cannot protect against a later game save.'
-      : ''
-    if (!window.confirm(`Move ${selection.length} selected item${selection.length === 1 ? '' : 's'} from ${selected.name}'s ${sourceLabel} to the shared bank? A verified versioned backup will be created first, then only these items will be removed from this character.${liveGameWarning}`)) return
+    if (!window.confirm(`Move ${selection.length} selected item${selection.length === 1 ? '' : 's'} from ${selected.name}'s ${sourceLabel} to the shared bank? A verified versioned backup will be created first, then only these items will be removed from this character.`)) return
     setLoading(true)
     setError(null)
     setNotice(null)
     try {
-      const result = await bankDepositCharacterItems(selected.path, source, selection.map(({ item_index, code, seed, fingerprint }) => ({ item_index, code, seed, fingerprint })), gameStatus === 'running')
+      const result = await bankDepositCharacterItems(selected.path, source, selection.map(({ item_index, code, seed, fingerprint }) => ({ item_index, code, seed, fingerprint })))
       if (result.moved > 0) await Promise.all([loadBank(), handleSelect(selected, false)])
       const duplicateNotice = result.duplicates.length
         ? ` Skipped ${result.duplicates.length} suspected duplicate${result.duplicates.length === 1 ? '' : 's'} and left ${result.duplicates.length === 1 ? 'it' : 'them'} on the character.`
@@ -440,19 +437,18 @@ export default function App() {
   }
 
   const handleExportSelected = async () => {
-    if (itemTransfersLocked) return
+    if (savesReadOnly) return
     if (!transferCharacterPath) {
       setError('Scan for a character before transferring items.')
       return
     }
     const ids = [...selectedBankIds]
     if (ids.length === 0) return
-    if (gameStatus === 'running' && !window.confirm('Diablo II is open. It may overwrite this character save from its in-memory data when it saves or exits, losing this transfer or duplicating items. D2 Assistant creates a verified disk backup first, but it cannot protect against a later game save. Continue with the bank transfer?')) return
     setLoading(true)
     setError(null)
     setNotice(null)
     try {
-      const outputPath = await bankExportItems(ids, transferCharacterPath, transferDestination, gameStatus === 'running')
+      const outputPath = await bankExportItems(ids, transferCharacterPath, transferDestination)
       setBankItems(await bankGetItems())
       setSelectedBankIds((previous) => {
         const next = new Set(previous)
@@ -575,8 +571,8 @@ export default function App() {
           <div className="mt-2 flex w-full items-center justify-end gap-2">
             <button
               onClick={() => void handleImportStashItems()}
-              disabled={loading}
-              title="Import and back up the selected stash file"
+              disabled={loading || savesReadOnly}
+              title={savesReadOnly ? 'Quit Diablo II before modifying stash files' : undefined}
               className="text-sm bg-neutral-800 hover:bg-neutral-700 disabled:opacity-50 px-3 py-1 rounded"
             >
                   Choose stash to back up & move
@@ -602,11 +598,11 @@ export default function App() {
           {notice}
         </div>
       )}
-      {(savesReadOnly || itemTransfersLocked) && (
+      {savesReadOnly && (
         <div role="status" className="border-b border-amber-800/70 bg-amber-950/50 px-4 py-3 text-sm text-amber-100">
-          <strong>{gameStatus === 'running' ? 'Diablo II is running.' : 'Character save editing is locked.'}</strong>{' '}
+          <strong>{gameStatus === 'running' ? 'Character saves are read only.' : 'Character save editing is locked.'}</strong>{' '}
           {gameStatus === 'running'
-            ? 'Item transfers to and from the bank are enabled, with a warning and verified disk backup. The game can still overwrite a live character save from memory. Skill/stat edits and backup restores stay locked until the game closes.'
+            ? 'Diablo II or D2R is running. Quit the game and wait for this message to clear before transferring items, editing character data, restoring a backup, or importing a stash.'
             : gameStatus === 'checking'
               ? 'Checking the Diablo II process status. Editing stays disabled until the check succeeds.'
               : 'The process check failed. Save editing stays locked for safety until the app can verify the game is closed.'}
@@ -723,7 +719,7 @@ export default function App() {
                       items={characterStorage.inventory}
                       selected={characterStorageSelection.inventory}
                       loading={loading}
-                      readOnly={itemTransfersLocked}
+                      readOnly={savesReadOnly}
                       onToggle={(itemIndex) => setCharacterStorageSelection((previous) => {
                         const inventory = new Set(previous.inventory)
                         if (inventory.has(itemIndex)) inventory.delete(itemIndex)
@@ -743,7 +739,7 @@ export default function App() {
                       items={characterStorage.stash}
                       selected={characterStorageSelection.stash}
                       loading={loading}
-                      readOnly={itemTransfersLocked}
+                      readOnly={savesReadOnly}
                       onToggle={(itemIndex) => setCharacterStorageSelection((previous) => {
                         const stash = new Set(previous.stash)
                         if (stash.has(itemIndex)) stash.delete(itemIndex)
@@ -1068,7 +1064,7 @@ export default function App() {
                     <option value="stash">Personal stash</option>
                     <option value="inventory">Inventory</option>
                   </select>
-                  <button onClick={() => void handleExportSelected()} disabled={selectedBankIds.size === 0 || !transferCharacterPath || loading || itemTransfersLocked} title={gameStatus === 'running' ? 'Live transfer test: Diablo II can overwrite character-file changes from its in-memory copy' : itemTransfersLocked ? 'Waiting to verify Diablo II process status' : undefined} className="rounded bg-red-800 px-3 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-40">
+                  <button onClick={() => void handleExportSelected()} disabled={selectedBankIds.size === 0 || !transferCharacterPath || loading || savesReadOnly} title={savesReadOnly ? 'Quit Diablo II before transferring items to a character' : undefined} className="rounded bg-red-800 px-3 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-40">
                     {loading ? 'Transferring…' : 'Transfer selected'}
                   </button>
                 </div>
@@ -1149,8 +1145,8 @@ export default function App() {
               </p>
               <button
                 onClick={() => void handleImportStashItems()}
-                disabled={loading}
-                title="Import and back up the selected stash file"
+                disabled={loading || savesReadOnly}
+                title={savesReadOnly ? 'Quit Diablo II before modifying stash files' : undefined}
                 className="mt-4 text-sm bg-red-800 hover:bg-red-700 disabled:opacity-50 px-3 py-1.5 rounded"
               >
                 Choose stash to back up & move

@@ -6,7 +6,7 @@ use crate::database::open_app_db;
 use crate::grid::{find_grid_space, mark_grid};
 use crate::item_knowledge::{self, ItemAppraisal};
 use crate::{
-    capture_character_backup, ensure_item_transfer_allowed, now_secs, unique_sidecar_path,
+    capture_character_backup, ensure_diablo_closed, now_secs, unique_sidecar_path,
     update_character_save_state,
 };
 use ::d2s::{
@@ -281,6 +281,7 @@ pub fn bank_import_stash_items(
     app: tauri::AppHandle,
     stash_path: String,
 ) -> Result<BankImportResult, String> {
+    ensure_diablo_closed()?;
     let source_path = Path::new(&stash_path);
     let raw_stash = fs::read(source_path)
         .map_err(|e| format!("could not read stash {}: {e}", source_path.display()))?;
@@ -390,6 +391,7 @@ pub fn bank_import_stash_items(
             transferred_to,
         });
     }
+    ensure_diablo_closed()?;
     tx.commit()
         .map_err(|e| format!("could not finish stash import: {e}"))?;
     let empty = empty_d2x_stash();
@@ -597,9 +599,8 @@ pub fn bank_deposit_character_items(
     character_path: String,
     source: String,
     selected_items: Vec<CharacterItemSelection>,
-    allow_live_transfer: bool,
 ) -> Result<BankDepositResult, String> {
-    ensure_item_transfer_allowed(allow_live_transfer)?;
+    ensure_diablo_closed()?;
     let store_page = match source.as_str() {
         "stash" => StorePage::Stash,
         "inventory" => StorePage::Inventory,
@@ -856,10 +857,7 @@ pub fn bank_deposit_character_items(
         let _ = fs::remove_file(&temp_path);
         return Err("updated character byte verification failed".into());
     }
-    if let Err(error) = ensure_item_transfer_allowed(allow_live_transfer) {
-        let _ = fs::remove_file(&temp_path);
-        return Err(error);
-    }
+    ensure_diablo_closed()?;
     fs::rename(&temp_path, &path).map_err(|e| format!("could not save updated character: {e}"))?;
     if let Err(error) = tx.commit() {
         let restore_path = unique_sidecar_path(&path, "deposit-restore", now);
@@ -1258,9 +1256,8 @@ pub fn bank_export_items(
     item_ids: Vec<i64>,
     character_path: String,
     destination: String,
-    allow_live_transfer: bool,
 ) -> Result<String, String> {
-    ensure_item_transfer_allowed(allow_live_transfer)?;
+    ensure_diablo_closed()?;
     if item_ids.is_empty() {
         return Err("select at least one bank item".into());
     }
@@ -1384,10 +1381,7 @@ pub fn bank_export_items(
         let _ = fs::remove_file(&temp_path);
         return Err("updated save byte verification failed".into());
     }
-    if let Err(error) = ensure_item_transfer_allowed(allow_live_transfer) {
-        let _ = fs::remove_file(&temp_path);
-        return Err(error);
-    }
+    ensure_diablo_closed()?;
     fs::rename(&temp_path, &output_path)
         .map_err(|e| format!("could not finalize updated save: {e}"))?;
     update_character_save_state(&app, &output_path, &output_bytes)?;
