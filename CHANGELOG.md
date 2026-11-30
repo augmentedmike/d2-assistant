@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.3 — 2026-11-29
+
 - Added signed stable-release auto-updates: enabled by default, checked and downloaded in the background, with an install-and-restart prompt controlled from Features.
 - Configured Tauri's updater for GitHub Releases and moved the update-signing private key into a GitHub Actions secret.
 - Changed skill and attribute editing to save automatically after a brief pause, with verified backups and validation before each write.
