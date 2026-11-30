@@ -125,8 +125,55 @@
               <p>See the actual inventory and private-stash grids. Select individual items or a group; the app backs up and updates the selected character save in place.</p>
             </div>
             <figure class="screen-frame">
-              <picture><source type="image/webp" srcset="/assets/character-inventory-768.webp 768w, /assets/character-inventory-1440.webp 1440w" sizes="(max-width: 640px) calc(100vw - 78px), (max-width: 880px) 300px, 520px"><img src="/assets/character-inventory.jpg" alt="D2 Assistant character inventory and private stash grids with item sprites" loading="lazy" decoding="async" width="1440" height="639"></picture>
-              <figcaption>Character inventory and private stash, shown as selectable item grids.</figcaption>
+              <div class="storage-demo" role="img" aria-label="Illustration of a well-stocked character inventory and private stash with varied classic Diablo II items">
+                <div class="storage-demo-title"><span>NECROMANCER · LEVEL 25</span><span>INVENTORY <i>·</i> PRIVATE STASH</span></div>
+                <div class="storage-demo-boards">
+                  <section class="demo-board-wrap" aria-label="Character inventory">
+                    <h4>INVENTORY <small>10 × 4 CELLS</small></h4>
+                    <div class="demo-board demo-inventory" aria-hidden="true">
+                      <span class="demo-item item-cap"><img src="/assets/item-icons/cap.png" alt=""></span>
+                      <span class="demo-item item-ring"><img src="/assets/item-icons/rin.png" alt=""></span>
+                      <span class="demo-item item-amulet"><img src="/assets/item-icons/amu.png" alt=""></span>
+                      <span class="demo-item item-sword"><img src="/assets/item-icons/crs.png" alt=""></span>
+                      <span class="demo-item item-charm"><img src="/assets/item-icons/ch3.png" alt=""></span>
+                      <span class="demo-item item-shield"><img src="/assets/item-icons/kit.png" alt=""></span>
+                      <span class="demo-item item-boots"><img src="/assets/item-icons/tbt.png" alt=""></span>
+                      <span class="demo-item item-small-charm-a"><img src="/assets/item-icons/ch1.png" alt=""></span>
+                      <span class="demo-item item-rune-a"><img src="/assets/item-icons/rtal.png" alt=""></span>
+                      <span class="demo-item item-potion-a"><img src="/assets/item-icons/rps.png" alt=""></span>
+                      <span class="demo-item item-small-charm-b"><img src="/assets/item-icons/ch1.png" alt=""></span>
+                      <span class="demo-item item-rune-b"><img src="/assets/item-icons/reth.png" alt=""></span>
+                      <span class="demo-item item-potion-b"><img src="/assets/item-icons/bps.png" alt=""></span>
+                      <span class="demo-item item-small-charm-c"><img src="/assets/item-icons/ch1.png" alt=""></span>
+                    </div>
+                  </section>
+                  <section class="demo-board-wrap stash-demo" aria-label="Private stash">
+                    <h4>PRIVATE STASH <small>RUNES · CHARMS · GEAR</small></h4>
+                    <div class="demo-board demo-stash" aria-hidden="true">
+                      <span class="demo-item stash-rune-1"><img src="/assets/item-icons/rtal.png" alt=""></span>
+                      <span class="demo-item stash-rune-2"><img src="/assets/item-icons/reth.png" alt=""></span>
+                      <span class="demo-item stash-rune-3"><img src="/assets/item-icons/ramn.png" alt=""></span>
+                      <span class="demo-item stash-rune-4"><img src="/assets/item-icons/rsol.png" alt=""></span>
+                      <span class="demo-item stash-cap"><img src="/assets/item-icons/cap.png" alt=""></span>
+                      <span class="demo-item stash-charm"><img src="/assets/item-icons/ch3.png" alt=""></span>
+                      <span class="demo-item stash-ring"><img src="/assets/item-icons/rin.png" alt=""></span>
+                      <span class="demo-item stash-shield"><img src="/assets/item-icons/kit.png" alt=""></span>
+                      <span class="demo-item stash-charm-2"><img src="/assets/item-icons/ch1.png" alt=""></span>
+                      <span class="demo-item stash-sword"><img src="/assets/item-icons/crs.png" alt=""></span>
+                      <span class="demo-item stash-amulet"><img src="/assets/item-icons/amu.png" alt=""></span>
+                      <span class="demo-item stash-boots"><img src="/assets/item-icons/tbt.png" alt=""></span>
+                      <span class="demo-item stash-small-1"><img src="/assets/item-icons/ch1.png" alt=""></span>
+                      <span class="demo-item stash-small-2"><img src="/assets/item-icons/ch1.png" alt=""></span>
+                      <span class="demo-item stash-rune-5"><img src="/assets/item-icons/rthul.png" alt=""></span>
+                      <span class="demo-item stash-rune-6"><img src="/assets/item-icons/rort.png" alt=""></span>
+                      <span class="demo-item stash-rune-7"><img src="/assets/item-icons/rlum.png" alt=""></span>
+                      <span class="demo-item stash-rune-8"><img src="/assets/item-icons/rmal.png" alt=""></span>
+                    </div>
+                  </section>
+                </div>
+                <div class="demo-transfer"><span>4 selected across both grids</span><b>Move to shared bank <i aria-hidden="true">↗</i></b></div>
+              </div>
+              <figcaption>Illustrative layout using classic item sprites; no character save data shown.</figcaption>
             </figure>
           </article>
 
@@ -148,12 +195,53 @@
               <h3>Know the recipe before you farm</h3>
               <p>Look up rune order, socket count, valid base types, and item bonuses. Ladder-only and other non-standard recipes are labeled by game ruleset, so you can tell which game can make them.</p>
             </div>
-            <div class="recipe-preview" aria-label="Stealth runeword recipe preview">
-              <div class="recipe-header"><span class="recipe-icon">✦</span><div><span class="recipe-label">ARMOR · 2 SOCKETS</span><h4>Stealth</h4></div><span class="recipe-badge">STANDARD LoD</span></div>
-              <div class="recipe-runes"><span><b>01</b> Tal</span><i>→</i><span><b>03</b> Eth</span></div>
-              <div class="recipe-line"></div>
-              <p>Tal → Eth · Body armor · Any 2-socket base</p>
-              <small>Insert runes in the listed order.</small>
+            <div class="recipe-preview" aria-label="Stealth recipe with example base-item stats and completed runeword bonuses">
+              <div class="recipe-header"><span class="recipe-icon" aria-hidden="true">✦</span><div><span class="recipe-label">BODY ARMOR · 2 SOCKETS</span><h4>Stealth</h4></div><span class="recipe-badge">STANDARD LoD</span></div>
+              <div class="recipe-compare">
+                <section class="recipe-state" aria-labelledby="recipe-before-title">
+                  <span class="recipe-state-label">BEFORE · BASE ITEM</span>
+                  <h5 id="recipe-before-title">Quilted Armor</h5>
+                  <p class="recipe-state-caption">Normal quality · nonmagical · 2 sockets</p>
+                  <dl class="recipe-stats">
+                    <div><dt>Defense</dt><dd>10</dd></div>
+                    <div><dt>Strength to equip</dt><dd>12</dd></div>
+                    <div><dt>Level requirement</dt><dd>None</dd></div>
+                    <div><dt>Durability</dt><dd>20</dd></div>
+                  </dl>
+                  <p class="recipe-state-note">Example armor: normal Quilted Armor rolls 8–11 base Defense.</p>
+                </section>
+                <div class="recipe-connector" aria-label="Insert runes in this order">
+                  <span class="recipe-state-label">INSERT IN ORDER</span>
+                  <ol class="recipe-insertions">
+                    <li><b>Socket 1</b><span>Tal</span></li>
+                    <li><b>Socket 2</b><span>Eth</span></li>
+                  </ol>
+                  <span class="recipe-arrow" aria-hidden="true">↓</span>
+                  <span class="recipe-rule">Plain 2-socket body armor</span>
+                </div>
+                <section class="recipe-state recipe-state-result" aria-labelledby="recipe-after-title">
+                  <span class="recipe-state-label">AFTER · COMPLETED ITEM</span>
+                  <h5 id="recipe-after-title">Stealth Quilted Armor</h5>
+                  <p class="recipe-state-caption">Required character level · 17</p>
+                  <dl class="recipe-stats recipe-stats-result">
+                    <div><dt>Defense</dt><dd>10 <small>base stays the same</small></dd></div>
+                    <div><dt>Strength to equip</dt><dd>12</dd></div>
+                    <div><dt>Durability</dt><dd>20</dd></div>
+                  </dl>
+                  <h6>Stealth runeword bonuses</h6>
+                  <ul class="recipe-bonuses">
+                    <li>+25% Faster Run/Walk</li>
+                    <li>+25% Faster Cast Rate</li>
+                    <li>+25% Faster Hit Recovery</li>
+                    <li>Poison Resist +30%</li>
+                    <li>Regenerate Mana 15%</li>
+                    <li>+6 to Dexterity</li>
+                    <li>+15 to Maximum Stamina</li>
+                    <li>Magic Damage Reduced by 3</li>
+                  </ul>
+                </section>
+              </div>
+              <p class="recipe-sources">Sources: <a href="https://classic.battle.net/diablo2exp/items/normal/armor.shtml" target="_blank" rel="noreferrer">Arreat Summit normal armor table</a> · <a href="https://classic.battle.net/diablo2exp/pdf/The_Arreat_Summit%20-%20Items_%20Rune%20Words_%20Original.pdf#page=4" target="_blank" rel="noreferrer">original runeword table</a></p>
             </div>
           </article>
 

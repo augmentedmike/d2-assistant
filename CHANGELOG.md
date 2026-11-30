@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Replaced the sparse, unbalanced character-storage screenshot on the product site with a responsive, clearly labeled inventory/stash illustration using classic item sprites. Updated the Stealth runeword example to show the base item, ordered rune sockets, preserved base stats, level requirement, and completed bonuses.
 - Improved product-site SEO with canonical/Open Graph/Twitter metadata, SoftwareApplication structured data, and a sitemap referenced from robots.txt. Fixed responsive hero-logo distortion, added keyboard focus indicators, and increased mobile menu touch targets.
 - Added a footer credit linking to AugmentedMike's GitHub profile.
 - Added mobile-sized WebP variants and responsive `srcset` sources for the emblem and screenshots, plus a compact favicon; preserved PNG/JPEG fallbacks. The mobile emblem no longer stretches vertically.
