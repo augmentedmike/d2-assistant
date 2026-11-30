@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import skillCatalogJson from './data/classic-skills-v96.json'
 import skillDescriptionsJson from './data/classic-skill-descriptions-v96.json'
 import { getSkillEffectValues } from './skillMechanics'
-import { characterBuildData, editCharacterBuild } from './lib/tauri'
+import { characterBuildData, editCharacterBuild, parseCharacter } from './lib/tauri'
 import type { CharacterBuildData, CharacterData, CharacterListing } from './lib/tauri'
 
 type SkillDefinition = {
@@ -53,8 +53,14 @@ export default function CharacterBuildEditor({ selected, character, onSaved, rea
   const [skills, setSkills] = useState<number[]>([])
   const [activeTree, setActiveTree] = useState(0)
   const [busy, setBusy] = useState(false)
+  const savingRef = useRef(false)
+  const onSavedRef = useRef(onSaved)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+
+  useEffect(() => {
+    onSavedRef.current = onSaved
+  }, [onSaved])
 
   useEffect(() => {
     let active = true
@@ -164,26 +170,40 @@ export default function CharacterBuildEditor({ selected, character, onSaved, rea
     if (rules) setSkills(rules.skills.map(() => 0))
   }
 
-  const save = async () => {
-    if (readOnly || !build || !rules || !bases || !dirty || skillErrors.length || unspentStats < 0 || unspentSkills < 0) return
-    const description = `Save these changes directly to ${selected.path}?\n\nAttributes: ${attributeNames.map((name, i) => `${name} ${[character.strength, character.dexterity, character.vitality, character.energy][i]} → ${attributes[i]}`).join(', ')}\nUnspent stat points: ${character.stat_points} → ${unspentStats}\nSkill points spent: ${build.skill_levels.reduce((sum, value) => sum + value, 0)} → ${skills.reduce((sum, value) => sum + value, 0)}\nUnspent skill points: ${character.skill_points} → ${unspentSkills}\n\nNo points are added. A verified versioned backup is created first.`
-    if (!window.confirm(description)) return
-    setBusy(true)
-    setError(null)
-    setNotice(null)
-    try {
-      const path = await editCharacterBuild(selected.path, attributes, skills)
-      setNotice(`Character points and skills saved to ${path}.`)
-      await onSaved(path)
-      const updatedBuild = await characterBuildData(path)
-      setBuild(updatedBuild)
-      setSkills([...updatedBuild.skill_levels])
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : String(reason))
-    } finally {
-      setBusy(false)
-    }
-  }
+  useEffect(() => {
+    if (readOnly || !build || !rules || !bases || !dirty || skillErrors.length || unspentStats < 0 || unspentSkills < 0 || busy || savingRef.current) return
+    const nextAttributes = [...attributes] as [number, number, number, number]
+    const nextSkills = [...skills]
+    const timeout = window.setTimeout(() => {
+      void (async () => {
+        savingRef.current = true
+        setBusy(true)
+        setError(null)
+        setNotice('Saving changes…')
+        try {
+          const path = await editCharacterBuild(selected.path, nextAttributes, nextSkills)
+          await onSavedRef.current(path)
+          const [updatedBuild, updatedCharacter] = await Promise.all([
+            characterBuildData(path),
+            parseCharacter(path),
+          ])
+          setBuild(updatedBuild)
+          setSkills([...updatedBuild.skill_levels])
+          const savedAttributes: [number, number, number, number] = [updatedCharacter.strength, updatedCharacter.dexterity, updatedCharacter.vitality, updatedCharacter.energy]
+          setAttributes(savedAttributes)
+          setAttributeDrafts(savedAttributes.map(String) as [string, string, string, string])
+          setNotice('Changes saved with a verified backup.')
+        } catch (reason) {
+          setError(reason instanceof Error ? reason.message : String(reason))
+          setNotice(null)
+        } finally {
+          savingRef.current = false
+          setBusy(false)
+        }
+      })()
+    }, 450)
+    return () => window.clearTimeout(timeout)
+  }, [attributes, bases, build, busy, character, dirty, readOnly, rules, selected.path, skillErrors, skills, unspentSkills, unspentStats])
 
   if (character.save_version !== 96 || !character.stats_validated) {
     return <section className="rounded-lg border border-neutral-800 bg-neutral-900 p-4"><h2 className="text-sm font-semibold uppercase tracking-wider text-amber-200">Skills & character points</h2><p className="mt-2 text-sm text-gray-400">Editing requires a validated classic LoD version 96 character save.</p></section>
@@ -277,7 +297,7 @@ export default function CharacterBuildEditor({ selected, character, onSaved, rea
 
       {(error || skillErrors.length > 0) && <div className="mt-3 rounded border border-red-900/60 bg-red-950/30 p-2 text-xs text-red-200">{error ?? skillErrors[0]}</div>}
       {notice && <p className="mt-3 text-xs text-emerald-300">{notice}</p>}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-800 pt-4"><span className="text-xs text-gray-500">A versioned backup is saved before applying changes.</span><button type="button" onClick={() => void save()} disabled={busy || !dirty || unspentStats < 0 || unspentSkills < 0 || skillErrors.length > 0} className="rounded bg-red-800 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40">{busy ? 'Saving…' : 'Review and save'}</button></div>
+      <div className="mt-4 border-t border-neutral-800 pt-4"><span className="text-xs text-gray-500">Changes save automatically after a brief pause. A verified versioned backup is created first.</span></div>
     </section>
     </fieldset>
   )

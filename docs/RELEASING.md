@@ -20,6 +20,8 @@ The repository release command updates the application version, records the rele
 
 The command refuses a non-main branch, dirty worktree, stale `main`, mismatched app versions, missing release notes, or a version tag that already exists. It updates `package.json`, the Tauri config, Cargo metadata, and the changelog; runs frontend build/tests, Rust formatting/Clippy/tests, and the duplication/complexity reports; commits the version bump; creates an annotated `vX.Y.Z` tag; then atomically pushes `main` and the tag to `origin`.
 
+Updater-enabled releases also require the GitHub Actions secret `TAURI_SIGNING_PRIVATE_KEY`. The matching public key is committed in `src-rs/tauri.conf.json`; never commit or print the private key. The release workflow signs updater bundles and `tauri-action` publishes the GitHub Releases `latest.json` manifest. Existing installations from before updater support need one manual install of an updater-enabled release before they can self-update.
+
 If a local quality check fails, the version and changelog edits are left in the worktree for review. If the push fails after the commit and tag are created, inspect the remote state before retrying; the command will stop if that tag already exists. Do not delete or move a published tag to retry a release.
 
 ## GitHub workflow

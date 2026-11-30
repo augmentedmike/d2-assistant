@@ -53,7 +53,6 @@ D2 Assistant is a local desktop item bank and transfer helper for offline charac
 
 ## Future work
 
-- Add an optional auto-update setting for stable releases. Check signed update metadata from the project's release channel, select only a compatible OS/architecture build, show the version and release notes, and ask before applying an update. Do not silently install unsigned or prerelease builds. Respect platform package-manager ownership and clearly explain Linux formats that cannot self-update.
 - Improve item-property and requirement decoding.
 - Add user-controlled experimental feature sets.
 - Invite community contributors with current D2R installs to design and validate separate D2R offline-save support.

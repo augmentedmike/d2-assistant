@@ -56,6 +56,7 @@ jobs:
         uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         with:
           tagName: ${{ github.ref_name }}
           releaseName: D2 Assistant ${{ github.ref_name }}
@@ -69,6 +70,7 @@ jobs:
             Character edits and transfers update the selected save in place after a verified backup. Stash imports create a verified backup before emptying the selected stash. Keep independent backups and close the game before editing saves.
           releaseDraft: true
           prerelease: false
+          uploadUpdaterJson: true
           args: --config src-rs/tauri.conf.json --bundles ${{ matrix.bundles }} ${{ matrix.rust-target != '' && format('--target {0}', matrix.rust-target) || '' }}
 
   publish:

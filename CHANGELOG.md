@@ -2,11 +2,14 @@
 
 ## Unreleased
 
+- Added signed stable-release auto-updates: enabled by default, checked and downloaded in the background, with an install-and-restart prompt controlled from Features.
+- Configured Tauri's updater for GitHub Releases and moved the update-signing private key into a GitHub Actions secret.
+- Changed skill and attribute editing to save automatically after a brief pause, with verified backups and validation before each write.
+
 ## 0.3.2 — 2026-11-29
 
 - Prevented the Windows game-status guard from flashing a console window on every refresh; reduced UI-only polling to five seconds while retaining an authoritative backend check before writes.
 - Made the save-folder dialog start at the current selection and display its native title, with errors surfaced in the app.
-- Recorded the optional, signed, user-controlled auto-update feature for the next version.
 
 ## 0.3.1 — 2026-11-28
 

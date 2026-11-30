@@ -8,6 +8,7 @@ import CharacterStorageGrid from './CharacterStorageGrid'
 import AffixFilter from './AffixFilter'
 import { bankItemDetails, filterBankItems, itemCompatibility, validateGoldDrafts } from './bankItemPresentation'
 import type { Compatibility } from './bankItemPresentation'
+import { useAutoUpdater } from './useAutoUpdater'
 import {
   scanCharacters,
   parseCharacter,
@@ -62,6 +63,7 @@ export default function App() {
   const [showExtendedRecipes, setShowExtendedRecipes] = useState(() => localStorage.getItem('d2-assistant.extended-recipes') === 'true')
   const [enableCharacterEditor, setEnableCharacterEditor] = useState(() => localStorage.getItem('d2-assistant.character-editor') !== 'false')
   const [autoCharacterBackups, setAutoCharacterBackups] = useState(() => localStorage.getItem('d2-assistant.auto-character-backups') !== 'false')
+  const { enabled: autoUpdates, setEnabled: setAutoUpdates, status: updaterStatus, message: updaterMessage, progress: updaterProgress, downloadedUpdate, installing: installingUpdate, install: installDownloadedUpdate, dismiss: dismissDownloadedUpdate } = useAutoUpdater()
   const [characters, setCharacters] = useState<CharacterListing[]>([])
   const [selected, setSelected] = useState<CharacterListing | null>(null)
   const [characterData, setCharacterData] = useState<CharacterData | null>(null)
@@ -1255,8 +1257,33 @@ export default function App() {
                 </span>
               </label>
             </section>
+            <section className="mt-4 rounded-lg border border-neutral-800 bg-neutral-900/70 p-4">
+              <label className="flex cursor-pointer items-start gap-3">
+                <input type="checkbox" checked={autoUpdates} onChange={(event) => setAutoUpdates(event.target.checked)} className="mt-1 accent-red-700" />
+                <span>
+                  <span className="block text-sm font-semibold text-white">Automatically download stable updates</span>
+                  <span className="mt-1 block text-xs leading-relaxed text-gray-400">On by default. When D2 Assistant opens, it checks the latest stable GitHub release and downloads signed updates in the background. You choose when to install and restart. Updates are verified before installation; Linux .deb updates may request administrator authorization.</span>
+                  <span className="mt-2 block text-xs text-gray-500" role="status" aria-live="polite">{updaterMessage || (updaterStatus === 'downloading' && updaterProgress !== null ? `Downloading update… ${updaterProgress}%` : '')}</span>
+                  {updaterStatus === 'downloading' && updaterProgress !== null && <progress className="mt-2 h-1.5 w-full accent-red-700" max={100} value={updaterProgress} aria-label="Update download progress" />}
+                </span>
+              </label>
+            </section>
           </div>
         </main>
+      )}
+
+      {downloadedUpdate && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" role="presentation">
+          <section className="w-full max-w-lg rounded-xl border border-red-900/80 bg-neutral-950 p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="update-title">
+            <h2 id="update-title" className="text-xl font-bold text-amber-100">Update ready: {downloadedUpdate.version}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-gray-300">The signed update has downloaded. D2 Assistant saves character and bank changes as you make them. Choose when to install and restart the app.</p>
+            {downloadedUpdate.notes && <div className="mt-4 max-h-40 overflow-y-auto rounded border border-neutral-800 bg-neutral-900 p-3 text-sm leading-relaxed text-gray-300 whitespace-pre-wrap">{downloadedUpdate.notes}</div>}
+            <div className="mt-6 flex flex-wrap justify-end gap-3">
+              <button type="button" onClick={() => void dismissDownloadedUpdate()} disabled={installingUpdate} className="rounded border border-neutral-700 px-4 py-2 text-sm text-gray-200 hover:bg-neutral-800 disabled:opacity-50">Later</button>
+              <button type="button" onClick={() => void installDownloadedUpdate()} disabled={installingUpdate} className="rounded bg-red-900 px-4 py-2 text-sm font-semibold text-amber-100 hover:bg-red-800 disabled:opacity-50">{installingUpdate ? 'Installing…' : 'Install and restart'}</button>
+            </div>
+          </section>
+        </div>
       )}
 
     </div>
