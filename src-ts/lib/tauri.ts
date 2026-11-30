@@ -286,18 +286,21 @@ export async function bankDepositCharacterItems(
   characterPath: string,
   source: 'stash' | 'inventory',
   selectedItems: Pick<CharacterStorageItem, 'item_index' | 'code' | 'seed' | 'fingerprint'>[],
+  allowLiveTransfer: boolean,
 ): Promise<BankDepositResult> {
-  return await invoke<BankDepositResult>('bank_deposit_character_items', { characterPath, source, selectedItems })
+  return await invoke<BankDepositResult>('bank_deposit_character_items', { characterPath, source, selectedItems, allowLiveTransfer })
 }
 
 export async function bankExportItems(
   itemIds: number[],
   characterPath: string,
   destination: 'inventory' | 'stash',
+  allowLiveTransfer: boolean,
 ): Promise<string> {
   return await invoke<string>('bank_export_items', {
     itemIds,
     characterPath,
     destination,
+    allowLiveTransfer,
   })
 }

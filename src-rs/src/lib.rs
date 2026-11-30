@@ -143,6 +143,15 @@ pub(crate) fn ensure_diablo_closed() -> Result<(), String> {
     }
 }
 
+pub(crate) fn ensure_item_transfer_allowed(allow_live_transfer: bool) -> Result<(), String> {
+    match diablo_process_running() {
+        Ok(true) if allow_live_transfer => Ok(()),
+        Ok(true) => Err("Diablo II started after the app last checked. Refresh its process status and confirm the live-transfer warning before trying again.".into()),
+        Ok(false) => Ok(()),
+        Err(error) => Err(format!("could not verify the Diablo II process status: {error}")),
+    }
+}
+
 #[command]
 fn is_diablo_running() -> Result<bool, String> {
     diablo_process_running()
