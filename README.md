@@ -19,7 +19,7 @@ D2 Assistant helps organize classic Diablo II items and move selected gear back 
 - **Detailed item inspection:** hover or keyboard-focus an item for its decoded properties, sockets, quality, requirements, and other available details. Character inventory, private-stash, and equipped-item hovers also show identified-item appraisal data without moving the item into the bank. Class-specific skill bonuses are identified against the selected character. Properties are formatted by item type, and unknown values remain explicitly unknown.
 - **Offline item appraisal preview:** inspect an identified bank item’s recognized magic affixes or named unique/set item, compare decoded property rolls with bundled classic LoD source ranges where the mapping is unambiguous, and see when a value cannot be scored. Unidentified items do not reveal guessed hidden stats. This is an early appraisal pass; full affix coverage, runeword-base evaluation, and gear recommendations are still in development.
 - **Character pages:** inspect character class, level, stats, equipment, inventory, and private stash in separate Overview, Items, Skills & stats, and Backups tabs.
-- **Skill and attribute editing:** view all seven classic LoD skill trees with original skill icons. Hover or focus a skill for its classic description and supported table-calculated effects at the current and next rank. Spend only earned unspent points, observe level/prerequisite rules, reallocate spent points, or respec. Changes auto-save after a brief pause with a verified backup and validation, and are limited to supported version 96 saves.
+- **Skill and attribute editing:** view all seven classic LoD skill trees with original skill icons. Hover or focus a skill for visual skill-tree context, its classic description, and supported table-calculated effects at the current and next rank. Spend only earned unspent points, observe level/prerequisite rules, reallocate spent points, or respec. Changes auto-save after a brief pause with a verified backup and validation, and are limited to supported version 96 saves.
 - **Gold editing:** edit carried (belt/inventory) and stash gold separately, with game limits applied and a Max out action for each balance.
 - **Versioned recovery:** automatic local character backups are on by default. New versions are created only when save contents change; the history shows the newest five first and supports restore with a preserved current save.
 - **Live-game write protection:** while Diablo II or D2R is running, character and stash files are read only. The game process does not reliably reveal which character is loaded, so the lock covers all save files until the game exits.
@@ -56,6 +56,8 @@ Download the package for your operating system from [GitHub Releases](https://gi
 - **Linux:** use the `.AppImage` or `.deb` package. Package support depends on the distribution's WebKitGTK runtime. Releases currently provide x86_64 builds; ARM64 users need an x86_64 compatibility layer such as Parallels Rosetta.
 
 If an installer is missing for your platform, that platform's release build has not completed yet. Download only from this repository's Releases page.
+
+The responsive product overview and quick-start guide are available at [d2-assistant.pages.dev](https://d2-assistant.pages.dev/) and maintained as static files in [`site/`](site/). It explains the features, supported game versions, safety steps, downloads, and ways to contribute.
 
 ## First run
 

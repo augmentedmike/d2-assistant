@@ -5,10 +5,12 @@ import CharacterBuildEditor from './CharacterBuildEditor'
 import CharacterEquipmentCard from './CharacterEquipmentCard'
 import BankItemAppraisal from './BankItemAppraisal'
 import CharacterStorageGrid from './CharacterStorageGrid'
+import GitHubStarPrompt from './GitHubStarPrompt'
 import AffixFilter from './AffixFilter'
 import { bankItemDetails, filterBankItems, itemCompatibility, validateGoldDrafts } from './bankItemPresentation'
 import type { Compatibility } from './bankItemPresentation'
 import { useAutoUpdater } from './useAutoUpdater'
+import { useGitHubStarPrompt } from './useGitHubStarPrompt'
 import {
   scanCharacters,
   parseCharacter,
@@ -64,6 +66,7 @@ export default function App() {
   const [enableCharacterEditor, setEnableCharacterEditor] = useState(() => localStorage.getItem('d2-assistant.character-editor') !== 'false')
   const [autoCharacterBackups, setAutoCharacterBackups] = useState(() => localStorage.getItem('d2-assistant.auto-character-backups') !== 'false')
   const { enabled: autoUpdates, setEnabled: setAutoUpdates, status: updaterStatus, message: updaterMessage, progress: updaterProgress, downloadedUpdate, installing: installingUpdate, install: installDownloadedUpdate, dismiss: dismissDownloadedUpdate } = useAutoUpdater()
+  const starPrompt = useGitHubStarPrompt()
   const [characters, setCharacters] = useState<CharacterListing[]>([])
   const [selected, setSelected] = useState<CharacterListing | null>(null)
   const [characterData, setCharacterData] = useState<CharacterData | null>(null)
@@ -261,6 +264,7 @@ export default function App() {
       setCarriedGoldDraft(String(data.gold))
       setStashGoldDraft(String(data.stash_gold))
       setShowAllCharacterBackups(false)
+      return true
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
       if (resetSubtab) {
@@ -270,6 +274,7 @@ export default function App() {
         setCarriedGoldDraft('')
         setStashGoldDraft('')
       }
+      return false
     } finally {
       setLoading(false)
     }
@@ -417,7 +422,15 @@ export default function App() {
         ? `Moved ${result.moved} item${result.moved === 1 ? '' : 's'} from ${selected.name}'s ${sourceLabel} to the shared bank. A verified character backup was created.${duplicateNotice}`
         : `No items moved. The selected item${result.duplicates.length === 1 ? '' : 's'} matched existing bank fingerprints and remain on ${selected.name}.${duplicateNotice}`)
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
+      const message = err instanceof Error ? err.message : String(err)
+      if (message.includes('refresh the character view')) {
+        const refreshed = await handleSelect(selected, false)
+        if (refreshed) {
+          setNotice('The character save changed while this view was open. The items were refreshed; review and select them again.')
+        }
+      } else {
+        setError(message)
+      }
     } finally {
       setLoading(false)
     }
@@ -714,6 +727,7 @@ export default function App() {
                         return { ...previous, inventory }
                       })}
                       onMoveSelected={() => void handleDepositCharacterItems('inventory')}
+                      onRefresh={() => void handleSelect(selected, false)}
                       onSelectAll={() => setCharacterStorageSelection((previous) => ({ ...previous, inventory: new Set(characterStorage.inventory.map((item) => item.item_index)) }))}
                       onClear={() => setCharacterStorageSelection((previous) => ({ ...previous, inventory: new Set() }))}
                     />
@@ -733,6 +747,7 @@ export default function App() {
                         return { ...previous, stash }
                       })}
                       onMoveSelected={() => void handleDepositCharacterItems('stash')}
+                      onRefresh={() => void handleSelect(selected, false)}
                       onSelectAll={() => setCharacterStorageSelection((previous) => ({ ...previous, stash: new Set(characterStorage.stash.map((item) => item.item_index)) }))}
                       onClear={() => setCharacterStorageSelection((previous) => ({ ...previous, stash: new Set() }))}
                     />
@@ -1285,6 +1300,16 @@ export default function App() {
           </section>
         </div>
       )}
+
+      <GitHubStarPrompt
+        open={starPrompt.open}
+        starLinkOpened={starPrompt.starLinkOpened}
+        error={starPrompt.error}
+        onStar={() => void starPrompt.openGitHub()}
+        onLater={() => void starPrompt.closeLater()}
+        onCancel={starPrompt.cancel}
+        onConfirmStar={() => void starPrompt.confirmStarAndClose()}
+      />
 
     </div>
   )

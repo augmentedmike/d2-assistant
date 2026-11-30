@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Added a responsive, no-build static product/help site in `site/` with feature explanations, quick-start safety guidance, real app screenshots, and links to downloads, contributions, and GitHub stars. It clearly limits this release to original Diablo II/LoD and describes Resurrected support as future work.
+- Added an app-exit GitHub star prompt with Star on GitHub, Later, and Cancel actions. The prompt only records a star after the user confirms it; Later prompts again at the next app close.
+- Added the Tauri opener plugin to launch the repository from the native app.
+- Highlighted visual skill descriptions, prerequisites, and rank effects alongside respec and point reallocation on the product site.
+- Added a visible refresh control to the character inventory and private-stash grids. If a transfer finds that a selected item changed since loading, the app refreshes both grids and asks the user to reselect from current save data.
+
 ## 0.3.4 — 2026-11-29
 
 - Included the signed macOS `.app.tar.gz` updater bundles in release builds so the published update manifest covers both Apple Silicon and Intel Macs.

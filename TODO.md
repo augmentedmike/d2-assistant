@@ -4,6 +4,7 @@ This is the public project task list. Completed work is recorded in `CHANGELOG.m
 
 ## Release follow-up
 
+- [x] Publish `site/` as a free Cloudflare Pages static site at https://d2-assistant.pages.dev/ using a Pages-scoped Wrangler token. Direct uploads avoid granting GitHub repository access; the next site update needs `wrangler pages deploy site --project-name d2-assistant --branch main`.
 - [x] Add default-on stable-release auto-updates with background download, signature verification, and user-controlled install/restart; publish signed updater bundles for macOS, Windows, and Linux.
 - [x] Split character details into Overview, Items, Skills & stats, and Backups tabs; show bundled classic item icons in character storage and equipment views.
 - [x] Show a character's inventory and private stash as item grids; allow selecting individual items to deposit into the shared bank with a verified backup and in-place save update.
@@ -36,6 +37,8 @@ This is the public project task list. Completed work is recorded in `CHANGELOG.m
 - [ ] Add code signing and notarization if credentials become available.
 
 ## Character editing and backup recovery
+
+- [x] Add explicit character item-grid refresh controls and automatically reload the grids after a stale-item transfer is rejected.
 
 - [x] Lock save-changing operations while a Diablo II or D2R process is running; identify the loaded character if a reliable platform signal becomes available.
 
