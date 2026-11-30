@@ -2,23 +2,52 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#120d0d">
-    <meta name="description" content="D2 Assistant brings offline Diablo II character editing, a searchable shared item bank, appraisals, backups, and runeword recipes into one desktop app.">
+    <meta name="description" content="Organize original Diablo II / LoD offline gear with a searchable shared bank, item transfers, appraisal, character edits, skill respecs, and runeword recipes.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://d2-assistant.pages.dev/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="D2 Assistant — one home for offline Diablo II">
-    <meta property="og:description" content="Search, organize, move, appraise, and plan your offline Diablo II gear in one desktop app.">
-    <meta property="og:image" content="/assets/social-preview.png">
-    <title>D2 Assistant — one home for offline Diablo II</title>
-    <link rel="icon" type="image/png" href="/assets/logo.png">
-    <link rel="preload" as="image" href="/assets/logo.png">
+    <meta property="og:site_name" content="D2 Assistant">
+    <meta property="og:url" content="https://d2-assistant.pages.dev/">
+    <meta property="og:title" content="D2 Assistant | Offline Diablo II &amp; LoD Item Manager">
+    <meta property="og:description" content="Search, organize, move, appraise, and plan your original Diablo II / Lord of Destruction gear in one offline desktop app.">
+    <meta property="og:image" content="https://d2-assistant.pages.dev/assets/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="D2 Assistant's steel and scarlet Diablo II emblem">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="D2 Assistant | Offline Diablo II &amp; LoD Item Manager">
+    <meta name="twitter:description" content="A searchable shared bank, item appraisal, character tools, skill respecs, and runeword recipes for original Diablo II / LoD.">
+    <meta name="twitter:image" content="https://d2-assistant.pages.dev/assets/social-preview.png">
+    <title>D2 Assistant | Offline Diablo II &amp; LoD Item Manager</title>
+    <link rel="icon" type="image/png" sizes="128x128" href="/assets/favicon-128.png">
+    <link rel="preload" as="image" href="/assets/logo-256.webp" imagesrcset="/assets/logo-256.webp 256w, /assets/logo-512.webp 512w" imagesizes="(max-width: 640px) 220px, (max-width: 880px) 330px, 470px" type="image/webp" fetchpriority="high">
     <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "D2 Assistant",
+        "description": "An offline desktop item bank, character editor, appraisal tool, and runeword recipe reference for original Diablo II and Lord of Destruction.",
+        "url": "https://d2-assistant.pages.dev/",
+        "downloadUrl": "https://github.com/augmentedmike/d2-assistant/releases/latest",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "softwareVersion": "0.3.4",
+        "license": "https://opensource.org/license/mit",
+        "sameAs": "https://github.com/augmentedmike/d2-assistant"
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="topbar">
       <a class="brand" href="#top" aria-label="D2 Assistant home">
-        <img src="/assets/logo.png" width="48" height="48" alt="">
+        <picture class="brand-mark"><source srcset="/assets/logo-128.webp" type="image/webp"><img src="/assets/logo.png" width="48" height="48" alt=""></picture>
         <span>D2 <b>Assistant</b></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
@@ -48,7 +77,7 @@
         </div>
         <div class="hero-art" aria-label="D2 Assistant logo">
           <div class="sigil-glow"></div>
-          <img src="/assets/logo.png" width="512" height="512" alt="D2 Assistant's steel and scarlet emblem">
+          <picture><source type="image/webp" srcset="/assets/logo-256.webp 256w, /assets/logo-512.webp 512w" sizes="(max-width: 640px) 220px, (max-width: 880px) 330px, 470px"><img src="/assets/logo.png" width="512" height="512" alt="D2 Assistant's steel and scarlet emblem" fetchpriority="high" decoding="async"></picture>
           <span class="art-caption">Plan. Stash. Return to Sanctuary.</span>
         </div>
         <div class="hero-rune rune-a" aria-hidden="true">ᛏ</div>
@@ -96,7 +125,7 @@
               <p>See the actual inventory and private-stash grids. Select individual items or a group; the app backs up and updates the selected character save in place.</p>
             </div>
             <figure class="screen-frame">
-              <img src="/assets/character-inventory.jpg" alt="D2 Assistant character inventory and private stash grids with item sprites" loading="lazy" width="1440" height="639">
+              <picture><source type="image/webp" srcset="/assets/character-inventory-768.webp 768w, /assets/character-inventory-1440.webp 1440w" sizes="(max-width: 640px) calc(100vw - 78px), (max-width: 880px) 300px, 520px"><img src="/assets/character-inventory.jpg" alt="D2 Assistant character inventory and private stash grids with item sprites" loading="lazy" decoding="async" width="1440" height="639"></picture>
               <figcaption>Character inventory and private stash, shown as selectable item grids.</figcaption>
             </figure>
           </article>
@@ -108,7 +137,7 @@
               <p>Respec whenever you’re ready to rebuild. Browse visual skill trees, see what every skill does, inspect prerequisites, and reallocate earned skill and attribute points. Current- and next-rank effects appear where local game data supports the calculation.</p>
             </div>
             <figure class="screen-frame skill-frame">
-              <img src="/assets/skill-editor.jpg" alt="D2 Assistant classic skill editor showing Bone Armor points, level requirement, and prerequisites" loading="lazy" width="630" height="660">
+              <picture><source type="image/webp" srcset="/assets/skill-editor-480.webp 480w, /assets/skill-editor-630.webp 630w" sizes="(max-width: 640px) calc(100vw - 78px), (max-width: 880px) 300px, 310px"><img src="/assets/skill-editor.jpg" alt="D2 Assistant classic skill editor showing Bone Armor points, level requirement, and prerequisites" loading="lazy" decoding="async" width="630" height="660"></picture>
               <figcaption>Skill editing respects level gates, prerequisites, and earned points.</figcaption>
             </figure>
           </article>
@@ -202,9 +231,10 @@
     </main>
 
     <footer class="footer section-wrap">
-      <a class="brand footer-brand" href="#top"><img src="/assets/logo.png" width="38" height="38" alt=""><span>D2 <b>Assistant</b></span></a>
+      <a class="brand footer-brand" href="#top"><picture class="brand-mark"><source srcset="/assets/logo-128.webp" type="image/webp"><img src="/assets/logo.png" width="38" height="38" alt=""></picture><span>D2 <b>Assistant</b></span></a>
       <p>One offline workspace for the long road through Sanctuary.</p>
       <div class="footer-links"><a href="https://github.com/augmentedmike/d2-assistant/releases/latest" target="_blank" rel="noreferrer">Downloads</a><a href="https://github.com/augmentedmike/d2-assistant" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/augmentedmike/d2-assistant/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a></div>
+      <p class="footer-credit">Built by <a href="https://github.com/augmentedmike" target="_blank" rel="noreferrer">AugmentedMike <span aria-hidden="true">↗</span></a></p>
       <small>Diablo II is a trademark of Blizzard Entertainment. This fan-made utility is not affiliated with Blizzard.</small>
     </footer>
     <script src="/site.js" defer></script>

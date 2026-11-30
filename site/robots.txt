@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://d2-assistant.pages.dev/sitemap.xml

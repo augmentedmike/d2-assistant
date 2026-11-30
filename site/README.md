@@ -21,3 +21,7 @@ python3 -m http.server 8000 --directory site
 ```
 
 Open `http://localhost:8000` in a browser. No app data or character saves are used by the site.
+
+## Search and asset maintenance
+
+The site includes a canonical URL, social preview metadata, `SoftwareApplication` structured data, and a sitemap. Update `sitemap.xml` when the canonical page changes. The hero and screenshots use responsive WebP sources with PNG/JPEG fallbacks; regenerate the variants with `cwebp` when replacing source art and keep the `srcset` width descriptors accurate. The small quantized PNG favicon is generated from the transparent logo source.
