@@ -135,6 +135,7 @@ h1 em, h2 em { color: #d5a065; font-style: normal; }
 .roll-preview b { color: #edcf88; font-size: .94rem; }
 .roll-preview small { grid-column: 1 / -1; height: 4px; margin-top: 4px; overflow: hidden; border-radius: 8px; background: #342824; }
 .roll-preview small i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #823326, #e0a15c); }
+.roll-preview .roll-fill { width: 67%; }
 .roll-preview em { grid-column: 1 / -1; margin-top: 4px; color: #8c8077; font-size: .6rem; font-style: normal; }
 .backup-preview { display: flex; align-items: center; gap: 11px; }
 .backup-check { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid #426148; border-radius: 50%; color: #b4d4aa; background: #19271b; }

@@ -5,6 +5,7 @@
 - Improved product-site SEO with canonical/Open Graph/Twitter metadata, SoftwareApplication structured data, and a sitemap referenced from robots.txt. Fixed responsive hero-logo distortion, added keyboard focus indicators, and increased mobile menu touch targets.
 - Added a footer credit linking to AugmentedMike's GitHub profile.
 - Added mobile-sized WebP variants and responsive `srcset` sources for the emblem and screenshots, plus a compact favicon; preserved PNG/JPEG fallbacks. The mobile emblem no longer stretches vertically.
+- Removed the inline width style from the appraisal preview so it complies with the site's Content Security Policy.
 - Added a responsive, no-build static product/help site in `site/` with feature explanations, quick-start safety guidance, real app screenshots, and links to downloads, contributions, and GitHub stars. It clearly limits this release to original Diablo II/LoD and describes Resurrected support as future work.
 - Added an app-exit GitHub star prompt with Star on GitHub, Later, and Cancel actions. The prompt only records a star after the user confirms it; Later prompts again at the next app close.
 - Added the Tauri opener plugin to launch the repository from the native app.
