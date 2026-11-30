@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Included the signed macOS `.app.tar.gz` updater bundles in release builds so the published update manifest covers both Apple Silicon and Intel Macs.
+
 ## 0.3.3 — 2026-11-29
 
 - Added signed stable-release auto-updates: enabled by default, checked and downloaded in the background, with an install-and-restart prompt controlled from Features.

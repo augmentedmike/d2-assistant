@@ -89,7 +89,7 @@ Build the local native app with:
 bun run tauri:build
 ```
 
-This project currently builds for macOS on the development machine. Windows and Linux installers are built by the release workflow on native GitHub-hosted runners.
+macOS builds can be produced locally. Windows and Linux installers are built by the release workflow on native GitHub-hosted runners; each published release includes the corresponding signed updater packages.
 
 Maintainers can run **Desktop build check** from the GitHub Actions tab to build Windows and Linux installers without publishing a release. The workflow uploads temporary installer artifacts for review; see [RELEASING.md](docs/RELEASING.md). Standard GitHub-hosted runners are free for public repositories.
 

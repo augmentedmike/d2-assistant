@@ -20,10 +20,10 @@ jobs:
         include:
           - platform: macos-latest
             rust-target: aarch64-apple-darwin
-            bundles: dmg
+            bundles: app,dmg
           - platform: macos-latest
             rust-target: x86_64-apple-darwin
-            bundles: dmg
+            bundles: app,dmg
           - platform: windows-latest
             rust-target: ''
             bundles: msi,nsis

@@ -4,7 +4,7 @@ This is the public project task list. Completed work is recorded in `CHANGELOG.m
 
 ## Release follow-up
 
-- [x] Add opt-in stable-release auto-updates with background download, signature verification, and user-controlled install/restart.
+- [x] Add default-on stable-release auto-updates with background download, signature verification, and user-controlled install/restart; publish signed updater bundles for macOS, Windows, and Linux.
 - [x] Split character details into Overview, Items, Skills & stats, and Backups tabs; show bundled classic item icons in character storage and equipment views.
 - [x] Show a character's inventory and private stash as item grids; allow selecting individual items to deposit into the shared bank with a verified backup and in-place save update.
 - [ ] Pin GitHub Actions to immutable commit SHAs and enable Dependabot for Bun, Cargo, and GitHub Actions.
