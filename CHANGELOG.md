@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.0 — 2026-12-04
+
 - Hid the explainer-video section on the product site until the finished video is available.
 - Expanded every in-app runeword card into a visible before/recipe/after view with base constraints, numbered rune order, required level, carried base-stat context, and the full bonus list.
 - Clarified that D2 Assistant is intended to run on the same computer as original Diablo II/LoD and reads that computer's local saves. Removed duplicated-looking step numbering and added a contribution-guidelines link in the product-site footer.
