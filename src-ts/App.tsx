@@ -8,7 +8,7 @@ import CharacterStorageGrid from './CharacterStorageGrid'
 import GitHubStarPrompt from './GitHubStarPrompt'
 import AffixFilter from './AffixFilter'
 import GemSocketInfo from './GemSocketInfo'
-import { isGemItem, getGemInfo } from './data/gem-info'
+import { isGemItem } from './data/gem-info'
 import { bankItemDetails, filterBankItems, itemCompatibility, validateGoldDrafts } from './bankItemPresentation'
 import { canonicalAffixLabels } from './data/canonical-affixes'
 import type { Compatibility } from './bankItemPresentation'
@@ -1208,9 +1208,7 @@ export default function App() {
                           className="mt-1 accent-red-700 disabled:opacity-40"
                         />
                         <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md border border-neutral-800 bg-black/40 p-1">
-                          {details.type === 'Gem' && isGemItem(details.code) ? (
-                            <img src={getGemInfo(details.code)!.iconPath} alt="" className="max-h-full max-w-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]" loading="lazy" draggable={false} />
-                          ) : details.iconPath ? (
+                          {details.iconPath ? (
                             <img src={details.iconPath} alt="" className="max-h-full max-w-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]" loading="lazy" draggable={false} />
                           ) : (
                             <span className="text-[9px] font-mono uppercase tracking-wide text-neutral-600">{item.base_item.slice(0, 4)}</span>

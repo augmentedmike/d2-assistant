@@ -305,7 +305,7 @@ export function filterBankItems(
     if (search && !matchesSearch(item, itemDetails, search)) return false
     if (filters.affix?.length) {
       const terms = filters.affix.map((a) => a.trim().toLowerCase()).filter(Boolean)
-      if (terms.length > 0 && !terms.every((term) => itemDetails.properties.some((property) => property.toLowerCase().includes(term)))) return false
+      if (terms.length > 0 && !terms.every((term) => itemDetails.properties.some((property) => property.toLowerCase().includes(term)) || item.base_item.toLowerCase().includes(term))) return false
     }
     if (filters.type && itemDetails.type !== filters.type) return false
     if (filters.class && item.class_req !== filters.class) return false

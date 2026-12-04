@@ -179,6 +179,14 @@ export const CANONICAL_AFFIXES: CanonicalAffix[] = [
   { label: 'Strength', statIds: ['strength', 'item_strength_perlevel', 'item_strength_bytime'] },
   { label: 'Vita', statIds: ['maxhp', 'item_maxhp_percent', 'item_hp_perlevel', 'item_hp_bytime'] },
   { label: 'Sustenance', statIds: ['maxhp', 'item_maxhp_percent', 'item_hp_perlevel', 'item_hp_bytime'] },
+  // Gem types — matched by item base name, not by stat ID
+  { label: 'Ruby', statIds: [] },
+  { label: 'Topaz', statIds: [] },
+  { label: 'Sapphire', statIds: [] },
+  { label: 'Emerald', statIds: [] },
+  { label: 'Diamond', statIds: [] },
+  { label: 'Amethyst', statIds: [] },
+  { label: 'Skull', statIds: [] },
 ]
 
 /**

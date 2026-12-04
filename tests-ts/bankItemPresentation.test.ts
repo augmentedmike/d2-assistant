@@ -221,6 +221,30 @@ describe('filterBankItems', () => {
     expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Fire resistance', 'Cold resistance'] }, undefined).map((i) => i.id)).toEqual([])
   })
 
+  test('matches gem types by base item name', () => {
+    const chippedSapphire = makeItem({
+      id: 13,
+      base_item: 'Chipped Sapphire',
+      affixes_json: '["Type: Gem", "D2 item code: gcs", "Rarity: Normal"]',
+    })
+    const chippedRuby = makeItem({
+      id: 14,
+      base_item: 'Chipped Ruby',
+      affixes_json: '["Type: Gem", "D2 item code: gcr", "Rarity: Normal"]',
+    })
+    const perfectSapphire = makeItem({
+      id: 15,
+      base_item: 'Perfect Sapphire',
+      affixes_json: '["Type: Gem", "D2 item code: gys", "Rarity: Normal"]',
+    })
+    const items = [chippedSapphire, chippedRuby, perfectSapphire]
+    const details = new Map(items.map((item) => [item.id, bankItemDetails(item)]))
+
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Sapphire'] }, undefined).map((i) => i.id)).toEqual([13, 15])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Ruby'] }, undefined).map((i) => i.id)).toEqual([14])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Sapphire', 'Ruby'] }, undefined).map((i) => i.id)).toEqual([])
+  })
+
   test('matches search terms at word boundaries instead of inside other words', () => {
     const damageItem = makeItem({
       id: 7,
