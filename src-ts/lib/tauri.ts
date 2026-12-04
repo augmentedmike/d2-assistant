@@ -75,6 +75,10 @@ export interface CharacterStorageItems {
   equipped: CharacterEquippedItem[]
 }
 
+export interface CharacterStorageDeleteResult {
+  deleted: number
+}
+
 export interface CharacterEquippedItem {
   item_index: number
   code: string
@@ -288,6 +292,19 @@ export async function bankDepositCharacterItems(
   selectedItems: Pick<CharacterStorageItem, 'item_index' | 'code' | 'seed' | 'fingerprint'>[],
 ): Promise<BankDepositResult> {
   return await invoke<BankDepositResult>('bank_deposit_character_items', { characterPath, source, selectedItems })
+}
+
+/** Back up and permanently delete selected inventory or private-stash items from a character. */
+export async function characterDeleteStorageItems(
+  characterPath: string,
+  source: 'stash' | 'inventory',
+  selectedItems: Pick<CharacterStorageItem, 'item_index' | 'code' | 'seed' | 'fingerprint'>[],
+): Promise<CharacterStorageDeleteResult> {
+  return await invoke<CharacterStorageDeleteResult>('character_delete_storage_items', {
+    characterPath,
+    source,
+    selectedItems,
+  })
 }
 
 export async function bankExportItems(

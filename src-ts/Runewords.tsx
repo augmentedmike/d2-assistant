@@ -1,21 +1,6 @@
 import { useMemo, useState } from 'react'
 import catalog from './data/runewords.json'
-
-type Recipe = {
-  id: string
-  name: string
-  sockets: number
-  bases: string[]
-  runes: string[]
-  level: number
-  patch: string
-  ladderOnly: boolean
-  d2rOnly: boolean
-  effects: string[]
-  availability?: string[]
-  sourceNote?: string
-  ladder?: boolean
-}
+import { runewordPreview, type Recipe } from './runewordPresentation'
 
 const recipes = catalog as Recipe[]
 const rulesets = ['Standard LoD', 'LoD Ladder', 'D2R', 'Reign of the Warlock'] as const
@@ -85,6 +70,7 @@ export default function Runewords({ showExtendedRulesets }: { showExtendedRulese
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 2xl:grid-cols-3">
           {visibleRecipes.map((recipe) => {
             const allowed = compatible(recipe, ruleset)
+            const preview = runewordPreview(recipe)
             return <article key={recipe.id} className={`min-w-0 rounded-lg border bg-neutral-900/70 p-4 shadow-sm ${allowed ? 'border-neutral-800' : 'border-red-900/70'}`}>
               <header className="flex flex-wrap items-start justify-between gap-2">
                 <div><h2 className="text-lg font-semibold text-white">{recipe.name}</h2><p className="mt-1 text-xs text-gray-400">{recipe.sockets} sockets · level {recipe.level} · patch {recipe.patch}</p></div>
@@ -93,9 +79,41 @@ export default function Runewords({ showExtendedRulesets }: { showExtendedRulese
               {recipe.ladder && <p className="mt-2 inline-flex rounded border border-orange-500/30 bg-orange-500/10 px-2 py-1 text-[11px] text-orange-200">Ladder / Offline variant</p>}
               {recipe.sourceNote && <p className="mt-2 text-xs leading-relaxed text-orange-200/80">{recipe.sourceNote}</p>}
               {!allowed && <p className="mt-3 rounded bg-red-950/40 px-2 py-1.5 text-xs text-red-200">Not available in {ruleset}.</p>}
-              <div className="mt-4"><div className="mb-1 text-[11px] uppercase tracking-wide text-gray-500">Rune order</div><div className="flex flex-wrap items-center gap-1.5">{recipe.runes.map((rune, index) => <span key={`${index}-${rune}`} className="flex items-center gap-1.5"><span className="rounded border border-amber-500/20 bg-amber-500/10 px-2 py-1 text-xs font-semibold text-amber-200">{rune}</span>{index < recipe.runes.length - 1 && <span className="text-gray-600">→</span>}</span>)}</div></div>
-              <div className="mt-3"><div className="mb-1 text-[11px] uppercase tracking-wide text-gray-500">Valid bases</div><p className="text-sm text-gray-200">{recipe.bases.join(' · ')}</p></div>
-              <details className="mt-3 border-t border-neutral-800 pt-2"><summary className="cursor-pointer text-xs text-gray-400 hover:text-gray-200">Show item bonuses</summary><ul className="mt-2 space-y-1">{recipe.effects.map((effect) => <li key={effect} className="text-xs leading-relaxed text-amber-100">{effect}</li>)}</ul></details>
+              <div className="mt-4 grid grid-cols-1 items-stretch gap-3 xl:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)]">
+                <section className="min-w-0 rounded-md border border-neutral-800 bg-neutral-950/70 p-3" aria-label={`${recipe.name} base item requirements`}>
+                  <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-orange-200">Before · base item</p>
+                  <h3 className="mt-2 text-sm font-semibold text-white">Nonmagical socketed base</h3>
+                  <dl className="mt-3 space-y-2 text-xs">
+                    <div><dt className="text-gray-500">Sockets</dt><dd className="mt-0.5 text-gray-200">Exactly {preview.before.sockets}</dd></div>
+                    <div><dt className="text-gray-500">Allowed base types</dt><dd className="mt-0.5 leading-relaxed text-gray-200">{preview.before.bases.join(' · ')}</dd></div>
+                    <div><dt className="text-gray-500">Base stats</dt><dd className="mt-0.5 leading-relaxed text-gray-400">{preview.before.baseItemNote}</dd></div>
+                  </dl>
+                </section>
+
+                <section className="flex min-w-0 flex-col justify-center rounded-md border border-amber-900/40 bg-amber-950/10 p-3" aria-label={`${recipe.name} rune insertion order`}>
+                  <p className="mb-2 text-center text-[10px] font-semibold uppercase tracking-[.16em] text-gray-400">Insert in order</p>
+                  <ol className="space-y-1.5">
+                    {preview.insertionOrder.map(({ socket, rune }) => <li key={`${socket}-${rune}`} className="flex items-center gap-2 rounded border border-amber-500/20 bg-neutral-950/80 px-2 py-2">
+                      <span className="text-[9px] font-medium uppercase tracking-wide text-gray-500">Socket {socket}</span>
+                      <span className="ml-auto font-semibold text-amber-200">{rune}</span>
+                    </li>)}
+                  </ol>
+                  <p className="mt-2 text-center text-[10px] text-gray-500">{preview.insertionOrder.map(({ rune }) => rune).join(' → ')}</p>
+                </section>
+
+                <section className="min-w-0 rounded-md border border-orange-900/60 bg-orange-950/10 p-3" aria-label={`${recipe.name} completed item stats`}>
+                  <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-orange-200">After · completed item</p>
+                  <h3 className="mt-2 text-sm font-semibold text-white">{preview.after.name} in the chosen base</h3>
+                  <dl className="mt-3 space-y-2 border-b border-neutral-800 pb-3 text-xs">
+                    <div><dt className="text-gray-500">Required character level</dt><dd className="mt-0.5 text-gray-100">{preview.after.requiredLevel}</dd></div>
+                    <div><dt className="text-gray-500">Base item stats</dt><dd className="mt-0.5 leading-relaxed text-gray-300">{preview.after.baseItemNote}</dd></div>
+                  </dl>
+                  <h4 className="mt-3 text-[10px] font-semibold uppercase tracking-[.16em] text-amber-200">{preview.after.name} bonuses</h4>
+                  <ul className="mt-2 space-y-1.5">
+                    {preview.after.effects.map((effect) => <li key={effect} className="flex gap-2 text-xs leading-relaxed text-amber-100"><span aria-hidden="true" className="text-orange-300">✦</span><span>{effect}</span></li>)}
+                  </ul>
+                </section>
+              </div>
             </article>
           })}
         </div>}

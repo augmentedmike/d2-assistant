@@ -243,9 +243,9 @@ h1 em, h2 em { color: #d5a065; font-style: normal; }
 .help-section { padding-block: 108px; }
 .help-layout { display: grid; grid-template-columns: 1.25fr .75fr; align-items: start; gap: 44px; }
 .steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-.steps li { display: grid; grid-template-columns: 54px 1fr; gap: 16px; padding-block: 22px; border-top: 1px solid #382925; }
-.steps li:last-child { border-bottom: 1px solid #382925; }
-.steps li > span { color: #bd6747; font-family: 'Arial Narrow', 'Roboto Condensed', sans-serif; font-size: 1.4rem; }
+.steps > div { display: grid; grid-template-columns: 54px 1fr; gap: 16px; padding-block: 22px; border-top: 1px solid #382925; }
+.steps > div:last-child { border-bottom: 1px solid #382925; }
+.steps > div > span { color: #bd6747; font-family: 'Arial Narrow', 'Roboto Condensed', sans-serif; font-size: 1.4rem; }
 .steps h3, .scope-card h3 { margin: 0 0 7px; font-size: 1.35rem; }
 .steps p { max-width: 580px; margin: 0; color: #aa9e96; font-size: .82rem; }
 .scope-card { padding: 24px; border: 1px solid #59392f; border-radius: 7px; background: linear-gradient(150deg, #211817, #151111); }

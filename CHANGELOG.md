@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Hid the explainer-video section on the product site until the finished video is available.
+- Expanded every in-app runeword card into a visible before/recipe/after view with base constraints, numbered rune order, required level, carried base-stat context, and the full bonus list.
+- Clarified that D2 Assistant is intended to run on the same computer as original Diablo II/LoD and reads that computer's local saves. Removed duplicated-looking step numbering and added a contribution-guidelines link in the product-site footer.
+- Updated contributor guidance to call for useful, focused agent PRs with relevant tests and validation evidence.
+- Published the corrected setup copy and contribution link to the product site and verified the live page response.
+- Added the live product/help site URL to the README.
+- Capped versioned character-save history at the newest 20 versions per save path and pruned older app-managed snapshots automatically after a new backup is recorded.
+- Added selected-item deletion for shared-bank records and character inventory/private stashes. Character deletions are guarded while Diablo II is running, validate the selected item fingerprints, and create a verified backup before editing the save. Duplicate-blocked deposits now explain how to delete the still-selected item.
 - Reinstated the game-running lock for transfers into and out of character saves after live-session testing showed Diablo II could overwrite those edits on logout.
 - Added a visible item-detail popover example to the character-storage illustration on the product site.
 - Replaced the sparse, unbalanced character-storage screenshot on the product site with a responsive, clearly labeled inventory/stash illustration using classic item sprites. Updated the Stealth runeword example to show the base item, ordered rune sockets, preserved base stats, level requirement, and completed bonuses.

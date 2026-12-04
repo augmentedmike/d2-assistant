@@ -11,7 +11,7 @@ use ::d2s::{D2Save, StatId};
 use bank_commands::{
     bank_add_item, bank_appraise_item, bank_delete_item, bank_deposit_character_items,
     bank_export_items, bank_find_duplicates, bank_get_items, bank_import_stash_items,
-    character_storage_items,
+    character_delete_storage_items, character_storage_items,
 };
 use d2s::{CharacterData, parse_d2s};
 use d2x::{StashData, parse_d2x};
@@ -23,6 +23,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use tauri::{Manager, command};
+
+const CHARACTER_BACKUP_LIMIT: usize = 20;
 
 #[derive(Debug, Serialize)]
 #[serde(tag = "type", content = "data")]
@@ -372,11 +374,82 @@ fn capture_character_backup(
         rusqlite::params![original_path, snapshot_path.to_string_lossy(), fingerprint, file_size, created_at],
     )
     .map_err(|e| format!("could not record character backup: {e}"))?;
+    prune_character_backup_history(app, character_path)?;
     Ok(Some(CharacterBackupVersion {
         id: conn.last_insert_rowid(),
         created_at,
         file_size: file_size as u64,
     }))
+}
+
+/// Retain only the newest versioned snapshots for one character save.
+fn prune_character_backup_history(
+    app: &tauri::AppHandle,
+    character_path: &Path,
+) -> Result<(), String> {
+    let original_path = character_path.to_string_lossy().to_string();
+    let backup_root = character_backup_root(app)?
+        .canonicalize()
+        .map_err(|e| format!("could not resolve character backup directory: {e}"))?;
+    let conn = open_app_db(app)?;
+    let stale = {
+        let mut statement = conn
+            .prepare(
+                "SELECT id, snapshot_path FROM character_backups WHERE original_path = ?1 ORDER BY created_at DESC, id DESC LIMIT -1 OFFSET ?2",
+            )
+            .map_err(|e| format!("could not inspect old character backups: {e}"))?;
+        statement
+            .query_map(
+                rusqlite::params![original_path, CHARACTER_BACKUP_LIMIT as i64],
+                |row| Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?)),
+            )
+            .map_err(|e| format!("could not read old character backups: {e}"))?
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|e| format!("could not collect old character backups: {e}"))?
+    };
+    if stale.is_empty() {
+        return Ok(());
+    }
+
+    let mut snapshot_paths = Vec::with_capacity(stale.len());
+    for (_, snapshot) in &stale {
+        let path = PathBuf::from(snapshot);
+        let parent = path
+            .parent()
+            .ok_or_else(|| "an old character backup has no parent directory".to_string())?
+            .canonicalize()
+            .map_err(|e| format!("could not resolve old character backup: {e}"))?;
+        if !parent.starts_with(&backup_root)
+            || path.extension().and_then(|ext| ext.to_str()) != Some("d2s")
+        {
+            return Err(
+                "refusing to prune a backup outside the app's character backup directory".into(),
+            );
+        }
+        snapshot_paths.push(path);
+    }
+
+    let tx = conn
+        .unchecked_transaction()
+        .map_err(|e| format!("could not start backup retention cleanup: {e}"))?;
+    for (id, _) in &stale {
+        tx.execute(
+            "DELETE FROM character_backups WHERE id = ?1 AND original_path = ?2",
+            rusqlite::params![id, original_path],
+        )
+        .map_err(|e| format!("could not remove an expired backup version: {e}"))?;
+    }
+    tx.commit()
+        .map_err(|e| format!("could not save backup retention cleanup: {e}"))?;
+
+    for path in snapshot_paths {
+        match fs::remove_file(path) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(format!("could not remove an expired backup file: {error}")),
+        }
+    }
+    Ok(())
 }
 
 #[command]
@@ -839,6 +912,7 @@ pub fn run() {
             bank_find_duplicates,
             bank_import_stash_items,
             bank_deposit_character_items,
+            character_delete_storage_items,
             bank_export_items,
         ])
         .run(tauri::generate_context!())

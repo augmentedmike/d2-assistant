@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import type { BankItem, CharacterListing } from '../src-ts/lib/tauri'
-import { bankItemDetails, filterBankItems, itemCompatibility, validateGoldDrafts } from '../src-ts/bankItemPresentation'
+import { bankItemDetails, filterBankItems, itemCompatibility, normalizeAffixName, validateGoldDrafts } from '../src-ts/bankItemPresentation'
 
 const makeItem = (updates: Partial<BankItem> = {}): BankItem => ({
   id: 1,
@@ -73,6 +73,30 @@ describe('bankItemDetails', () => {
     expect(details.type).toBe('Uncategorized')
     expect(details.rarity).toBe('Unknown')
     expect(details.properties).toEqual([])
+  })
+})
+
+describe('normalizeAffixName', () => {
+  test('strips trailing numeric values from affix strings', () => {
+    expect(normalizeAffixName('Fire resistance +20')).toBe('Fire resistance')
+    expect(normalizeAffixName('Lightning resistance +15')).toBe('Lightning resistance')
+    expect(normalizeAffixName('Cold resistance -5')).toBe('Cold resistance')
+    expect(normalizeAffixName('Item Faster Cast Rate +10')).toBe('Item Faster Cast Rate')
+  })
+
+  test('strips layer suffixes', () => {
+    expect(normalizeAffixName('Fire resistance +20 (layer 1)')).toBe('Fire resistance')
+    expect(normalizeAffixName('Lightning resistance +15 (layer 3)')).toBe('Lightning resistance')
+  })
+
+  test('passes through value-less affixes unchanged', () => {
+    expect(normalizeAffixName('Fire Absorb')).toBe('Fire Absorb')
+    expect(normalizeAffixName('Indestructible')).toBe('Indestructible')
+    expect(normalizeAffixName('Cannot Be Frozen')).toBe('Cannot Be Frozen')
+  })
+
+  test('trims whitespace', () => {
+    expect(normalizeAffixName('  Fire resistance +20  ')).toBe('Fire resistance')
   })
 })
 
@@ -150,8 +174,51 @@ describe('filterBankItems', () => {
 
     expect(filterBankItems([caster], casterDetails, { ...emptyFilters, search: 'cast rate +10' }, undefined)).toEqual([caster])
     expect(filterBankItems([caster], casterDetails, { ...emptyFilters, search: 'fas' }, undefined)).toEqual([caster])
-    expect(filterBankItems([caster], casterDetails, { ...emptyFilters, affix: 'Faster Cast Rate' }, undefined)).toEqual([caster])
-    expect(filterBankItems([caster], casterDetails, { ...emptyFilters, affix: 'Life Steal' }, undefined)).toEqual([])
+    expect(filterBankItems([caster], casterDetails, { ...emptyFilters, affix: ['Faster Cast Rate'] }, undefined)).toEqual([caster])
+    expect(filterBankItems([caster], casterDetails, { ...emptyFilters, affix: ['Life Steal'] }, undefined)).toEqual([])
+  })
+
+  test('matches items that have ALL selected affixes (AND logic)', () => {
+    const dualResist = makeItem({
+      id: 9,
+      base_item: 'Amulet',
+      affixes_json: JSON.stringify([
+        'Type: Amulet',
+        'Rarity: Rare',
+        'Fire resistance +20',
+        'Lightning resistance +15',
+      ]),
+    })
+    const fireOnly = makeItem({
+      id: 10,
+      base_item: 'Ring',
+      affixes_json: JSON.stringify([
+        'Type: Ring',
+        'Rarity: Magic',
+        'Fire resistance +10',
+      ]),
+    })
+    const lightningOnly = makeItem({
+      id: 11,
+      base_item: 'Ring',
+      affixes_json: JSON.stringify([
+        'Type: Ring',
+        'Rarity: Magic',
+        'Lightning resistance +10',
+      ]),
+    })
+    const noResist = makeItem({
+      id: 12,
+      base_item: 'Ring',
+      affixes_json: JSON.stringify(['Type: Ring', 'Rarity: Normal']),
+    })
+    const items = [dualResist, fireOnly, lightningOnly, noResist]
+    const details = new Map(items.map((item) => [item.id, bankItemDetails(item)]))
+
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Fire resistance'] }, undefined).map((i) => i.id)).toEqual([9, 10])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Lightning resistance'] }, undefined).map((i) => i.id)).toEqual([9, 11])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Fire resistance', 'Lightning resistance'] }, undefined).map((i) => i.id)).toEqual([9])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Fire resistance', 'Cold resistance'] }, undefined).map((i) => i.id)).toEqual([])
   })
 
   test('matches search terms at word boundaries instead of inside other words', () => {

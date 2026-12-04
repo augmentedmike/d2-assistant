@@ -273,7 +273,7 @@
         </div>
       </section>
 
-      <section class="video-band">
+      <section class="video-band" hidden aria-hidden="true">
         <div class="section-wrap video-inner">
           <div class="video-placeholder" aria-label="Explainer video coming soon">
             <div class="video-orbit"></div><span class="play-button">▶</span><span class="video-label">VIDEO WALKTHROUGH<br><b>IN PRODUCTION</b></span>
@@ -291,15 +291,15 @@
         <div class="section-heading">
           <p class="eyebrow">Quick start &amp; safety</p>
           <h2>Start with a backup.<br><em>Then make your move.</em></h2>
-          <p>D2 Assistant works with local original Diablo II and Lord of Destruction saves. The game does not need to be installed on the computer where you run the app.</p>
+          <p>D2 Assistant is intended to run on the same computer where you play original Diablo II or Lord of Destruction. It reads your local character saves from that computer.</p>
         </div>
         <div class="help-layout">
-          <ol class="steps">
-            <li><span>01</span><div><h3>Choose your save folder</h3><p>On Characters, select the folder containing your <code>.d2s</code> files. The app remembers this path on this computer.</p></div></li>
-            <li><span>02</span><div><h3>Close Diablo II before editing</h3><p>The game keeps active characters in memory. D2 Assistant makes save-changing features read-only while the game is running.</p></div></li>
-            <li><span>03</span><div><h3>Move items with a verified backup</h3><p>Use the Bank to import supported <code>.d2x</code> stashes, or select specific items from a character grid. Check the source path before confirming.</p></div></li>
-            <li><span>04</span><div><h3>Return to the game and check</h3><p>Transfers update the selected character save in place. Keep your own independent backups and verify the result in game.</p></div></li>
-          </ol>
+          <div class="steps" role="list">
+            <div role="listitem"><span>01</span><div><h3>Choose your save folder</h3><p>On Characters, select the folder containing your <code>.d2s</code> files on this computer. The app remembers this path.</p></div></div>
+            <div role="listitem"><span>02</span><div><h3>Close Diablo II before editing</h3><p>The game keeps active characters in memory. D2 Assistant makes save-changing features read-only while the game is running.</p></div></div>
+            <div role="listitem"><span>03</span><div><h3>Move items with a verified backup</h3><p>Use the Bank to import supported <code>.d2x</code> stashes, or select specific items from a character grid. Check the source path before confirming.</p></div></div>
+            <div role="listitem"><span>04</span><div><h3>Return to the game and check</h3><p>Transfers update the selected character save in place. Keep your own independent backups and verify the result in game.</p></div></div>
+          </div>
           <aside class="scope-card">
             <span class="scope-icon">!</span>
             <h3>Know what’s supported</h3>
@@ -334,7 +334,7 @@
     <footer class="footer section-wrap">
       <a class="brand footer-brand" href="#top"><picture class="brand-mark"><source srcset="/assets/logo-128.webp" type="image/webp"><img src="/assets/logo.png" width="38" height="38" alt=""></picture><span>D2 <b>Assistant</b></span></a>
       <p>One offline workspace for the long road through Sanctuary.</p>
-      <div class="footer-links"><a href="https://github.com/augmentedmike/d2-assistant/releases/latest" target="_blank" rel="noreferrer">Downloads</a><a href="https://github.com/augmentedmike/d2-assistant" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/augmentedmike/d2-assistant/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a></div>
+      <div class="footer-links"><a href="https://github.com/augmentedmike/d2-assistant/releases/latest" target="_blank" rel="noreferrer">Downloads</a><a href="https://github.com/augmentedmike/d2-assistant/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing</a><a href="https://github.com/augmentedmike/d2-assistant" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/augmentedmike/d2-assistant/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a></div>
       <p class="footer-credit">Built by <a href="https://github.com/augmentedmike" target="_blank" rel="noreferrer">AugmentedMike <span aria-hidden="true">↗</span></a></p>
       <small>Diablo II is a trademark of Blizzard Entertainment. This fan-made utility is not affiliated with Blizzard.</small>
     </footer>

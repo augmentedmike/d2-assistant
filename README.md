@@ -10,21 +10,23 @@ D2 Assistant helps organize classic Diablo II items and move selected gear back 
 
 > **Compatibility:** Character and stash editing currently targets original Diablo II + Lord of Destruction save files. Diablo II: Resurrected and online/Battle.net characters are not supported. D2R and Reign of the Warlock recipes are optional reference data only; turn them on from **Features** if you want to browse them.
 
+**Website and help:** [d2-assistant.pages.dev](https://d2-assistant.pages.dev)
+
 ## What it does
 
 - **Local shared bank:** import a supported version 96 `.d2x` stash with a byte-verified backup, then browse items as responsive cards or game-shaped grids with original classic item sprites. The source stash is emptied only after its items are banked.
 - **Search and filters:** search item names, codes, and affixes from three-character prefixes; filter by affix, item type, rarity, class requirements, level range, socket count, compatibility, and transfer state. Filters combine, and selections remain while you refine results.
-- **Bulk item movement:** select items from a character's inventory or private stash to deposit into the shared bank, or select bank items and place them into a chosen character's inventory or private stash. Every character write targets the chosen save in place, with a verified backup and output validation.
+- **Bulk item movement and cleanup:** select items from a character's inventory or private stash to deposit into the shared bank, or select bank items and place them into a chosen character's inventory or private stash. Delete selected items from the bank or character storage when cleaning up; character deletions create a verified backup and validate the save. Every character write targets the chosen save in place.
 - **Duplicate review:** detect matching nonzero item fingerprints in the bank and avoid repeat transfers. Batch deposits skip individually identified repeats while allowing other selected items to move. Seed-zero items cannot be distinguished by that fingerprint method.
 - **Detailed item inspection:** hover or keyboard-focus an item for its decoded properties, sockets, quality, requirements, and other available details. Character inventory, private-stash, and equipped-item hovers also show identified-item appraisal data without moving the item into the bank. Class-specific skill bonuses are identified against the selected character. Properties are formatted by item type, and unknown values remain explicitly unknown.
 - **Offline item appraisal preview:** inspect an identified bank item’s recognized magic affixes or named unique/set item, compare decoded property rolls with bundled classic LoD source ranges where the mapping is unambiguous, and see when a value cannot be scored. Unidentified items do not reveal guessed hidden stats. This is an early appraisal pass; full affix coverage, runeword-base evaluation, and gear recommendations are still in development.
 - **Character pages:** inspect character class, level, stats, equipment, inventory, and private stash in separate Overview, Items, Skills & stats, and Backups tabs.
 - **Skill and attribute editing:** view all seven classic LoD skill trees with original skill icons. Hover or focus a skill for visual skill-tree context, its classic description, and supported table-calculated effects at the current and next rank. Spend only earned unspent points, observe level/prerequisite rules, reallocate spent points, or respec. Changes auto-save after a brief pause with a verified backup and validation, and are limited to supported version 96 saves.
 - **Gold editing:** edit carried (belt/inventory) and stash gold separately, with game limits applied and a Max out action for each balance.
-- **Versioned recovery:** automatic local character backups are on by default. New versions are created only when save contents change; the history shows the newest five first and supports restore with a preserved current save.
+- **Versioned recovery:** automatic local character backups are on by default. New versions are created only when save contents change; the app keeps the newest 20 per character, shows the newest five first, and supports restore with a preserved current save.
 - **Live-game write protection:** while Diablo II or D2R is running, character and stash files are read only. The game process does not reliably reveal which character is loaded, so the lock covers all save files until the game exits.
 - **Persistent setup and local data:** remember the selected game-save folder in the app's local settings database. Item bank and character data stay on the computer; the app does not connect to Battle.net.
-- **Offline runeword recipes:** browse ordered runes, bases, socket counts, and bonuses. Standard LoD recipes are available by default; ladder, D2R, and Reign of the Warlock recipes are clearly marked and can be filtered through the local Features setting.
+- **Offline runeword recipes:** each recipe shows the required nonmagical base and exact socket count, numbered rune insertion order, resulting level requirement, which base stats carry through, and the complete runeword bonuses. Exact defense/damage varies with the selected base. Standard LoD recipes are available by default; ladder, D2R, and Reign of the Warlock recipes are clearly marked and can be filtered through the local Features setting.
 - **Signed automatic updates:** stable releases are checked and downloaded in the background by default. You control whether this is enabled and choose when to install and restart; update packages are signature-verified before installation.
 - **Desktop app and releases:** native Tauri app with a responsive red, ember, and steel visual theme, transparent logo/app icons, and GitHub Actions workflows for macOS, Windows, and Linux installers.
 - **Community contribution workflow:** human- and agent-authored patches are welcome. Feature proposals can be discussed and voted on in GitHub Discussions; local feature switches support optional capabilities.
@@ -62,7 +64,7 @@ The responsive product overview and quick-start guide are available at [d2-assis
 ## First run
 
 1. Launch D2 Assistant.
-2. Diablo II does not need to be installed on the computer running D2 Assistant. On **Characters**, choose the folder containing your `.d2s` save files with **Browse…**. The selection is saved in the app's local settings database on this computer and restored on later launches.
+2. Run D2 Assistant on the same computer where you play original Diablo II / LoD. On **Characters**, choose the local folder containing your `.d2s` save files with **Browse…**. The selection is saved in the app's local settings and restored on later launches.
 3. Open **Bank** and choose a `.d2x` file only when you intend to back it up, move all its items into the bank, and empty that stash file.
 4. Search and filter the bank, then select items and choose a character and destination.
 5. Check the updated character in game. The app keeps versioned character backups and a verified stash backup.

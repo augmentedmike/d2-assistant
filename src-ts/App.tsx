@@ -7,7 +7,10 @@ import BankItemAppraisal from './BankItemAppraisal'
 import CharacterStorageGrid from './CharacterStorageGrid'
 import GitHubStarPrompt from './GitHubStarPrompt'
 import AffixFilter from './AffixFilter'
+import GemSocketInfo from './GemSocketInfo'
+import { isGemItem, getGemInfo } from './data/gem-info'
 import { bankItemDetails, filterBankItems, itemCompatibility, validateGoldDrafts } from './bankItemPresentation'
+import { canonicalAffixLabels } from './data/canonical-affixes'
 import type { Compatibility } from './bankItemPresentation'
 import { useAutoUpdater } from './useAutoUpdater'
 import { useGitHubStarPrompt } from './useGitHubStarPrompt'
@@ -20,6 +23,7 @@ import {
   bankFindDuplicates,
   bankImportStashItems,
   bankDepositCharacterItems,
+  characterDeleteStorageItems,
   bankExportItems,
   characterBackupHistory,
   characterRestoreBackup,
@@ -85,7 +89,7 @@ export default function App() {
   const [transferDestination, setTransferDestination] = useState<'inventory' | 'stash'>('stash')
   const [notice, setNotice] = useState<string | null>(null)
   const [bankSearch, setBankSearch] = useState('')
-  const [bankAffixFilter, setBankAffixFilter] = useState('')
+  const [bankAffixFilter, setBankAffixFilter] = useState<string[]>([])
   const [bankTypeFilter, setBankTypeFilter] = useState('')
   const [bankClassFilter, setBankClassFilter] = useState('')
   const [bankRarityFilter, setBankRarityFilter] = useState('')
@@ -415,12 +419,9 @@ export default function App() {
     try {
       const result = await bankDepositCharacterItems(selected.path, source, selection.map(({ item_index, code, seed, fingerprint }) => ({ item_index, code, seed, fingerprint })))
       if (result.moved > 0) await Promise.all([loadBank(), handleSelect(selected, false)])
-      const duplicateNotice = result.duplicates.length
-        ? ` Skipped ${result.duplicates.length} suspected duplicate${result.duplicates.length === 1 ? '' : 's'} and left ${result.duplicates.length === 1 ? 'it' : 'them'} on the character.`
-        : ''
       setNotice(result.moved > 0
-        ? `Moved ${result.moved} item${result.moved === 1 ? '' : 's'} from ${selected.name}'s ${sourceLabel} to the shared bank. A verified character backup was created.${duplicateNotice}`
-        : `No items moved. The selected item${result.duplicates.length === 1 ? '' : 's'} matched existing bank fingerprints and remain on ${selected.name}.${duplicateNotice}`)
+        ? `Moved ${result.moved} item${result.moved === 1 ? '' : 's'} from ${selected.name}'s ${sourceLabel} to the shared bank. A verified character backup was created.${result.duplicates.length ? ` Skipped ${result.duplicates.length} suspected duplicate${result.duplicates.length === 1 ? '' : 's'} and left ${result.duplicates.length === 1 ? 'it' : 'them'} on the character; reselect them and use Delete selected if you want them removed.` : ''}`
+        : `No items moved because the selected item${result.duplicates.length === 1 ? '' : 's'} matched existing bank fingerprints. They remain selected in ${selected.name}'s ${sourceLabel}; use Delete selected if you want to remove them from the character.`)
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err)
       if (message.includes('refresh the character view')) {
@@ -428,6 +429,34 @@ export default function App() {
         if (refreshed) {
           setNotice('The character save changed while this view was open. The items were refreshed; review and select them again.')
         }
+      } else {
+        setError(message)
+      }
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleDeleteCharacterItems = async (source: 'stash' | 'inventory') => {
+    if (savesReadOnly || !selected) return
+    const sourceLabel = source === 'stash' ? 'private stash' : 'inventory'
+    const selection = characterStorage[source].filter((item) => characterStorageSelection[source].has(item.item_index))
+    if (selection.length === 0) return
+    const itemNames = selection.slice(0, 4).map((item) => item.name).join(', ')
+    const more = selection.length > 4 ? `, and ${selection.length - 4} more` : ''
+    if (!window.confirm(`Permanently delete ${selection.length} selected item${selection.length === 1 ? '' : 's'} from ${selected.name}'s ${sourceLabel}? This creates a verified character backup first. The shared bank is not changed. Items: ${itemNames}${more}`)) return
+    setLoading(true)
+    setError(null)
+    setNotice(null)
+    try {
+      const result = await characterDeleteStorageItems(selected.path, source, selection.map(({ item_index, code, seed, fingerprint }) => ({ item_index, code, seed, fingerprint })))
+      await handleSelect(selected, false)
+      setNotice(`Deleted ${result.deleted} item${result.deleted === 1 ? '' : 's'} from ${selected.name}'s ${sourceLabel}. A verified character backup was created; the shared bank was not changed.`)
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      if (message.includes('refresh the character view')) {
+        const refreshed = await handleSelect(selected, false)
+        if (refreshed) setNotice('The character save changed while this view was open. Items were refreshed; review and select them again.')
       } else {
         setError(message)
       }
@@ -470,10 +499,7 @@ export default function App() {
   const bankTypes = [...new Set(bankItems.map((item) => bankDetails.get(item.id)!.type))].sort()
   const bankClasses = [...new Set(bankItems.map((item) => item.class_req))].sort()
   const bankRarities = [...new Set(bankItems.map((item) => bankDetails.get(item.id)!.rarity))].sort()
-  const bankAffixOptions = useMemo(
-    () => [...new Set(bankItems.flatMap((item) => bankDetails.get(item.id)?.properties.filter((property) => property !== 'Runeword') ?? []))].sort((a, b) => a.localeCompare(b)),
-    [bankItems, bankDetails],
-  )
+  const bankAffixOptions = canonicalAffixLabels()
   const matchCharacter = characters.find((character) => character.path === transferCharacterPath)
   const filteredBankItems = filterBankItems(bankItems, bankDetails, {
     search: bankSearch,
@@ -489,7 +515,7 @@ export default function App() {
   }, matchCharacter)
   const clearBankFilters = () => {
     setBankSearch('')
-    setBankAffixFilter('')
+    setBankAffixFilter([])
     setBankTypeFilter('')
     setBankClassFilter('')
     setBankRarityFilter('')
@@ -727,6 +753,7 @@ export default function App() {
                         return { ...previous, inventory }
                       })}
                       onMoveSelected={() => void handleDepositCharacterItems('inventory')}
+                      onDeleteSelected={() => void handleDeleteCharacterItems('inventory')}
                       onRefresh={() => void handleSelect(selected, false)}
                       onSelectAll={() => setCharacterStorageSelection((previous) => ({ ...previous, inventory: new Set(characterStorage.inventory.map((item) => item.item_index)) }))}
                       onClear={() => setCharacterStorageSelection((previous) => ({ ...previous, inventory: new Set() }))}
@@ -747,6 +774,7 @@ export default function App() {
                         return { ...previous, stash }
                       })}
                       onMoveSelected={() => void handleDepositCharacterItems('stash')}
+                      onDeleteSelected={() => void handleDeleteCharacterItems('stash')}
                       onRefresh={() => void handleSelect(selected, false)}
                       onSelectAll={() => setCharacterStorageSelection((previous) => ({ ...previous, stash: new Set(characterStorage.stash.map((item) => item.item_index)) }))}
                       onClear={() => setCharacterStorageSelection((previous) => ({ ...previous, stash: new Set() }))}
@@ -1042,7 +1070,7 @@ export default function App() {
           )}
 
             {bankItems.length > 0 && (
-              <section className="mb-4 rounded-lg border border-red-950/70 bg-red-950/30 p-3">
+              <section className="mb-4 sticky top-0 z-50 rounded-lg border border-red-950/70 bg-red-950/90 p-3">
                 <div className="flex flex-wrap items-end gap-3">
                   <div className="mr-auto text-sm text-gray-300">
                     <span className="font-semibold text-white">{selectedBankIds.size} selected</span>
@@ -1158,7 +1186,7 @@ export default function App() {
               <button onClick={clearBankFilters} className="ml-2 text-amber-200 hover:underline">Clear filters</button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 pt-4">
               {filteredBankItems.map((item) => {
                 const details = bankDetails.get(item.id)!
                 const compatibility = itemCompatibility(item, matchCharacter)
@@ -1180,7 +1208,9 @@ export default function App() {
                           className="mt-1 accent-red-700 disabled:opacity-40"
                         />
                         <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md border border-neutral-800 bg-black/40 p-1">
-                          {details.iconPath ? (
+                          {details.type === 'Gem' && isGemItem(details.code) ? (
+                            <img src={getGemInfo(details.code)!.iconPath} alt="" className="max-h-full max-w-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]" loading="lazy" draggable={false} />
+                          ) : details.iconPath ? (
                             <img src={details.iconPath} alt="" className="max-h-full max-w-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]" loading="lazy" draggable={false} />
                           ) : (
                             <span className="text-[9px] font-mono uppercase tracking-wide text-neutral-600">{item.base_item.slice(0, 4)}</span>
@@ -1208,6 +1238,8 @@ export default function App() {
                         ))}
                       </ul>
                     )}
+
+                    {details.type === 'Gem' && isGemItem(details.code) && <GemSocketInfo itemCode={details.code} />}
 
                     {details.attributes.length > 0 && <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-neutral-800 pt-3 text-xs">
                       {details.attributes.map((attribute) => (

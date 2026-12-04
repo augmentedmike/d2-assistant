@@ -109,10 +109,10 @@ const itemStatLabels: Record<string, string> = {
   coldmaxdam: 'Cold Maximum Damage',
   poisonmindam: 'Poison Minimum Damage',
   poisonmaxdam: 'Poison Maximum Damage',
-  lifedrainmindam: 'Life Drain Minimum Damage',
-  lifedrainmaxdam: 'Life Drain Maximum Damage',
-  manadrainmindam: 'Mana Drain Minimum Damage',
-  manadrainmaxdam: 'Mana Drain Maximum Damage',
+  lifedrainmindam: 'Life Steal',
+  lifedrainmaxdam: 'Life Steal',
+  manadrainmindam: 'Mana Steal',
+  manadrainmaxdam: 'Mana Steal',
   stamdrainmindam: 'Stamina Drain Minimum Damage',
   stamdrainmaxdam: 'Stamina Drain Maximum Damage',
   stunlength: 'Stun Length',
@@ -154,7 +154,7 @@ function splitStatIdentifier(identifier: string): string | undefined {
 
 export type BankItemFilters = {
   search: string
-  affix?: string
+  affix?: string[]
   type: string
   class: string
   rarity: string
@@ -168,6 +168,7 @@ export type BankItemFilters = {
 export type BankItemDetails = {
   type: string
   rarity: string
+  code: string
   iconPath: string | null
   properties: string[]
   attributes: { label: string; value: string }[]
@@ -180,6 +181,18 @@ function parseAffixes(json: string): string[] {
   } catch {
     return []
   }
+}
+
+/**
+ * Strips trailing numeric values and layer suffixes from affix strings so that
+ * "Fire resistance +20" and "Fire resistance +15" both normalize to "Fire resistance",
+ * while value-less affixes like "Fire Absorb" pass through unchanged.
+ */
+export function normalizeAffixName(value: string): string {
+  return value
+    .replace(/\s*\(layer\s+\d+\)\s*$/i, '')
+    .replace(/\s*[+-]?\d+\s*$/, '')
+    .trim()
 }
 
 export function formatStoredProperty(value: string): string {
@@ -227,7 +240,7 @@ export function bankItemDetails(item: BankItem): BankItemDetails {
     })
   }
 
-  return { type, rarity, iconPath: item.icon_path ?? classicItemIcon(code, item.variable_gfx_id), properties, attributes }
+  return { type, rarity, code, iconPath: item.icon_path ?? classicItemIcon(code, item.variable_gfx_id), properties, attributes }
 }
 
 export function itemCompatibility(item: BankItem, character: CharacterListing | undefined): Compatibility {
@@ -287,11 +300,13 @@ export function filterBankItems(
   character: CharacterListing | undefined,
 ): BankItem[] {
   const search = filters.search.trim().toLowerCase()
-  const affix = filters.affix?.trim().toLowerCase() ?? ''
   return items.filter((item) => {
     const itemDetails = details.get(item.id) ?? bankItemDetails(item)
     if (search && !matchesSearch(item, itemDetails, search)) return false
-    if (affix && !itemDetails.properties.some((property) => property.toLowerCase().includes(affix))) return false
+    if (filters.affix?.length) {
+      const terms = filters.affix.map((a) => a.trim().toLowerCase()).filter(Boolean)
+      if (terms.length > 0 && !terms.every((term) => itemDetails.properties.some((property) => property.toLowerCase().includes(term)))) return false
+    }
     if (filters.type && itemDetails.type !== filters.type) return false
     if (filters.class && item.class_req !== filters.class) return false
     if (filters.rarity && itemDetails.rarity !== filters.rarity) return false

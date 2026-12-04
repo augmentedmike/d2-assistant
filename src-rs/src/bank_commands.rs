@@ -79,6 +79,11 @@ pub struct BankDepositResult {
 }
 
 #[derive(Debug, Serialize)]
+pub struct CharacterStorageDeleteResult {
+    deleted: usize,
+}
+
+#[derive(Debug, Serialize)]
 pub struct BankDuplicateItem {
     id: i64,
     base_item: String,
@@ -880,6 +885,122 @@ pub fn bank_deposit_character_items(
     })
 }
 
+/// Permanently remove selected items from a character's inventory or private stash.
+/// A verified backup is created first; the shared bank is not changed.
+#[command]
+pub fn character_delete_storage_items(
+    app: tauri::AppHandle,
+    character_path: String,
+    source: String,
+    selected_items: Vec<CharacterItemSelection>,
+) -> Result<CharacterStorageDeleteResult, String> {
+    ensure_diablo_closed()?;
+    let store_page = match source.as_str() {
+        "stash" => StorePage::Stash,
+        "inventory" => StorePage::Inventory,
+        _ => return Err("source must be stash or inventory".into()),
+    };
+    if selected_items.is_empty() {
+        return Err("select at least one character item to delete".into());
+    }
+    let selected_count = selected_items.len();
+    let selected_by_index = selected_items
+        .into_iter()
+        .map(|selection| {
+            (
+                selection.item_index,
+                (selection.code, selection.seed, selection.fingerprint),
+            )
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+    if selected_by_index.len() != selected_count {
+        return Err("the selected character item list contains duplicate indexes".into());
+    }
+
+    let path = PathBuf::from(&character_path);
+    let original_bytes = fs::read(&path)
+        .map_err(|e| format!("could not read character save {}: {e}", path.display()))?;
+    let mut save = D2Save::from_bytes(&original_bytes)
+        .map_err(|e| format!("could not decode character save: {e}"))?;
+    if save.version != 96 {
+        return Err(format!(
+            "character save version {} is not supported for item deletion",
+            save.version
+        ));
+    }
+
+    let original_item_count = save.items.0.len();
+    let txt = TxtData::embedded();
+    let mut remaining = Vec::with_capacity(original_item_count);
+    let mut deleted = 0usize;
+    for (item_index, item) in std::mem::take(&mut save.items.0).into_iter().enumerate() {
+        if let Some((expected_code, expected_seed, expected_fingerprint)) =
+            selected_by_index.get(&item_index)
+        {
+            if item.position.mode != ItemMode::Stored || item.position.store_page != store_page {
+                return Err("selected item no longer occupies the requested storage page; refresh the character view".into());
+            }
+            if item.code_string() != *expected_code
+                || item.seed != *expected_seed
+                || item_selection_fingerprint(&item, txt, save.version)? != *expected_fingerprint
+            {
+                return Err(
+                    "a selected item changed since the grid was loaded; refresh the character view"
+                        .into(),
+                );
+            }
+            deleted += 1;
+        } else {
+            remaining.push((item_index, item));
+        }
+    }
+    if deleted != selected_by_index.len() {
+        return Err(
+            "some selected items no longer exist in the character save; refresh the character view"
+                .into(),
+        );
+    }
+
+    let _backup = capture_character_backup(&app, &path, true)?
+        .ok_or_else(|| "could not create a verified character backup".to_string())?;
+    if fs::read(&path).ok().as_deref() != Some(original_bytes.as_slice()) {
+        return Err(
+            "character save changed while its backup was being created; no items were deleted"
+                .into(),
+        );
+    }
+
+    remaining.sort_by_key(|(index, _)| *index);
+    save.items.0 = remaining.into_iter().map(|(_, item)| item).collect();
+    let output_bytes = save
+        .to_bytes()
+        .map_err(|e| format!("could not encode updated character: {e}"))?;
+    let verified = D2Save::from_bytes(&output_bytes)
+        .map_err(|e| format!("updated character failed validation: {e}"))?;
+    if verified.items.len() + deleted != original_item_count {
+        return Err(
+            "updated character failed item-count verification; source left unchanged".into(),
+        );
+    }
+
+    let now = now_secs()?;
+    let temp_path = unique_sidecar_path(&path, "delete-tmp", now);
+    fs::write(&temp_path, &output_bytes)
+        .map_err(|e| format!("could not stage updated character: {e}"))?;
+    if fs::read(&temp_path).ok() != Some(output_bytes.clone()) {
+        let _ = fs::remove_file(&temp_path);
+        return Err("updated character byte verification failed".into());
+    }
+    if fs::read(&path).ok().as_deref() != Some(original_bytes.as_slice()) {
+        let _ = fs::remove_file(&temp_path);
+        return Err("character save changed before deletion; no items were deleted".into());
+    }
+    ensure_diablo_closed()?;
+    fs::rename(&temp_path, &path).map_err(|e| format!("could not save updated character: {e}"))?;
+    update_character_save_state(&app, &path, &output_bytes)?;
+    Ok(CharacterStorageDeleteResult { deleted })
+}
+
 fn item_selection_fingerprint(item: &Item, txt: &TxtData, version: u32) -> Result<String, String> {
     let mut normalized = item.clone();
     normalized.position = ItemPosition::default();
@@ -1007,10 +1128,10 @@ fn display_stat_name(stat: &str) -> String {
         "coldmaxdam" => "Cold Maximum Damage".into(),
         "poisonmindam" => "Poison Minimum Damage".into(),
         "poisonmaxdam" => "Poison Maximum Damage".into(),
-        "lifedrainmindam" => "Life Drain Minimum Damage".into(),
-        "lifedrainmaxdam" => "Life Drain Maximum Damage".into(),
-        "manadrainmindam" => "Mana Drain Minimum Damage".into(),
-        "manadrainmaxdam" => "Mana Drain Maximum Damage".into(),
+        "lifedrainmindam" => "Life Steal".into(),
+        "lifedrainmaxdam" => "Life Steal".into(),
+        "manadrainmindam" => "Mana Steal".into(),
+        "manadrainmaxdam" => "Mana Steal".into(),
         "stamdrainmindam" => "Stamina Drain Minimum Damage".into(),
         "stamdrainmaxdam" => "Stamina Drain Maximum Damage".into(),
         "stunlength" => "Stun Length".into(),
