@@ -224,7 +224,7 @@ pub(crate) fn item_level_requirement(
     let mut affix_req = -1i32;
     let reqs = crate::item_knowledge::affix_level_requirements();
     for stat in stats {
-        if let Some(entries) = reqs.get(&stat.id.0.to_string()) {
+        if let Some(entries) = reqs.get(&(stat.id.0 as i32)) {
             for (level, min_val, max_val) in entries {
                 if stat.value >= (*min_val).into() && stat.value <= (*max_val).into() && *level > affix_req {
                     affix_req = *level;

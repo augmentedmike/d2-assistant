@@ -390,14 +390,65 @@ fn property_stat_ids(code: &str) -> Vec<(u16, bool)> {
 
 use std::sync::OnceLock;
 
-/// Builds a lookup from stat code to affix level requirements by parsing
-/// MagicPrefix.txt and MagicSuffix.txt once and caching the result.
-/// Each entry maps a stat code (e.g. "fireresist") to a list of
-/// (level, min_value, max_value) tuples from matching affixes.
-pub(crate) fn affix_level_requirements() -> &'static std::collections::HashMap<String, Vec<(i32, i32, i32)>> {
-    static CACHE: OnceLock<std::collections::HashMap<String, Vec<(i32, i32, i32)>>> = OnceLock::new();
+/// Builds a lookup from stat ID to affix level requirements by parsing
+/// ItemStatCost.txt (stat ID → stat code) and MagicPrefix.txt/MagicSuffix.txt
+/// Builds a lookup from stat ID to affix level requirements by parsing:
+///   Properties.txt      → property code → stat code
+///   ItemStatCost.txt    → stat code → stat ID
+///   MagicPrefix.txt     → property code → levelreq/min/max
+///   MagicSuffix.txt     → property code → levelreq/min/max
+/// All three are combined once and cached.
+pub(crate) fn affix_level_requirements() -> &'static std::collections::HashMap<i32, Vec<(i32, i32, i32)>> {
+    static CACHE: OnceLock<std::collections::HashMap<i32, Vec<(i32, i32, i32)>>> = OnceLock::new();
     CACHE.get_or_init(|| {
-        let mut map: std::collections::HashMap<String, Vec<(i32, i32, i32)>> =
+        // Step 1: property code → stat code from Properties.txt (included string)
+        let property_to_stat_code: std::collections::HashMap<String, String> = {
+            let mut map = std::collections::HashMap::new();
+            for line in PROPERTIES.lines().skip(1) {
+                if line.trim().is_empty() {
+                    continue;
+                }
+                let cols: Vec<&str> = line.split('\t').collect();
+                if cols.len() < 10 {
+                    continue;
+                }
+                let prop_code = cols[0].trim();
+                // stat1 is column index 4 (0-indexed: code, *done, set1, val1, func1, stat1)
+                let stat_code = cols[4].trim();
+                if !prop_code.is_empty() && !stat_code.is_empty() {
+                    map.insert(prop_code.to_string(), stat_code.to_string());
+                }
+            }
+            map
+        };
+
+        // Step 2: stat code → stat ID from ItemStatCost.txt
+        let stat_code_to_id: std::collections::HashMap<String, i32> = {
+            let txt = ::d2s::TxtData::embedded();
+            let Some(table) = txt.table(::d2s::GameTable::ItemStatCost, 96).ok() else {
+                return std::collections::HashMap::new();
+            };
+            let mut map = std::collections::HashMap::new();
+            for line in table.lines().skip(1) {
+                if line.trim().is_empty() {
+                    continue;
+                }
+                let cols: Vec<&str> = line.split('\t').collect();
+                if cols.len() < 2 {
+                    continue;
+                }
+                let code = cols[0].trim();
+                if let Ok(id) = cols[1].trim().parse::<i32>() {
+                    if !code.is_empty() {
+                        map.insert(code.to_string(), id);
+                    }
+                }
+            }
+            map
+        };
+
+        // Step 3: property code → levelreq/min/max from MagicPrefix/MagicSuffix
+        let mut map: std::collections::HashMap<i32, Vec<(i32, i32, i32)>> =
             std::collections::HashMap::new();
         for table in [MAGIC_PREFIX, MAGIC_SUFFIX] {
             let (headers, rows) = match table_rows(table) {
@@ -425,16 +476,21 @@ pub(crate) fn affix_level_requirements() -> &'static std::collections::HashMap<S
             for (_index, row) in rows {
                 let level = number(field(&row, level_col)).unwrap_or(0) as i32;
                 for (code_col, min_col, max_col) in mod_cols {
-                    let code = field(&row, code_col);
-                    if code.is_empty() {
+                    let prop_code = field(&row, code_col);
+                    if prop_code.is_empty() {
                         continue;
                     }
                     let min = field(&row, min_col).parse().ok();
                     let max = field(&row, max_col).parse().ok();
                     if let (Some(min), Some(max)) = (min, max) {
-                        map.entry(code.to_string())
-                            .or_default()
-                            .push((level, min, max));
+                        // Translate property code → stat code → stat ID
+                        if let Some(stat_code) = property_to_stat_code.get(prop_code) {
+                            if let Some(&stat_id) = stat_code_to_id.get(stat_code) {
+                                map.entry(stat_id)
+                                    .or_default()
+                                    .push((level, min, max));
+                            }
+                        }
                     }
                 }
             }
