@@ -387,3 +387,58 @@ fn property_stat_ids(code: &str) -> Vec<(u16, bool)> {
     }
     mapped
 }
+
+use std::sync::OnceLock;
+
+/// Builds a lookup from stat code to affix level requirements by parsing
+/// MagicPrefix.txt and MagicSuffix.txt once and caching the result.
+/// Each entry maps a stat code (e.g. "fireresist") to a list of
+/// (level, min_value, max_value) tuples from matching affixes.
+pub(crate) fn affix_level_requirements() -> &'static std::collections::HashMap<String, Vec<(i32, i32, i32)>> {
+    static CACHE: OnceLock<std::collections::HashMap<String, Vec<(i32, i32, i32)>>> = OnceLock::new();
+    CACHE.get_or_init(|| {
+        let mut map: std::collections::HashMap<String, Vec<(i32, i32, i32)>> =
+            std::collections::HashMap::new();
+        for table in [MAGIC_PREFIX, MAGIC_SUFFIX] {
+            let (headers, rows) = match table_rows(table) {
+                Some(t) => t,
+                None => continue,
+            };
+            let level_col = column(&headers, &["level"]);
+            let mod_cols = [
+                (
+                    column(&headers, &["mod1code"]),
+                    column(&headers, &["mod1min"]),
+                    column(&headers, &["mod1max"]),
+                ),
+                (
+                    column(&headers, &["mod2code"]),
+                    column(&headers, &["mod2min"]),
+                    column(&headers, &["mod2max"]),
+                ),
+                (
+                    column(&headers, &["mod3code"]),
+                    column(&headers, &["mod3min"]),
+                    column(&headers, &["mod3max"]),
+                ),
+            ];
+            for (_index, row) in rows {
+                let level = number(field(&row, level_col)).unwrap_or(0) as i32;
+                for (code_col, min_col, max_col) in mod_cols {
+                    let code = field(&row, code_col);
+                    if code.is_empty() {
+                        continue;
+                    }
+                    let min = field(&row, min_col).parse().ok();
+                    let max = field(&row, max_col).parse().ok();
+                    if let (Some(min), Some(max)) = (min, max) {
+                        map.entry(code.to_string())
+                            .or_default()
+                            .push((level, min, max));
+                    }
+                }
+            }
+        }
+        map
+    })
+}

@@ -481,6 +481,7 @@ pub fn character_storage_items(character_path: String) -> Result<CharacterStorag
             &item.code_string(),
             &item.quality,
             item.flags.contains(::d2s::ItemFlags::RUNEWORD),
+            &item.stats,
             txt,
         );
         details.push(if level_req < 0 {

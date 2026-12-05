@@ -143,6 +143,7 @@ pub fn read_transferable_stash_items(data: &[u8]) -> Result<Vec<TransferableStas
                 &item.code_string(),
                 &item.quality,
                 item.flags.contains(d2s::ItemFlags::RUNEWORD),
+                &item.stats,
                 txt,
             ),
             class_req: item_class_requirement(&item.code_string(), txt),
@@ -168,6 +169,7 @@ pub fn requirements_from_item_record(item_data: &[u8]) -> Result<(i32, String), 
             &code,
             &item.quality,
             item.flags.contains(d2s::ItemFlags::RUNEWORD),
+            &item.stats,
             txt,
         ),
         item_class_requirement(&code, txt),
@@ -194,26 +196,44 @@ pub(crate) fn item_level_requirement(
     code: &str,
     quality: &d2s::ItemQuality,
     runeword: bool,
+    stats: &[d2s::Stat],
     txt: &TxtData,
 ) -> i32 {
-    if runeword
-        || !matches!(
+    let mut base_req = -1i32;
+    if !runeword
+        && matches!(
             quality,
             d2s::ItemQuality::Inferior | d2s::ItemQuality::Normal | d2s::ItemQuality::Superior
         )
     {
-        return -1;
+        let Some((headers, values)) = item_table_row(code, txt) else {
+            return -1;
+        };
+        let Some(column) = headers.iter().position(|header| *header == "levelreq") else {
+            return -1;
+        };
+        base_req = values
+            .get(column)
+            .and_then(|value| value.parse::<i32>().ok())
+            .unwrap_or(-1);
     }
-    let Some((headers, values)) = item_table_row(code, txt) else {
-        return -1;
-    };
-    let Some(column) = headers.iter().position(|header| *header == "levelreq") else {
-        return -1;
-    };
-    values
-        .get(column)
-        .and_then(|value| value.parse::<i32>().ok())
-        .unwrap_or(-1)
+
+    // For magic/rare/set/unique items, the level requirement comes from affixes.
+    // Each affix has a levelreq; the item's requirement is the max of all affix levelreqs
+    // whose stat value falls within the affix's min/max range.
+    let mut affix_req = -1i32;
+    let reqs = crate::item_knowledge::affix_level_requirements();
+    for stat in stats {
+        if let Some(entries) = reqs.get(&stat.id.0.to_string()) {
+            for (level, min_val, max_val) in entries {
+                if stat.value >= (*min_val).into() && stat.value <= (*max_val).into() && *level > affix_req {
+                    affix_req = *level;
+                }
+            }
+        }
+    }
+
+    base_req.max(affix_req)
 }
 
 pub(crate) fn item_class_requirement(code: &str, txt: &TxtData) -> String {
