@@ -413,8 +413,8 @@ pub(crate) fn affix_level_requirements() -> &'static std::collections::HashMap<i
                     continue;
                 }
                 let prop_code = cols[0].trim();
-                // stat1 is column index 4 (0-indexed: code, *done, set1, val1, func1, stat1)
-                let stat_code = cols[4].trim();
+                // stat1 is column index 5 (0-indexed: code, *done, set1, val1, func1, stat1)
+                let stat_code = cols[5].trim();
                 if !prop_code.is_empty() && !stat_code.is_empty() {
                     map.insert(prop_code.to_string(), stat_code.to_string());
                 }
