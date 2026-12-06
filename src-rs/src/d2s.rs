@@ -349,6 +349,324 @@ pub fn parse_d2s(path: &str) -> Result<CharacterData, D2sError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::path::PathBuf;
+
+    struct TempSave(PathBuf);
+
+    impl TempSave {
+        fn new(name: &str, bytes: &[u8]) -> Self {
+            let path =
+                std::env::temp_dir().join(format!("d2s-test-{}-{name}.d2s", std::process::id()));
+            fs::write(&path, bytes).unwrap();
+            Self(path)
+        }
+
+        fn path(&self) -> &str {
+            self.0.to_str().unwrap()
+        }
+    }
+
+    impl Drop for TempSave {
+        fn drop(&mut self) {
+            let _ = fs::remove_file(&self.0);
+        }
+    }
+
+    fn push_bits(bits: &mut Vec<bool>, value: u64, width: usize) {
+        for index in 0..width {
+            bits.push((value >> index) & 1 == 1);
+        }
+    }
+
+    fn pack_bits(bits: &[bool]) -> Vec<u8> {
+        let mut bytes = vec![0u8; bits.len().div_ceil(8)];
+        for (index, bit) in bits.iter().enumerate() {
+            if *bit {
+                bytes[index / 8] |= 1 << (index % 8);
+            }
+        }
+        bytes
+    }
+
+    /// Encode `(stat id, bit width, raw value)` entries followed by the 0x1ff terminator.
+    fn encode_stats(entries: &[(u64, usize, u64)]) -> Vec<u8> {
+        let mut bits = Vec::new();
+        for (id, width, raw) in entries {
+            push_bits(&mut bits, *id, 9);
+            push_bits(&mut bits, *raw, *width);
+        }
+        push_bits(&mut bits, 0x1ff, 9);
+        pack_bits(&bits)
+    }
+
+    fn save_with_stats(header_level: u8, stats: &[u8]) -> Vec<u8> {
+        let mut data = vec![0u8; 0x2FD];
+        data[0x2b] = header_level;
+        data.extend_from_slice(b"gf");
+        data.extend_from_slice(stats);
+        data
+    }
+
+    fn minimal_save(name: &[u8; 16], class: u8, level: u8) -> Vec<u8> {
+        let mut data = vec![0u8; 0x30];
+        data[0..4].copy_from_slice(&0xAA55AA55u32.to_le_bytes());
+        data[4..8].copy_from_slice(&96u32.to_le_bytes());
+        data[8..12].copy_from_slice(&0x30u32.to_le_bytes());
+        data[0x14..0x24].copy_from_slice(name);
+        data[0x28] = class;
+        data[0x2b] = level;
+        data
+    }
+
+    /// Encode one simple item record in the layout `items::parse_item_at` reads.
+    fn simple_item(code: &[u8; 3], parent: u8, slot: u8) -> Vec<u8> {
+        let mut bits = Vec::new();
+        push_bits(&mut bits, 0x4D4A, 16); // "JM"
+        push_bits(&mut bits, 0, 4); // unknown
+        push_bits(&mut bits, 0, 1); // identified
+        push_bits(&mut bits, 0, 6);
+        push_bits(&mut bits, 0, 1); // socketed
+        push_bits(&mut bits, 0, 1);
+        push_bits(&mut bits, 0, 1); // is_new
+        push_bits(&mut bits, 0, 2);
+        push_bits(&mut bits, 0, 1); // is_ear
+        push_bits(&mut bits, 0, 1); // starting
+        push_bits(&mut bits, 0, 3);
+        push_bits(&mut bits, 1, 1); // simple
+        push_bits(&mut bits, 0, 1); // ethereal
+        push_bits(&mut bits, 0, 1);
+        push_bits(&mut bits, 0, 1); // personalized
+        push_bits(&mut bits, 0, 1);
+        push_bits(&mut bits, 0, 1); // runeword
+        push_bits(&mut bits, 0, 5);
+        push_bits(&mut bits, 96, 8); // version
+        push_bits(&mut bits, 0, 2);
+        push_bits(&mut bits, parent as u64, 3);
+        push_bits(&mut bits, slot as u64, 4);
+        push_bits(&mut bits, 0, 4); // x
+        push_bits(&mut bits, 0, 4); // y
+        push_bits(&mut bits, 0, 3); // panel
+        for byte in code {
+            push_bits(&mut bits, *byte as u64, 8);
+        }
+        push_bits(&mut bits, 0, 8); // fourth code byte
+        push_bits(&mut bits, 0, 3); // socket count
+        pack_bits(&bits)
+    }
+
+    #[test]
+    fn parse_equipped_items_requires_the_if_and_jm_markers() {
+        assert!(parse_equipped_items(&[], 0).is_empty());
+
+        let mut only_if = b"if".to_vec();
+        only_if.resize(64, 0);
+        assert!(parse_equipped_items(&only_if, 0).is_empty());
+    }
+
+    #[test]
+    fn parse_equipped_items_keeps_parented_slots_dedupes_and_skips_unknown_bases() {
+        let mut data = Vec::new();
+        data.extend_from_slice(b"if");
+        data.resize(32, 0);
+        data.extend_from_slice(b"JM");
+        data.extend_from_slice(&[0, 0]);
+        data.extend_from_slice(&simple_item(b"cap", 1, 3));
+        data.extend_from_slice(&simple_item(b"cap", 1, 3)); // duplicate code + slot
+        data.extend_from_slice(&simple_item(b"cap", 2, 3)); // not equipped by the player
+        data.extend_from_slice(&simple_item(b"zzz", 1, 4)); // unknown base code
+        data.extend_from_slice(&simple_item(b"rin", 1, 6));
+        data.extend_from_slice(b"jf");
+
+        let equipped = parse_equipped_items(&data, 0);
+
+        assert_eq!(equipped.len(), 2);
+        assert_eq!(equipped[0].code, "cap");
+        assert_eq!(equipped[0].slot, "Armor");
+        assert_eq!(equipped[0].name, "Cap");
+        assert_eq!(equipped[1].code, "rin");
+        assert_eq!(equipped[1].slot, "Right ring");
+    }
+
+    #[test]
+    fn char_class_maps_known_ids_and_preserves_unknown_bytes() {
+        assert_eq!(CharClass::from(0), CharClass::Amazon);
+        assert_eq!(CharClass::from(3), CharClass::Paladin);
+        assert_eq!(CharClass::from(6), CharClass::Assassin);
+        assert_eq!(CharClass::from(7), CharClass::Unknown(7));
+        assert_eq!(CharClass::from(255), CharClass::Unknown(255));
+    }
+
+    #[test]
+    fn stat_bit_width_matches_the_v96_layout_and_rejects_unknown_ids() {
+        assert_eq!(stat_bit_width(0), Some(10));
+        assert_eq!(stat_bit_width(4), Some(10));
+        assert_eq!(stat_bit_width(5), Some(8));
+        assert_eq!(stat_bit_width(6), Some(21));
+        assert_eq!(stat_bit_width(11), Some(21));
+        assert_eq!(stat_bit_width(12), Some(7));
+        assert_eq!(stat_bit_width(13), Some(32));
+        assert_eq!(stat_bit_width(14), Some(25));
+        assert_eq!(stat_bit_width(15), Some(25));
+        assert_eq!(stat_bit_width(16), None);
+        assert_eq!(stat_bit_width(0x1ff), None);
+    }
+
+    #[test]
+    fn equipment_slot_names_cover_every_body_slot_and_default_unknown() {
+        assert_eq!(equipment_slot_name(1), "Head");
+        assert_eq!(equipment_slot_name(2), "Amulet");
+        assert_eq!(equipment_slot_name(3), "Armor");
+        assert_eq!(equipment_slot_name(4), "Right hand");
+        assert_eq!(equipment_slot_name(5), "Left hand");
+        assert_eq!(equipment_slot_name(6), "Right ring");
+        assert_eq!(equipment_slot_name(7), "Left ring");
+        assert_eq!(equipment_slot_name(8), "Belt");
+        assert_eq!(equipment_slot_name(9), "Boots");
+        assert_eq!(equipment_slot_name(10), "Gloves");
+        assert_eq!(equipment_slot_name(11), "Swap right hand");
+        assert_eq!(equipment_slot_name(12), "Swap left hand");
+        assert_eq!(equipment_slot_name(0), "Unknown slot");
+        assert_eq!(equipment_slot_name(13), "Unknown slot");
+    }
+
+    #[test]
+    fn little_endian_readers_decode_values_and_report_truncation() {
+        let data = [0x78, 0x56, 0x34, 0x12, 0xEF, 0xCD, 0xAB];
+        let mut cursor = Cursor::new(data.as_slice());
+        assert_eq!(read_u32(&mut cursor).unwrap(), 0x12345678);
+        assert_eq!(read_u16(&mut cursor).unwrap(), 0xCDEF);
+        assert_eq!(read_u8(&mut cursor).unwrap(), 0xAB);
+        assert!(read_u8(&mut cursor).is_err());
+
+        let mut short = Cursor::new(&data[..1]);
+        assert!(read_u16(&mut short).is_err());
+        assert!(read_u32(&mut short).is_err());
+    }
+
+    #[test]
+    fn parse_stats_requires_the_gf_marker_and_enough_bytes() {
+        assert!(parse_stats(&[], 1).is_none());
+        assert!(parse_stats(&[0u8; 0x2FD], 1).is_none());
+        let mut wrong_marker = vec![0u8; 0x2FF];
+        wrong_marker[0x2FD..0x2FF].copy_from_slice(b"xx");
+        assert!(parse_stats(&wrong_marker, 1).is_none());
+    }
+
+    #[test]
+    fn parse_stats_decodes_attributes_vitals_level_and_gold_at_the_terminator() {
+        let stats = encode_stats(&[
+            (12, 7, 10),        // level
+            (0, 10, 55),        // strength
+            (1, 10, 35),        // energy
+            (2, 10, 40),        // dexterity
+            (3, 10, 45),        // vitality
+            (4, 10, 7),         // stat points
+            (5, 8, 3),          // skill points
+            (6, 21, 100 * 256), // life (8-bit fraction)
+            (8, 21, 50 * 256),  // mana
+            (10, 21, 75 * 256), // stamina
+            (13, 32, 123_456),  // experience
+            (14, 25, 999),      // carried gold
+            (15, 25, 1_234),    // stash gold
+        ]);
+        let data = save_with_stats(10, &stats);
+
+        let (parsed, stats_end) = parse_stats(&data, 10).expect("valid stats section");
+
+        assert_eq!(parsed.level, Some(10));
+        assert_eq!(parsed.strength, 55);
+        assert_eq!(parsed.energy, 35);
+        assert_eq!(parsed.dexterity, 40);
+        assert_eq!(parsed.vitality, 45);
+        assert_eq!(parsed.stat_points, 7);
+        assert_eq!(parsed.skill_points, 3);
+        assert_eq!(parsed.life, 100);
+        assert_eq!(parsed.mana, 50);
+        assert_eq!(parsed.stamina, 75);
+        assert_eq!(parsed.experience, 123_456);
+        assert_eq!(parsed.gold, 999);
+        assert_eq!(parsed.stash_gold, 1_234);
+        assert_eq!(stats_end, 0x2FF + stats.len());
+    }
+
+    #[test]
+    fn parse_stats_rejects_a_level_that_disagrees_with_the_header() {
+        let stats = encode_stats(&[(12, 7, 10)]);
+        let data = save_with_stats(11, &stats);
+        assert!(parse_stats(&data, 11).is_none());
+    }
+
+    #[test]
+    fn parse_stats_rejects_an_unknown_stat_id_or_missing_terminator() {
+        let unknown = encode_stats(&[(16, 9, 1)]);
+        assert!(parse_stats(&save_with_stats(1, &unknown), 1).is_none());
+
+        let mut bits = Vec::new();
+        push_bits(&mut bits, 12, 9);
+        push_bits(&mut bits, 1, 7);
+        let no_terminator = pack_bits(&bits);
+        assert!(parse_stats(&save_with_stats(1, &no_terminator), 1).is_none());
+    }
+
+    #[test]
+    fn parse_d2s_rejects_short_bad_signature_and_invalid_name_files() {
+        let short = TempSave::new("short", &[0u8; 3]);
+        assert!(matches!(
+            parse_d2s(short.path()),
+            Err(D2sError::TooShort(3, 0x30))
+        ));
+
+        let bad_signature = TempSave::new("signature", &[0u8; 0x30]);
+        assert!(matches!(
+            parse_d2s(bad_signature.path()),
+            Err(D2sError::InvalidSignature(0))
+        ));
+
+        let mut invalid_name = minimal_save(&[0u8; 16], 0, 1);
+        invalid_name[0x14] = 0xFF;
+        let invalid_name = TempSave::new("name", &invalid_name);
+        assert!(matches!(
+            parse_d2s(invalid_name.path()),
+            Err(D2sError::InvalidName)
+        ));
+    }
+
+    #[test]
+    fn parse_d2s_reads_the_header_and_reports_unvalidated_stats_when_absent() {
+        let mut name = [0u8; 16];
+        name[..4].copy_from_slice(b"Test");
+        let save = TempSave::new("header", &minimal_save(&name, 3, 2));
+
+        let parsed = parse_d2s(save.path()).expect("minimal header parses");
+
+        assert_eq!(parsed.name, "Test");
+        assert_eq!(parsed.class, CharClass::Paladin);
+        assert_eq!(parsed.level, 2);
+        assert_eq!(parsed.save_version, 96);
+        assert_eq!(parsed.file_size, 0x30);
+        assert!(!parsed.stats_validated);
+        assert!(parsed.equipped_items.is_empty());
+    }
+
+    #[test]
+    fn parse_d2s_decodes_stats_when_the_section_is_valid() {
+        let mut name = [0u8; 16];
+        name[..4].copy_from_slice(b"Test");
+        let mut bytes = minimal_save(&name, 0, 10);
+        bytes.resize(0x2FD, 0);
+        bytes[0x2b] = 10;
+        bytes.extend_from_slice(b"gf");
+        bytes.extend_from_slice(&encode_stats(&[(12, 7, 10), (0, 10, 55), (14, 25, 777)]));
+        let save = TempSave::new("stats", &bytes);
+
+        let parsed = parse_d2s(save.path()).expect("save with stats parses");
+
+        assert!(parsed.stats_validated);
+        assert_eq!(parsed.level, 10);
+        assert_eq!(parsed.strength, 55);
+        assert_eq!(parsed.gold, 777);
+        assert!(parsed.equipped_items.is_empty(), "no item section present");
+    }
 
     /// Optional local integration check. Supply your own private v96-era save:
     /// D2A_TEST_CHARACTER=/path/to/character.d2s cargo test --manifest-path src-rs/Cargo.toml -- --ignored

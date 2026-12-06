@@ -100,8 +100,8 @@ pub struct BankDuplicateGroup {
 
 #[command]
 #[allow(clippy::too_many_arguments)] // Keep the existing flat Tauri invoke payload stable.
-pub fn bank_add_item(
-    app: tauri::AppHandle,
+pub fn bank_add_item<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
     base_item: String,
     affixes_json: String,
     level_req: i32,
@@ -149,7 +149,9 @@ pub fn bank_add_item(
 }
 
 #[command]
-pub fn bank_get_items(app: tauri::AppHandle) -> Result<Vec<BankItem>, String> {
+pub fn bank_get_items<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
+) -> Result<Vec<BankItem>, String> {
     let conn = open_app_db(&app)?;
     let txt = TxtData::embedded();
 
@@ -195,7 +197,10 @@ pub fn bank_get_items(app: tauri::AppHandle) -> Result<Vec<BankItem>, String> {
 
 /// Return a local, deterministic appraisal for a single item already in the bank.
 #[command]
-pub fn bank_appraise_item(app: tauri::AppHandle, id: i64) -> Result<ItemAppraisal, String> {
+pub fn bank_appraise_item<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
+    id: i64,
+) -> Result<ItemAppraisal, String> {
     let conn = open_app_db(&app)?;
     let item_data: Vec<u8> = conn
         .query_row(
@@ -217,7 +222,9 @@ pub fn bank_appraise_item(app: tauri::AppHandle, id: i64) -> Result<ItemAppraisa
 /// Find high-confidence duplicate fingerprints in the bank. Seed-zero items are omitted
 /// because common gems and runes do not carry a useful unique fingerprint.
 #[command]
-pub fn bank_find_duplicates(app: tauri::AppHandle) -> Result<Vec<BankDuplicateGroup>, String> {
+pub fn bank_find_duplicates<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
+) -> Result<Vec<BankDuplicateGroup>, String> {
     let conn = open_app_db(&app)?;
     let mut statement = conn
         .prepare("SELECT id, base_item, source_character, transferred_to, item_data FROM bank_items WHERE item_data IS NOT NULL")
@@ -266,7 +273,10 @@ pub fn bank_find_duplicates(app: tauri::AppHandle) -> Result<Vec<BankDuplicateGr
 }
 
 #[command]
-pub fn bank_delete_item(app: tauri::AppHandle, id: i64) -> Result<(), String> {
+pub fn bank_delete_item<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
+    id: i64,
+) -> Result<(), String> {
     let conn = open_app_db(&app)?;
     let rows = conn
         .execute(
@@ -282,8 +292,8 @@ pub fn bank_delete_item(app: tauri::AppHandle, id: i64) -> Result<(), String> {
 
 /// Back up a selected stash, import every complete item record, then empty that stash.
 #[command]
-pub fn bank_import_stash_items(
-    app: tauri::AppHandle,
+pub fn bank_import_stash_items<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
     stash_path: String,
 ) -> Result<BankImportResult, String> {
     ensure_diablo_closed()?;
@@ -600,8 +610,8 @@ fn appraise_character_item(item: &Item, version: u32, txt: &TxtData) -> Option<I
 
 /// Move selected complete item records from a character's private stash or inventory to the bank.
 #[command]
-pub fn bank_deposit_character_items(
-    app: tauri::AppHandle,
+pub fn bank_deposit_character_items<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
     character_path: String,
     source: String,
     selected_items: Vec<CharacterItemSelection>,
@@ -889,8 +899,8 @@ pub fn bank_deposit_character_items(
 /// Permanently remove selected items from a character's inventory or private stash.
 /// A verified backup is created first; the shared bank is not changed.
 #[command]
-pub fn character_delete_storage_items(
-    app: tauri::AppHandle,
+pub fn character_delete_storage_items<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
     character_path: String,
     source: String,
     selected_items: Vec<CharacterItemSelection>,
@@ -1373,8 +1383,8 @@ fn title_stat_part(part: &str) -> String {
 }
 
 #[command]
-pub fn bank_export_items(
-    app: tauri::AppHandle,
+pub fn bank_export_items<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
     item_ids: Vec<i64>,
     character_path: String,
     destination: String,
@@ -1521,4 +1531,507 @@ pub fn bank_export_items(
     tx.commit()
         .map_err(|e| format!("save created but transfer status could not be committed: {e}"))?;
     Ok(output_path.to_string_lossy().to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_support::{DataDirGuard, TempDir};
+    use ::d2s::{CharacterClass, ItemCode, ItemQuality, Stat, StatId};
+
+    fn mock_handle() -> (
+        tauri::App<tauri::test::MockRuntime>,
+        tauri::AppHandle<tauri::test::MockRuntime>,
+    ) {
+        let app = tauri::test::mock_app();
+        let handle = app.handle().clone();
+        (app, handle)
+    }
+
+    fn test_item(code: &str, seed: u32) -> Item {
+        Item {
+            code: ItemCode::new(code),
+            seed,
+            quality: ItemQuality::Normal,
+            version: 96,
+            ..Item::default()
+        }
+    }
+
+    fn item_record(item: &Item) -> Vec<u8> {
+        let mut bytes = Vec::new();
+        item.write(&mut BitWriter::new(&mut bytes), TxtData::embedded(), 96)
+            .unwrap();
+        bytes
+    }
+
+    fn insert_bank_item(conn: &rusqlite::Connection, source_key: &str, record: &[u8]) {
+        conn.execute(
+            "INSERT INTO bank_items (base_item, affixes_json, banked_at, updated_at, item_data, source_key)
+             VALUES ('Cap', '[]', 1, 1, ?1, ?2)",
+            rusqlite::params![record, source_key],
+        )
+        .unwrap();
+    }
+
+    #[test]
+    fn bank_item_add_get_and_delete_round_trip() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("bank-items");
+        let _guard = DataDirGuard::set(dir.path());
+
+        let added = bank_add_item(
+            handle.clone(),
+            "Ring".into(),
+            "[\"x\"]".into(),
+            5,
+            "Any".into(),
+            0,
+            None,
+            "Stash import".into(),
+        )
+        .unwrap();
+        assert_eq!(added.base_item, "Ring");
+        assert!(!added.has_item_data);
+
+        let items = bank_get_items(handle.clone()).unwrap();
+        assert_eq!(items.len(), 1);
+        assert_eq!(items[0].id, added.id);
+        assert_eq!(items[0].variable_gfx_id, None);
+
+        bank_delete_item(handle.clone(), added.id).unwrap();
+        assert!(bank_get_items(handle.clone()).unwrap().is_empty());
+        let error = bank_delete_item(handle, added.id).unwrap_err();
+        assert!(error.contains("item not found"), "{error}");
+    }
+
+    #[test]
+    fn bank_duplicate_detection_groups_matching_seeds_and_skips_seed_zero() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("bank-dupes");
+        let _guard = DataDirGuard::set(dir.path());
+        let conn = open_app_db(&handle).unwrap();
+        let matching = item_record(&test_item("cap", 42));
+        insert_bank_item(&conn, "test:1", &matching);
+        insert_bank_item(&conn, "test:2", &matching);
+        insert_bank_item(&conn, "test:3", &item_record(&test_item("cap", 0)));
+        insert_bank_item(&conn, "test:4", &item_record(&test_item("cap", 43)));
+
+        let duplicates = bank_find_duplicates(handle).unwrap();
+
+        assert_eq!(duplicates.len(), 1);
+        assert_eq!(duplicates[0].code, "cap");
+        assert_eq!(duplicates[0].seed, 42);
+        assert_eq!(duplicates[0].items.len(), 2);
+    }
+
+    #[test]
+    fn bank_appraise_item_decodes_item_data_and_rejects_missing_records() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("appraise");
+        let _guard = DataDirGuard::set(dir.path());
+        let conn = open_app_db(&handle).unwrap();
+        insert_bank_item(&conn, "test:appraise", &item_record(&test_item("cap", 7)));
+        let id: i64 = conn
+            .query_row(
+                "SELECT id FROM bank_items WHERE source_key = 'test:appraise'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        bank_add_item(
+            handle.clone(),
+            "Ring".into(),
+            "[]".into(),
+            0,
+            "Any".into(),
+            0,
+            None,
+            "x".into(),
+        )
+        .unwrap();
+        let empty_id: i64 = conn
+            .query_row(
+                "SELECT id FROM bank_items WHERE base_item = 'Ring'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+
+        let appraisal = bank_appraise_item(handle.clone(), id).unwrap();
+        assert_eq!(appraisal.code, "cap");
+        assert_eq!(appraisal.base_item, "Cap");
+        assert_eq!(appraisal.item_type, "Armor");
+
+        let error = bank_appraise_item(handle, empty_id).unwrap_err();
+        assert!(error.contains("could not read bank item data"), "{error}");
+    }
+
+    #[test]
+    fn stash_import_moves_items_into_the_bank_and_clears_the_source() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("import");
+        let _guard = DataDirGuard::set(dir.path());
+        let mut stash = crate::d2x::empty_d2x_stash();
+        stash[3..5].copy_from_slice(&1u16.to_le_bytes());
+        let mut imported = test_item("cap", 42);
+        imported.stats.push(Stat::new(StatId(16), 25));
+        imported.stats.push(Stat::with_layer(StatId(16), 1, 5));
+        stash.extend_from_slice(&item_record(&imported));
+        let checksum = crate::d2x::d2x_checksum(&stash).unwrap();
+        stash[7..11].copy_from_slice(&checksum.to_le_bytes());
+        let path = dir.path().join("shared.d2x");
+        fs::write(&path, &stash).unwrap();
+        let path_string = path.to_string_lossy().to_string();
+
+        let result = bank_import_stash_items(handle.clone(), path_string.clone()).unwrap();
+
+        assert_eq!(result.items.len(), 1);
+        assert!(result.source_cleared);
+        assert!(result.backup_path.is_some());
+        let emptied = fs::read(&path).unwrap();
+        assert!(
+            crate::d2x::read_transferable_stash_items(&emptied)
+                .unwrap()
+                .is_empty()
+        );
+        assert_eq!(bank_get_items(handle.clone()).unwrap().len(), 1);
+
+        let error = bank_import_stash_items(handle, path_string).unwrap_err();
+        assert!(error.contains("stash is empty"), "{error}");
+    }
+
+    fn selection(item: &CharacterStorageItem) -> CharacterItemSelection {
+        CharacterItemSelection {
+            item_index: item.item_index,
+            code: item.code.clone(),
+            seed: item.seed,
+            fingerprint: item.fingerprint.clone(),
+        }
+    }
+
+    #[test]
+    fn bank_import_rejects_missing_and_non_stash_files() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("import-errors");
+        let _guard = DataDirGuard::set(dir.path());
+
+        let error = bank_import_stash_items(
+            handle.clone(),
+            dir.path().join("missing.d2x").to_string_lossy().into(),
+        )
+        .unwrap_err();
+        assert!(error.contains("could not read stash"), "{error}");
+
+        let not_a_stash = dir.path().join("notes.d2x");
+        fs::write(&not_a_stash, b"hello world").unwrap();
+        let error =
+            bank_import_stash_items(handle, not_a_stash.to_string_lossy().into()).unwrap_err();
+        assert!(error.contains("not a D2X stash"), "{error}");
+    }
+
+    #[test]
+    fn bank_get_items_decodes_stored_item_data_without_failing_the_listing() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("bank-gfx");
+        let _guard = DataDirGuard::set(dir.path());
+        let conn = open_app_db(&handle).unwrap();
+        insert_bank_item(&conn, "test:decodable", &item_record(&test_item("cap", 7)));
+        conn.execute(
+            "INSERT INTO bank_items (base_item, affixes_json, banked_at, updated_at, item_data, source_key)
+             VALUES ('Bad', '[]', 1, 1, ?1, 'test:undecodable')",
+            rusqlite::params![vec![0u8, 1, 2]],
+        )
+        .unwrap();
+
+        let items = bank_get_items(handle).unwrap();
+
+        assert_eq!(items.len(), 2);
+        assert!(items.iter().all(|item| item.has_item_data));
+        assert!(items.iter().all(|item| item.variable_gfx_id.is_none()));
+    }
+
+    #[test]
+    fn bank_appraise_and_duplicates_skip_undecodable_item_data() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("bank-bad-data");
+        let _guard = DataDirGuard::set(dir.path());
+        let conn = open_app_db(&handle).unwrap();
+        conn.execute(
+            "INSERT INTO bank_items (base_item, affixes_json, banked_at, updated_at, item_data, source_key)
+             VALUES ('Bad', '[]', 1, 1, ?1, 'test:bad')",
+            rusqlite::params![vec![0u8, 1, 2]],
+        )
+        .unwrap();
+        let id: i64 = conn
+            .query_row(
+                "SELECT id FROM bank_items WHERE source_key = 'test:bad'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+
+        let error = bank_appraise_item(handle.clone(), id).unwrap_err();
+        assert!(error.contains("could not decode"), "{error}");
+        assert!(bank_find_duplicates(handle).unwrap().is_empty());
+    }
+
+    #[allow(clippy::field_reassign_with_default)]
+    fn test_character(level: u8) -> D2Save {
+        let mut save = D2Save::default();
+        save.version = 96;
+        save.character.name = "Tester".into();
+        save.character.class = CharacterClass::Paladin;
+        save.character.level = level;
+        save.skills.class = CharacterClass::Paladin;
+        save.skills.levels = vec![0; 30];
+        save
+    }
+
+    #[test]
+    fn character_storage_deposit_and_export_round_trip() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("transfer");
+        let _guard = DataDirGuard::set(dir.path());
+
+        let mut save = test_character(30);
+        let mut stored = test_item("cap", 4242);
+        stored.position = ItemPosition {
+            mode: ItemMode::Stored,
+            store_page: StorePage::Stash,
+            inv_x: 0,
+            inv_y: 0,
+            ..Default::default()
+        };
+        save.items.0.push(stored);
+        let path = dir.path().join("Tester.d2s");
+        fs::write(&path, save.to_bytes().unwrap()).unwrap();
+        let path_string = path.to_string_lossy().to_string();
+
+        let storage = character_storage_items(path_string.clone()).unwrap();
+        assert_eq!(storage.stash.len(), 1);
+        assert!(storage.inventory.is_empty());
+        assert!(storage.equipped.is_empty());
+        assert!(
+            storage.stash[0]
+                .details
+                .iter()
+                .any(|detail| detail.contains("Level requirement"))
+        );
+
+        let deposited = bank_deposit_character_items(
+            handle.clone(),
+            path_string.clone(),
+            "stash".into(),
+            vec![selection(&storage.stash[0])],
+        )
+        .unwrap();
+        assert_eq!(deposited.moved, 1);
+        assert!(deposited.duplicates.is_empty());
+        assert!(
+            character_storage_items(path_string.clone())
+                .unwrap()
+                .stash
+                .is_empty()
+        );
+        let bank_items = bank_get_items(handle.clone()).unwrap();
+        assert_eq!(bank_items.len(), 1);
+
+        bank_export_items(
+            handle.clone(),
+            vec![bank_items[0].id],
+            path_string.clone(),
+            "inventory".into(),
+        )
+        .unwrap();
+        let storage = character_storage_items(path_string.clone()).unwrap();
+        assert_eq!(storage.inventory.len(), 1);
+        assert_eq!(storage.inventory[0].code, "cap");
+
+        let error = bank_export_items(
+            handle.clone(),
+            vec![bank_items[0].id],
+            path_string.clone(),
+            "stash".into(),
+        )
+        .unwrap_err();
+        assert!(error.contains("already transferred"), "{error}");
+
+        // Depositing an item the bank already holds for this same character
+        // returns it to the bank instead of duplicating it.
+        let returned = bank_deposit_character_items(
+            handle.clone(),
+            path_string.clone(),
+            "inventory".into(),
+            vec![selection(&storage.inventory[0])],
+        )
+        .unwrap();
+        assert_eq!(returned.moved, 1);
+        assert!(returned.duplicates.is_empty());
+        assert!(
+            character_storage_items(path_string.clone())
+                .unwrap()
+                .inventory
+                .is_empty()
+        );
+        let bank_items = bank_get_items(handle.clone()).unwrap();
+        assert_eq!(bank_items.len(), 1, "the existing row is reused");
+        assert_eq!(bank_items[0].transferred_to, None);
+
+        let error = bank_deposit_character_items(
+            handle.clone(),
+            path_string.clone(),
+            "stash".into(),
+            vec![],
+        )
+        .unwrap_err();
+        assert!(error.contains("select at least one"), "{error}");
+        let error = bank_deposit_character_items(
+            handle.clone(),
+            path_string.clone(),
+            "belt".into(),
+            vec![selection(&storage.inventory[0])],
+        )
+        .unwrap_err();
+        assert!(error.contains("source must be"), "{error}");
+        let error = bank_deposit_character_items(
+            handle.clone(),
+            path_string,
+            "stash".into(),
+            vec![
+                selection(&storage.inventory[0]),
+                selection(&storage.inventory[0]),
+            ],
+        )
+        .unwrap_err();
+        assert!(error.contains("duplicate indexes"), "{error}");
+    }
+
+    #[test]
+    fn character_storage_items_rejects_invalid_saved_positions() {
+        let dir = TempDir::new("storage-invalid");
+        let mut save = test_character(30);
+        let mut stored = test_item("cap", 1);
+        stored.position = ItemPosition {
+            mode: ItemMode::Stored,
+            store_page: StorePage::Inventory,
+            inv_x: 9, // cap is 2 wide; 9 + 2 overflows the 10-column inventory
+            inv_y: 0,
+            ..Default::default()
+        };
+        save.items.0.push(stored);
+        let path = dir.path().join("Tester.d2s");
+        fs::write(&path, save.to_bytes().unwrap()).unwrap();
+
+        let error = character_storage_items(path.to_string_lossy().to_string()).unwrap_err();
+
+        assert!(error.contains("invalid saved storage position"), "{error}");
+    }
+
+    #[test]
+    fn rune_codes_accept_only_r01_through_r33() {
+        assert!(is_rune_code("r01"));
+        assert!(is_rune_code("r1"));
+        assert!(is_rune_code("r33"));
+        assert!(!is_rune_code("r0"));
+        assert!(!is_rune_code("r34"));
+        assert!(!is_rune_code("gcr"));
+        assert!(!is_rune_code(""));
+        assert!(!is_rune_code("rune"));
+    }
+
+    #[test]
+    fn display_stat_name_uses_curated_labels_then_falls_back_to_split_words() {
+        assert_eq!(
+            display_stat_name("item_fastercastrate"),
+            "Item Faster Cast Rate"
+        );
+        assert_eq!(display_stat_name("fireresist"), "Fire resistance");
+        assert_eq!(display_stat_name("maxhp"), "Life");
+        assert_eq!(display_stat_name("item_foo_bar"), "Item Foo Bar");
+    }
+
+    #[test]
+    fn display_stat_word_splits_known_terms_greedily_and_title_cases_fallbacks() {
+        assert_eq!(display_stat_word("fastercastrate"), "Faster Cast Rate");
+        assert_eq!(display_stat_word("allskills"), "All Skills");
+        assert_eq!(display_stat_word("maxhp"), "Maxhp");
+        assert_eq!(display_stat_word("to"), "to");
+        assert_eq!(display_stat_word("per"), "per");
+        assert_eq!(display_stat_word("on"), "on");
+        assert_eq!(display_stat_word("undead"), "Undead");
+        assert_eq!(display_stat_word("ethereal"), "Ethereal");
+        assert_eq!(display_stat_word("indestructible"), "Indestructible");
+        assert_eq!(display_stat_word(""), "");
+    }
+
+    #[test]
+    fn title_stat_part_uppercases_only_the_first_character() {
+        assert_eq!(title_stat_part("abc"), "Abc");
+        assert_eq!(title_stat_part("a"), "A");
+        assert_eq!(title_stat_part(""), "");
+        assert_eq!(title_stat_part("élan"), "Élan");
+    }
+
+    #[test]
+    fn bank_base_details_resolves_names_and_categories() {
+        let txt = TxtData::embedded();
+        assert_eq!(
+            bank_base_details("cap", txt),
+            ("Cap".into(), "Armor".into())
+        );
+        assert_eq!(
+            bank_base_details("rin", txt),
+            ("Ring".into(), "Jewelry".into())
+        );
+        assert_eq!(
+            bank_base_details("r01", txt),
+            ("El Rune".into(), "Rune".into())
+        );
+        assert_eq!(
+            bank_base_details("zzzz", txt),
+            ("zzzz".into(), "Item".into())
+        );
+    }
+
+    #[test]
+    fn item_selection_fingerprint_ignores_position_but_tracks_item_identity() {
+        let txt = TxtData::embedded();
+        let mut item = Item {
+            code: ItemCode::new("cap"),
+            seed: 1234,
+            quality: ItemQuality::Normal,
+            version: 96,
+            ..Item::default()
+        };
+        item.position.mode = ItemMode::Stored;
+        item.position.store_page = StorePage::Stash;
+        item.position.inv_x = 3;
+        item.position.inv_y = 4;
+
+        let moved = Item {
+            position: ItemPosition::default(),
+            ..item.clone()
+        };
+        let fingerprint = item_selection_fingerprint(&item, txt, 96).unwrap();
+        assert_eq!(
+            fingerprint,
+            item_selection_fingerprint(&moved, txt, 96).unwrap(),
+            "grid position must not change the fingerprint"
+        );
+
+        let mut reseeded = item.clone();
+        reseeded.seed = 999;
+        assert_ne!(
+            fingerprint,
+            item_selection_fingerprint(&reseeded, txt, 96).unwrap()
+        );
+
+        let mut recoded = item;
+        recoded.code = ItemCode::new("rin");
+        assert_ne!(
+            fingerprint,
+            item_selection_fingerprint(&recoded, txt, 96).unwrap()
+        );
+    }
 }

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import catalog from './data/runewords.json'
-import { runewordPreview, type Recipe } from './runewordPresentation'
+import { matchesRecipeLevel, runewordPreview, type Recipe } from './runewordPresentation'
 
 const recipes = catalog as Recipe[]
 const rulesets = ['Standard LoD', 'LoD Ladder', 'D2R', 'Reign of the Warlock'] as const
@@ -31,6 +31,8 @@ export default function Runewords({ showExtendedRulesets }: { showExtendedRulese
   const [socketCount, setSocketCount] = useState('')
   const [base, setBase] = useState('')
   const [availability, setAvailability] = useState('')
+  const [minLevel, setMinLevel] = useState('')
+  const [maxLevel, setMaxLevel] = useState('')
 
   const catalogRecipes = useMemo(() => showExtendedRulesets ? recipes : recipes.filter((recipe) => !recipe.d2rOnly), [showExtendedRulesets])
   const availableRulesets = showExtendedRulesets ? rulesets : rulesets.slice(0, 2)
@@ -40,7 +42,8 @@ export default function Runewords({ showExtendedRulesets }: { showExtendedRulese
     const term = search.trim().toLowerCase()
     const text = [recipe.name, recipe.runes.join(' '), recipe.bases.join(' '), recipe.effects.join(' ')].join(' ').toLowerCase()
     return (!term || text.includes(term)) && (!socketCount || recipe.sockets === Number(socketCount)) &&
-      (!base || recipe.bases.includes(base)) && (!availability || status(recipe, ruleset).toLowerCase().includes(availability.toLowerCase()))
+      (!base || recipe.bases.includes(base)) && (!availability || status(recipe, ruleset).toLowerCase().includes(availability.toLowerCase())) &&
+      matchesRecipeLevel(recipe, minLevel, maxLevel)
   }).sort((a, b) => a.name.localeCompare(b.name) || a.patch.localeCompare(b.patch))
 
   return <main className="flex-1 min-h-0 overflow-y-auto bg-neutral-950 p-4 sm:p-6 text-left">
@@ -59,11 +62,35 @@ export default function Runewords({ showExtendedRulesets }: { showExtendedRulese
       <div className="mb-5 rounded-lg border border-amber-500/30 bg-amber-950/30 p-3 text-sm text-amber-100">
         <strong>Selected ruleset: {ruleset}.</strong> Use a nonmagical socketed base with exactly the listed sockets and insert runes in order. Recipes tagged D2R or Reign of the Warlock do not work in original LoD.
       </div>
-      <div className="mb-5 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
         <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name, rune, or base" className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-white placeholder:text-gray-500" />
         <select value={socketCount} onChange={(event) => setSocketCount(event.target.value)} className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-white"><option value="">Any socket count</option>{[2,3,4,5,6].map((n) => <option key={n} value={n}>{n} sockets</option>)}</select>
         <select value={base} onChange={(event) => setBase(event.target.value)} className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-white"><option value="">Any base type</option>{bases.map((value) => <option key={value}>{value}</option>)}</select>
         <select value={availability} onChange={(event) => setAvailability(event.target.value)} className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-white"><option value="">Any availability</option><option>Standard LoD</option><option>Ladder</option>{showExtendedRulesets && <><option>D2R</option><option>Reign</option></>}</select>
+        <input
+          type="number"
+          min="0"
+          inputMode="numeric"
+          name="d2a-recipe-min-level"
+          autoComplete="off"
+          placeholder="Min required level"
+          aria-label="Minimum required character level"
+          value={minLevel}
+          onChange={(event) => setMinLevel(event.target.value)}
+          className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-white placeholder:text-gray-500"
+        />
+        <input
+          type="number"
+          min="0"
+          inputMode="numeric"
+          name="d2a-recipe-max-level"
+          autoComplete="off"
+          placeholder="Max required level"
+          aria-label="Maximum required character level"
+          value={maxLevel}
+          onChange={(event) => setMaxLevel(event.target.value)}
+          className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-white placeholder:text-gray-500"
+        />
       </div>
       <div className="mb-3 text-xs text-gray-500">{visibleRecipes.length} recipes · names, bases, and ordered runes are shown</div>
       {visibleRecipes.length === 0 ? <div className="rounded-lg border border-dashed border-neutral-800 p-10 text-center text-sm text-gray-400">No recipes match. Try another ruleset or clear a filter.</div> :

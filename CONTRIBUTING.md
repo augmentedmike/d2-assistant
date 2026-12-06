@@ -19,7 +19,7 @@ We also welcome research on a local item fingerprint and duplicate-screening uti
 
 ## Agent-authored contributions
 
-We love agent contributions when they add real value and arrive as high-quality pull requests. A human contributor must take responsibility for the submission and review. Agents should inspect the existing product requirements and code before editing, keep each PR small, tight, and focused, add or update tests for behavior changes, explain assumptions, and provide the checks they ran. Do not submit broad rewrites, speculative frameworks, generated filler, or changes without a clear user benefit. Do not add AI attribution or co-author trailers to commits unless the project owner explicitly asks for them.
+We love agent contributions when they add real value and arrive as high-quality pull requests. A human contributor must take responsibility for the submission and review. Agents should inspect the existing product requirements and code before editing, keep each PR small, tight, and focused, **follow Test-Driven Development as specified in [`AGENTS.md`](./AGENTS.md)** (`CLAUDE.md` is a symlink to the same file; behavior list → one failing test → minimal pass → refactor → repeat), explain assumptions, and provide the checks they ran. Do not implement behavior first and add tests afterward. Do not submit broad rewrites, speculative frameworks, generated filler, or changes without a clear user benefit. Do not add AI attribution or co-author trailers to commits unless the project owner explicitly asks for them.
 
 ## Pull request quality bar
 

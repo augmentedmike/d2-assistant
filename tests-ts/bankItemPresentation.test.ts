@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import type { BankItem, CharacterListing } from '../src-ts/lib/tauri'
-import { bankItemDetails, filterBankItems, itemCompatibility, normalizeAffixName, validateGoldDrafts } from '../src-ts/bankItemPresentation'
+import { bankItemDetails, filterBankItems, itemCompatibility, matchesAffixFilterTerm, matchesAffixText, matchesSkillGrant, normalizeAffixName, validateGoldDrafts } from '../src-ts/bankItemPresentation'
 
 const makeItem = (updates: Partial<BankItem> = {}): BankItem => ({
   id: 1,
@@ -66,6 +66,36 @@ describe('bankItemDetails', () => {
 
     const unsocketed = bankItemDetails(makeItem({ sockets: 0 }))
     expect(unsocketed.attributes.some(({ label }) => label === 'Sockets')).toBe(false)
+  })
+
+  test('magic items with level_req -1 show Unknown level requirement', () => {
+    const magicAmulet = bankItemDetails(makeItem({
+      base_item: 'Amulet',
+      affixes_json: JSON.stringify([
+        'Type: Jewelry',
+        'D2 item code: amu',
+        'Rarity: Magic',
+        'Identified',
+        'Item Faster Cast Rate +10',
+      ]),
+      level_req: -1,
+      class_req: 'Any',
+    }))
+    expect(magicAmulet.attributes.find(({ label }) => label === 'Level req.')?.value).toBe('Unknown')
+
+    const magicRing = bankItemDetails(makeItem({
+      base_item: 'Ring',
+      affixes_json: JSON.stringify([
+        'Type: Jewelry',
+        'D2 item code: rin',
+        'Rarity: Magic',
+        'Identified',
+        'Fire Resistance +10',
+      ]),
+      level_req: -1,
+      class_req: 'Any',
+    }))
+    expect(magicRing.attributes.find(({ label }) => label === 'Level req.')?.value).toBe('Unknown')
   })
 
   test('handles malformed metadata without throwing', () => {
@@ -219,6 +249,108 @@ describe('filterBankItems', () => {
     expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Lightning resistance'] }, undefined).map((i) => i.id)).toEqual([9, 11])
     expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Fire resistance', 'Lightning resistance'] }, undefined).map((i) => i.id)).toEqual([9])
     expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Fire resistance', 'Cold resistance'] }, undefined).map((i) => i.id)).toEqual([])
+  })
+
+  test('matches resist gear when the Paladin skill label is selected', () => {
+    const fireRing = makeItem({
+      id: 16,
+      base_item: 'Ring',
+      affixes_json: JSON.stringify([
+        'Type: Jewelry',
+        'Rarity: Magic',
+        'Fire resistance +29',
+      ]),
+    })
+    const coldAmulet = makeItem({
+      id: 17,
+      base_item: 'Amulet',
+      affixes_json: JSON.stringify([
+        'Type: Jewelry',
+        'Rarity: Magic',
+        'Cold resistance +20',
+      ]),
+    })
+    const poisonAmulet = makeItem({
+      id: 18,
+      base_item: 'Amulet',
+      affixes_json: JSON.stringify([
+        'Type: Jewelry',
+        'Rarity: Magic',
+        'Poison resistance +35',
+      ]),
+    })
+    const items = [fireRing, coldAmulet, poisonAmulet]
+    const details = new Map(items.map((item) => [item.id, bankItemDetails(item)]))
+
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Resist Fire'] }, undefined).map((i) => i.id)).toEqual([16])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Resist Cold'] }, undefined).map((i) => i.id)).toEqual([17])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Fire resistance'] }, undefined).map((i) => i.id)).toEqual([16])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Poison resistance'] }, undefined).map((i) => i.id)).toEqual([18])
+  })
+
+  test('matchesAffixText treats resist and resistance as the same word in any order', () => {
+    expect(matchesAffixText('Fire Resistance +29', 'Fire resistance')).toBe(true)
+    expect(matchesAffixText('Fire Resistance +29', 'Resist Fire')).toBe(true)
+    expect(matchesAffixText('Fire Resistance +29', 'resist fire')).toBe(true)
+    expect(matchesAffixText('Poison Resistance +35', 'resist poison')).toBe(true)
+    expect(matchesAffixText('Lightning Resistance +5', 'Resist Lightning')).toBe(true)
+    expect(matchesAffixText('Item Faster Cast Rate +10', 'Resist Fire')).toBe(false)
+    expect(matchesAffixText('Attacker Takes Lightning Damage +1', 'Lightning resistance')).toBe(false)
+  })
+
+  test('skill affix filters match +to Skill grants without false positives', () => {
+    expect(matchesSkillGrant('Item +2 to Fire Bolt', 'Fire Bolt')).toBe(true)
+    expect(matchesSkillGrant('Item +3 to Lightning', 'Lightning')).toBe(true)
+    expect(matchesSkillGrant('Item +2 to Charged Bolt', 'Charge')).toBe(false)
+    expect(matchesSkillGrant('Lightning Resistance +12', 'Lightning')).toBe(false)
+
+    expect(matchesAffixFilterTerm('Item +2 to Fire Bolt', 'Fire Bolt')).toBe(true)
+    expect(matchesAffixFilterTerm('Item +3 to Lightning', 'Lightning')).toBe(true)
+    expect(matchesAffixFilterTerm('Lightning Resistance +12', 'Lightning')).toBe(false)
+    expect(matchesAffixFilterTerm('Lightning Minimum Damage +1', 'Lightning')).toBe(false)
+    expect(matchesAffixFilterTerm('Item +2 to Charged Bolt', 'Charge')).toBe(false)
+    expect(matchesAffixFilterTerm('Item +2 to Charged Bolt', 'Charged Bolt')).toBe(true)
+    expect(matchesAffixFilterTerm('Fire Resistance +29', 'Resist Fire')).toBe(true)
+
+    const staff = makeItem({
+      id: 19,
+      base_item: 'Gnarled Staff',
+      affixes_json: JSON.stringify([
+        'Type: Weapon',
+        'Rarity: Rare',
+        'Item Singleskill +2 (layer 38)',
+        'Item Singleskill +3 (layer 43)',
+      ]),
+    })
+    const orb = makeItem({
+      id: 20,
+      base_item: 'Dragon Stone',
+      affixes_json: JSON.stringify([
+        'Type: Weapon',
+        'Rarity: Rare',
+        'Item Single Skill +2 (layer 37)',
+        'Item Single Skill +3 (layer 49)',
+      ]),
+    })
+    const resistRing = makeItem({
+      id: 21,
+      base_item: 'Ring',
+      affixes_json: JSON.stringify([
+        'Type: Jewelry',
+        'Rarity: Magic',
+        'Lightning resistance +25',
+      ]),
+    })
+    const items = [staff, orb, resistRing]
+    const details = new Map(items.map((item) => [item.id, bankItemDetails(item)]))
+
+    expect(details.get(20)?.properties).toEqual(['Item +2 to Warmth', 'Item +3 to Lightning'])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Charged Bolt'] }, undefined).map((i) => i.id)).toEqual([19])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Telekinesis'] }, undefined).map((i) => i.id)).toEqual([19])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Lightning'] }, undefined).map((i) => i.id)).toEqual([20])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Fire Bolt'] }, undefined).map((i) => i.id)).toEqual([])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Warmth'] }, undefined).map((i) => i.id)).toEqual([20])
+    expect(filterBankItems(items, details, { ...emptyFilters, affix: ['Charge'] }, undefined).map((i) => i.id)).toEqual([])
   })
 
   test('matches gem types by base item name', () => {

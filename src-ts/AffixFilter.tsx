@@ -1,9 +1,29 @@
 import { useMemo, useState } from 'react'
+import { matchesAffixText } from './bankItemPresentation'
 
 type Props = {
   value: string[]
   options: string[]
   onChange: (value: string[]) => void
+}
+
+function suggestionRank(option: string, query: string): number {
+  const q = query.trim().toLowerCase()
+  if (!q) return 0
+  const label = option.toLowerCase()
+  const isResistanceStat = /\bresistance\b/i.test(option)
+  const isResistSkill = /^resist\s/i.test(option)
+
+  // Contiguous match quality, then always prefer "* resistance" stats over Paladin "Resist *" skills
+  // (typing "resist fire" is almost always looking for fire resist gear, not the skill).
+  let rank = 3
+  if (label === q) rank = 0
+  else if (label.startsWith(q)) rank = 1
+  else if (label.includes(q)) rank = 2
+
+  if (isResistanceStat) return rank
+  if (isResistSkill) return rank + 10
+  return rank + 5
 }
 
 export default function AffixFilter({ value, options, onChange }: Props) {
@@ -12,8 +32,10 @@ export default function AffixFilter({ value, options, onChange }: Props) {
   const selected = new Set(value)
 
   const suggestions = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    return options.filter((option) => !q || option.toLowerCase().includes(q))
+    const q = query.trim()
+    return options
+      .filter((option) => !q || matchesAffixText(option, q))
+      .sort((a, b) => suggestionRank(a, q) - suggestionRank(b, q) || a.localeCompare(b))
   }, [options, query])
 
   const toggle = (option: string) => {
@@ -27,13 +49,21 @@ export default function AffixFilter({ value, options, onChange }: Props) {
     <div className="relative min-w-0">
       <div className="flex">
         <input
-          type="search"
+          type="text"
+          inputMode="search"
           role="combobox"
+          name="d2a-bank-affix-filter"
           aria-label="Filter by affix"
           aria-expanded={open}
           aria-controls="bank-affix-options"
           aria-autocomplete="list"
-          autoComplete="off"
+          autoComplete="one-time-code"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          data-1p-ignore
+          data-lpignore="true"
+          data-form-type="other"
           placeholder="Filter by affix…"
           value={query}
           onFocus={() => setOpen(true)}

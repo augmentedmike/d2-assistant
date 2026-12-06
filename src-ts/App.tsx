@@ -31,6 +31,7 @@ import {
   getAppSetting,
   isDiabloRunning,
   setAppSetting,
+  writeDiagLog,
 } from './lib/tauri'
 import type {
   CharacterListing,
@@ -40,6 +41,10 @@ import type {
   BankDuplicateGroup,
   CharacterStorageItems,
 } from './lib/tauri'
+
+// Diagnostic: capture when the frontend module first evaluates so we can measure
+// real time-to-interactive for the character list.
+const UI_BOOT_MS = Date.now()
 
 const CLASS_COLORS: Record<string, string> = {
   Amazon: 'text-sky-300',
@@ -65,9 +70,9 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('characters')
   const [characterSubtab, setCharacterSubtab] = useState<'overview' | 'items' | 'skills' | 'backups'>('overview')
   const [saveDir, setSaveDir] = useState('')
-  const [settingsLoaded, setSettingsLoaded] = useState(false)
-  const [showExtendedRecipes, setShowExtendedRecipes] = useState(() => localStorage.getItem('d2-assistant.extended-recipes') === 'true')
-  const [enableCharacterEditor, setEnableCharacterEditor] = useState(() => localStorage.getItem('d2-assistant.character-editor') !== 'false')
+const [settingsLoaded, setSettingsLoaded] = useState(false)
+const [showExtendedRecipes, setShowExtendedRecipes] = useState(() => localStorage.getItem('d2-assistant.extended-recipes') === 'true')
+const [enableCharacterEditor, setEnableCharacterEditor] = useState(() => localStorage.getItem('d2-assistant.character-editor') !== 'false')
   const [autoCharacterBackups, setAutoCharacterBackups] = useState(() => localStorage.getItem('d2-assistant.auto-character-backups') !== 'false')
   const { enabled: autoUpdates, setEnabled: setAutoUpdates, status: updaterStatus, message: updaterMessage, progress: updaterProgress, downloadedUpdate, installing: installingUpdate, install: installDownloadedUpdate, dismiss: dismissDownloadedUpdate } = useAutoUpdater()
   const starPrompt = useGitHubStarPrompt()
@@ -104,6 +109,7 @@ export default function App() {
 
   useEffect(() => {
     let active = true
+    void writeDiagLog(`app_mounted boot_ms=${UI_BOOT_MS} now_ms=${Date.now()}`)
     const refreshGameStatus = async () => {
       try {
         const running = await isDiabloRunning()
@@ -120,6 +126,7 @@ export default function App() {
   }, [])
 
   const loadCharacters = useCallback(async () => {
+    void writeDiagLog(`load_characters_enter now_ms=${Date.now()} settingsLoaded=${settingsLoaded} saveDir=${saveDir.trim() ? 'set' : 'empty'}`)
     if (!settingsLoaded) return
     if (!saveDir.trim()) {
       setError('Choose your Diablo II save folder first.')
@@ -131,6 +138,10 @@ export default function App() {
       await setAppSetting('save_directory', saveDir)
       const found = await scanCharacters(saveDir, autoCharacterBackups)
       setCharacters(found)
+      // Diagnostic: log when all character files are loaded into the UI list.
+      void writeDiagLog(
+        `chars_loaded count=${found.length} delta_ms=${Date.now() - UI_BOOT_MS} boot_ms=${UI_BOOT_MS} now_ms=${Date.now()}`
+      )
       setSelected((current) => current ? found.find((character) => character.path === current.path) ?? current : null)
       setTransferCharacterPath((current) => current || found[0]?.path || '')
       if (selectedCharacterPath.current) setCharacterBackups(await characterBackupHistory(selectedCharacterPath.current))
@@ -196,7 +207,10 @@ export default function App() {
           if (legacy.trim()) setSaveDir(legacy)
         }
       } finally {
-        if (active) setSettingsLoaded(true)
+        if (active) {
+          void writeDiagLog(`settings_loaded now_ms=${Date.now()}`)
+          setSettingsLoaded(true)
+        }
       }
     }
     void initializeSaveDirectory()
@@ -1101,11 +1115,24 @@ export default function App() {
 
           {bankItems.length > 0 && (
             <section className="mb-5 rounded-lg border border-neutral-800 bg-neutral-900/60 p-4">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {/* Form wrapper + nonstandard autocomplete tokens: WebKit ignores autocomplete=off and will
+                  replace typed queries (e.g. "eth") with old autofill values (e.g. "4th") on blur. */}
+              <form
+                autoComplete="off"
+                onSubmit={(event) => event.preventDefault()}
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              >
                 <input
                   type="text"
                   inputMode="search"
-                  autoComplete="off"
+                  name="d2a-bank-item-search"
+                  autoComplete="one-time-code"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  data-1p-ignore
+                  data-lpignore="true"
+                  data-form-type="other"
                   aria-label="Search bank items"
                   placeholder="Search names, codes, item details…"
                   value={bankSearch}
@@ -1139,6 +1166,8 @@ export default function App() {
                 <input
                   type="number"
                   min="0"
+                  name="d2a-bank-min-level"
+                  autoComplete="off"
                   placeholder="Min level requirement"
                   value={minLevelFilter}
                   onChange={(e) => setMinLevelFilter(e.target.value)}
@@ -1147,6 +1176,8 @@ export default function App() {
                 <input
                   type="number"
                   min="0"
+                  name="d2a-bank-max-level"
+                  autoComplete="off"
                   placeholder="Max level requirement"
                   value={maxLevelFilter}
                   onChange={(e) => setMaxLevelFilter(e.target.value)}
@@ -1156,10 +1187,10 @@ export default function App() {
                   <option value="">Any socket count</option>
                   {[...new Set(bankItems.map((item) => item.sockets))].sort((a, b) => a - b).map((count) => <option key={count} value={count}>{count < 0 ? 'Socketed (count unknown)' : `${count} sockets`}</option>)}
                 </select>
-                <button onClick={clearBankFilters} className="rounded border border-neutral-700 px-3 py-2 text-sm text-gray-300 hover:bg-neutral-800">
+                <button type="button" onClick={clearBankFilters} className="rounded border border-neutral-700 px-3 py-2 text-sm text-gray-300 hover:bg-neutral-800">
                   Clear filters
                 </button>
-              </div>
+              </form>
             </section>
           )}
 

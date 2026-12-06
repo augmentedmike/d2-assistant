@@ -407,10 +407,15 @@ export const GEM_TYPE_BY_CODE_SUFFIX: Record<string, string> = {
   k: 'skull',
 }
 
+/** Classic skull codes: chipped, flawed, normal, flawless, perfect. */
+const SKULL_CODES = new Set(['skc', 'skf', 'sku', 'skl', 'skz'])
+
 /** Extract the gem type key from a D2 item code (e.g. 'gcr' -> 'r'). */
 export function getGemTypeKey(itemCode: string): string | undefined {
   if (!itemCode || itemCode.length < 2) return undefined
-  const suffix = itemCode.slice(-1).toLowerCase()
+  const code = itemCode.toLowerCase()
+  if (SKULL_CODES.has(code)) return 'k'
+  const suffix = code.slice(-1)
   return suffix in GEM_TYPE_BY_CODE_SUFFIX ? suffix : undefined
 }
 

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.4.1 — 2026-12-05
+
+- Fixed set-item appraisal metadata: the base item code now resolves from SetItems.txt's `item` column instead of only `code`.
+- Recognized classic skull codes (skc/skf/sku/skl/skz) as gems in the frontend gem helpers.
+- Expanded automated test coverage across the TypeScript presentation/filter logic and the Rust parsers, bank, database, and Tauri command layer, including a mock-runtime test harness that redirects app data to temp directories.
+
 ## 0.4.0 — 2026-12-04
 
 - Hid the explainer-video section on the product site until the finished video is available.

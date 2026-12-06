@@ -1,7 +1,7 @@
 mod bank;
 mod bank_commands;
 mod d2s;
-mod d2x;
+pub mod d2x;
 mod database;
 mod grid;
 mod item_knowledge;
@@ -15,7 +15,9 @@ use bank_commands::{
 };
 use d2s::{CharacterData, parse_d2s};
 use d2x::{StashData, parse_d2x};
-use database::{get_app_setting, open_app_db, set_app_setting};
+use database::{
+    get_app_setting, open_app_db, run_startup_migrations, set_app_setting, write_diag_log,
+};
 use rusqlite::OptionalExtension;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -25,6 +27,75 @@ use std::process::Command;
 use tauri::{Manager, command};
 
 const CHARACTER_BACKUP_LIMIT: usize = 20;
+
+/// Resolve the directory used for the app database, diagnostics, and character
+/// backups. Tests redirect it to a temp directory so they never touch real data.
+fn app_data_dir<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> Result<PathBuf, String> {
+    #[cfg(test)]
+    if let Some(dir) = test_support::data_dir() {
+        return Ok(dir);
+    }
+    app.path()
+        .app_data_dir()
+        .map_err(|e| format!("failed to get app data dir: {e}"))
+}
+
+#[cfg(test)]
+pub(crate) mod test_support {
+    use std::cell::RefCell;
+    use std::path::{Path, PathBuf};
+    use std::sync::atomic::{AtomicU32, Ordering};
+
+    thread_local! {
+        static DATA_DIR: RefCell<Option<PathBuf>> = const { RefCell::new(None) };
+    }
+
+    /// Points app data at a temp directory for the current test thread only.
+    pub(crate) struct DataDirGuard(Option<PathBuf>);
+
+    impl DataDirGuard {
+        pub(crate) fn set(path: &Path) -> Self {
+            let previous = DATA_DIR.with(|dir| dir.borrow_mut().replace(path.to_path_buf()));
+            Self(previous)
+        }
+    }
+
+    impl Drop for DataDirGuard {
+        fn drop(&mut self) {
+            DATA_DIR.with(|dir| *dir.borrow_mut() = self.0.take());
+        }
+    }
+
+    pub(crate) fn data_dir() -> Option<PathBuf> {
+        DATA_DIR.with(|dir| dir.borrow().clone())
+    }
+
+    /// Self-cleaning unique directory for a test.
+    pub(crate) struct TempDir(PathBuf);
+
+    impl TempDir {
+        pub(crate) fn new(label: &str) -> Self {
+            static COUNTER: AtomicU32 = AtomicU32::new(0);
+            let path = std::env::temp_dir().join(format!(
+                "d2a-test-{}-{label}-{}",
+                std::process::id(),
+                COUNTER.fetch_add(1, Ordering::Relaxed)
+            ));
+            std::fs::create_dir_all(&path).unwrap();
+            Self(path)
+        }
+
+        pub(crate) fn path(&self) -> &Path {
+            &self.0
+        }
+    }
+
+    impl Drop for TempDir {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+}
 
 #[derive(Debug, Serialize)]
 #[serde(tag = "type", content = "data")]
@@ -178,8 +249,8 @@ fn parse_stash(path: String) -> ParseResult<StashData> {
 }
 
 #[command]
-fn scan_characters(
-    app: tauri::AppHandle,
+fn scan_characters<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
     dir: String,
     auto_backups: bool,
 ) -> ParseResult<Vec<CharacterListing>> {
@@ -251,7 +322,10 @@ fn scan_characters(
     ParseResult::Ok(listings)
 }
 
-fn observe_character_save(app: &tauri::AppHandle, character_path: &Path) -> Result<(), String> {
+fn observe_character_save<R: tauri::Runtime>(
+    app: &tauri::AppHandle<R>,
+    character_path: &Path,
+) -> Result<(), String> {
     let bytes =
         fs::read(character_path).map_err(|e| format!("could not read character save: {e}"))?;
     D2Save::from_bytes(&bytes)
@@ -288,8 +362,8 @@ fn observe_character_save(app: &tauri::AppHandle, character_path: &Path) -> Resu
     Ok(())
 }
 
-fn update_character_save_state(
-    app: &tauri::AppHandle,
+fn update_character_save_state<R: tauri::Runtime>(
+    app: &tauri::AppHandle<R>,
     character_path: &Path,
     bytes: &[u8],
 ) -> Result<(), String> {
@@ -307,18 +381,15 @@ fn content_fingerprint(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
 
-fn character_backup_root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let app_dir = app
-        .path()
-        .app_data_dir()
-        .map_err(|e| format!("failed to get app data dir: {e}"))?;
+fn character_backup_root<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> Result<PathBuf, String> {
+    let app_dir = app_data_dir(app)?;
     let root = app_dir.join("character-backups");
     fs::create_dir_all(&root).map_err(|e| format!("failed to create backup directory: {e}"))?;
     Ok(root)
 }
 
-fn capture_character_backup(
-    app: &tauri::AppHandle,
+fn capture_character_backup<R: tauri::Runtime>(
+    app: &tauri::AppHandle<R>,
     character_path: &Path,
     force: bool,
 ) -> Result<Option<CharacterBackupVersion>, String> {
@@ -383,8 +454,8 @@ fn capture_character_backup(
 }
 
 /// Retain only the newest versioned snapshots for one character save.
-fn prune_character_backup_history(
-    app: &tauri::AppHandle,
+fn prune_character_backup_history<R: tauri::Runtime>(
+    app: &tauri::AppHandle<R>,
     character_path: &Path,
 ) -> Result<(), String> {
     let original_path = character_path.to_string_lossy().to_string();
@@ -453,8 +524,8 @@ fn prune_character_backup_history(
 }
 
 #[command]
-fn character_backup_history(
-    app: tauri::AppHandle,
+fn character_backup_history<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
     character_path: String,
 ) -> Result<Vec<CharacterBackupVersion>, String> {
     let conn = open_app_db(&app)?;
@@ -483,8 +554,8 @@ fn character_backup_history(
 }
 
 #[command]
-fn character_restore_backup(
-    app: tauri::AppHandle,
+fn character_restore_backup<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
     character_path: String,
     backup_id: i64,
 ) -> Result<String, String> {
@@ -586,8 +657,8 @@ fn character_build_data(character_path: String) -> Result<CharacterBuildData, St
 }
 
 #[command]
-fn edit_character_build(
-    app: tauri::AppHandle,
+fn edit_character_build<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
     character_path: String,
     attributes: [u16; 4],
     skill_levels: Vec<u8>,
@@ -781,8 +852,8 @@ fn edit_character_build(
 }
 
 #[command]
-fn edit_character_gold(
-    app: tauri::AppHandle,
+fn edit_character_gold<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
     character_path: String,
     carried_gold: u32,
     stash_gold: u32,
@@ -892,10 +963,15 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build());
 
     builder
+        .setup(|app| {
+            run_startup_migrations(app.handle())?;
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             is_diablo_running,
             get_app_setting,
             set_app_setting,
+            write_diag_log,
             parse_character,
             parse_stash,
             character_storage_items,
@@ -917,4 +993,609 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while building tauri application");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn class_code_and_base_attributes_cover_the_seven_classic_classes() {
+        assert_eq!(class_code(0), Some("ama"));
+        assert_eq!(class_code(1), Some("sor"));
+        assert_eq!(class_code(2), Some("nec"));
+        assert_eq!(class_code(3), Some("pal"));
+        assert_eq!(class_code(4), Some("bar"));
+        assert_eq!(class_code(5), Some("dru"));
+        assert_eq!(class_code(6), Some("ass"));
+        assert_eq!(class_code(7), None);
+
+        // Stored order: strength, dexterity, vitality, energy.
+        assert_eq!(base_attributes(0), Some([20, 25, 20, 15]));
+        assert_eq!(base_attributes(3), Some([25, 20, 25, 15]));
+        assert_eq!(base_attributes(6), Some([20, 20, 20, 25]));
+        assert_eq!(base_attributes(7), None);
+    }
+
+    #[test]
+    fn unique_sidecar_path_adds_a_suffix_when_the_name_exists() {
+        let dir = std::env::temp_dir().join(format!("sidecar-test-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let save = dir.join("save.d2s");
+
+        assert_eq!(
+            unique_sidecar_path(&save, "bak", 42),
+            dir.join("save.d2s.bak-42")
+        );
+        fs::write(dir.join("save.d2s.bak-42"), b"x").unwrap();
+        assert_eq!(
+            unique_sidecar_path(&save, "bak", 42),
+            dir.join("save.d2s.bak-42-1")
+        );
+        fs::write(dir.join("save.d2s.bak-42-1"), b"x").unwrap();
+        assert_eq!(
+            unique_sidecar_path(&save, "bak", 42),
+            dir.join("save.d2s.bak-42-2")
+        );
+
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn content_fingerprint_is_a_stable_sha256_of_the_bytes() {
+        assert_eq!(
+            content_fingerprint(b""),
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+        assert_eq!(
+            content_fingerprint(b"abc"),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+        assert_ne!(content_fingerprint(b"abc"), content_fingerprint(b"abd"));
+    }
+
+    use crate::test_support::{DataDirGuard, TempDir};
+    use ::d2s::CharacterClass;
+
+    fn mock_handle() -> (
+        tauri::App<tauri::test::MockRuntime>,
+        tauri::AppHandle<tauri::test::MockRuntime>,
+    ) {
+        let app = tauri::test::mock_app();
+        let handle = app.handle().clone();
+        (app, handle)
+    }
+
+    #[allow(clippy::field_reassign_with_default)]
+    fn synthetic_save(level: u8, class: CharacterClass) -> D2Save {
+        let mut save = D2Save::default();
+        save.version = 96;
+        save.character.name = "Tester".into();
+        save.character.class = class;
+        save.character.level = level;
+        save.skills.class = class;
+        save.skills.levels = vec![0; 30];
+        save
+    }
+
+    fn write_save(path: &Path, save: &D2Save) {
+        fs::write(path, save.to_bytes().unwrap()).unwrap();
+    }
+
+    #[test]
+    fn scan_characters_lists_valid_saves_and_flags_broken_ones() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("scan");
+        let _guard = DataDirGuard::set(dir.path());
+        let saves = dir.path().join("saves");
+        fs::create_dir_all(&saves).unwrap();
+        write_save(
+            &saves.join("Tester.d2s"),
+            &synthetic_save(7, CharacterClass::Paladin),
+        );
+        fs::write(saves.join("Broken.d2s"), b"not a save").unwrap();
+        fs::write(saves.join("notes.txt"), b"ignore").unwrap();
+
+        let ParseResult::Ok(listings) =
+            scan_characters(handle.clone(), saves.to_string_lossy().into(), false)
+        else {
+            panic!("expected listings");
+        };
+        assert_eq!(listings.len(), 2);
+        let tester = listings.iter().find(|l| l.name == "Tester").unwrap();
+        assert_eq!(tester.class, "Paladin");
+        assert_eq!(tester.level, 7);
+        let broken = listings.iter().find(|l| l.name == "Broken").unwrap();
+        assert_eq!(broken.class, "Unknown");
+        assert_eq!(broken.level, 0);
+
+        let ParseResult::Err(error) = scan_characters(
+            handle,
+            dir.path().join("missing").to_string_lossy().into(),
+            false,
+        ) else {
+            panic!("expected an error");
+        };
+        assert!(error.contains("not a directory"));
+    }
+
+    #[test]
+    fn scan_characters_with_backups_records_changes_and_creates_history() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("scan-backup");
+        let _guard = DataDirGuard::set(dir.path());
+        let saves = dir.path().join("saves");
+        fs::create_dir_all(&saves).unwrap();
+        let path = saves.join("Tester.d2s");
+        write_save(&path, &synthetic_save(7, CharacterClass::Paladin));
+        let saves_string = saves.to_string_lossy().to_string();
+        let path_string = path.to_string_lossy().to_string();
+
+        assert!(matches!(
+            scan_characters(handle.clone(), saves_string.clone(), true),
+            ParseResult::Ok(_)
+        ));
+        assert!(
+            character_backup_history(handle.clone(), path_string.clone())
+                .unwrap()
+                .is_empty()
+        );
+
+        write_save(&path, &synthetic_save(8, CharacterClass::Paladin));
+        assert!(matches!(
+            scan_characters(handle.clone(), saves_string, true),
+            ParseResult::Ok(_)
+        ));
+        assert_eq!(
+            character_backup_history(handle.clone(), path_string.clone())
+                .unwrap()
+                .len(),
+            1
+        );
+
+        // Unchanged content does not create another backup.
+        assert!(matches!(
+            scan_characters(handle.clone(), saves.to_string_lossy().into(), true),
+            ParseResult::Ok(_)
+        ));
+        assert_eq!(
+            character_backup_history(handle, path_string).unwrap().len(),
+            1
+        );
+    }
+
+    #[test]
+    fn character_build_data_reads_class_and_skill_levels() {
+        let dir = TempDir::new("build-data");
+        let mut save = synthetic_save(30, CharacterClass::Paladin);
+        save.skills.levels[0] = 2;
+        let path = dir.path().join("Tester.d2s");
+        write_save(&path, &save);
+
+        let data = character_build_data(path.to_string_lossy().into()).unwrap();
+        assert_eq!(data.class_code, "pal");
+        assert_eq!(data.skill_levels.len(), 30);
+        assert_eq!(data.skill_levels[0], 2);
+
+        let mut unsupported = synthetic_save(30, CharacterClass::Paladin);
+        unsupported.version = 105;
+        write_save(&path, &unsupported);
+        let error = character_build_data(path.to_string_lossy().into()).unwrap_err();
+        assert!(error.contains("version 96"), "{error}");
+    }
+
+    #[test]
+    fn edit_character_build_allocates_attributes_and_skills_from_earned_points() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("build-edit");
+        let _guard = DataDirGuard::set(dir.path());
+        let mut save = synthetic_save(30, CharacterClass::Paladin);
+        save.stats.set(StatId::STRENGTH, 25);
+        save.stats.set(StatId::DEXTERITY, 20);
+        save.stats.set(StatId::VITALITY, 25);
+        save.stats.set(StatId::ENERGY, 15);
+        save.stats.set(StatId::STAT_POINTS, 10);
+        save.stats.set(StatId::SKILL_POINTS, 10);
+        let path = dir.path().join("Tester.d2s");
+        write_save(&path, &save);
+        let path_string = path.to_string_lossy().to_string();
+
+        let mut skills = vec![0u8; 30];
+        skills[0] = 1; // Sacrifice: no prerequisites, required level 1
+        assert_eq!(
+            edit_character_build(
+                handle.clone(),
+                path_string.clone(),
+                [30, 20, 25, 15],
+                skills.clone()
+            )
+            .unwrap(),
+            path_string
+        );
+
+        let updated = D2Save::from_bytes(&fs::read(&path).unwrap()).unwrap();
+        assert_eq!(updated.stats.get(StatId::STRENGTH), 30);
+        assert_eq!(updated.stats.get(StatId::STAT_POINTS), 5);
+        assert_eq!(updated.stats.get(StatId::SKILL_POINTS), 9);
+        assert_eq!(updated.skills.levels[0], 1);
+
+        // Re-applying the same values short-circuits without a rewrite.
+        assert_eq!(
+            edit_character_build(handle, path_string, [30, 20, 25, 15], skills).unwrap(),
+            path.to_string_lossy()
+        );
+    }
+
+    #[test]
+    fn edit_character_build_rejects_invalid_allocations_without_touching_the_file() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("build-reject");
+        let _guard = DataDirGuard::set(dir.path());
+        let mut save = synthetic_save(20, CharacterClass::Paladin);
+        save.stats.set(StatId::STRENGTH, 25);
+        save.stats.set(StatId::DEXTERITY, 20);
+        save.stats.set(StatId::VITALITY, 25);
+        save.stats.set(StatId::ENERGY, 15);
+        save.stats.set(StatId::STAT_POINTS, 2);
+        save.stats.set(StatId::SKILL_POINTS, 30);
+        let path = dir.path().join("Tester.d2s");
+        write_save(&path, &save);
+        let before = fs::read(&path).unwrap();
+        let path_string = path.to_string_lossy().to_string();
+        let base_attributes = [25, 20, 25, 15];
+
+        let error = edit_character_build(
+            handle.clone(),
+            path_string.clone(),
+            base_attributes,
+            vec![0; 29],
+        )
+        .unwrap_err();
+        assert!(error.contains("exactly 30"), "{error}");
+
+        let error = edit_character_build(
+            handle.clone(),
+            path_string.clone(),
+            [1024, 20, 25, 15],
+            vec![0; 30],
+        )
+        .unwrap_err();
+        assert!(error.contains("cannot exceed 1023"), "{error}");
+
+        let error = edit_character_build(
+            handle.clone(),
+            path_string.clone(),
+            [24, 20, 25, 15],
+            vec![0; 30],
+        )
+        .unwrap_err();
+        assert!(error.contains("below"), "{error}");
+
+        let error = edit_character_build(
+            handle.clone(),
+            path_string.clone(),
+            [28, 20, 25, 15],
+            vec![0; 30],
+        )
+        .unwrap_err();
+        assert!(error.contains("more points"), "{error}");
+
+        let mut over_budget = vec![0; 30];
+        over_budget[0] = 20;
+        over_budget[1] = 20;
+        let error = edit_character_build(
+            handle.clone(),
+            path_string.clone(),
+            base_attributes,
+            over_budget,
+        )
+        .unwrap_err();
+        assert!(error.contains("more points"), "{error}");
+
+        let mut too_high = vec![0; 30];
+        too_high[0] = 21;
+        let error = edit_character_build(
+            handle.clone(),
+            path_string.clone(),
+            base_attributes,
+            too_high,
+        )
+        .unwrap_err();
+        assert!(error.contains("cannot exceed 20"), "{error}");
+
+        let mut missing_prerequisite = vec![0; 30];
+        missing_prerequisite[6] = 1; // Holy Fire requires Might
+        let error = edit_character_build(
+            handle.clone(),
+            path_string.clone(),
+            base_attributes,
+            missing_prerequisite,
+        )
+        .unwrap_err();
+        assert!(error.contains("prerequisite"), "{error}");
+
+        let mut above_character_level = vec![0; 30];
+        above_character_level[29] = 1; // Salvation requires level 30
+        let error = edit_character_build(
+            handle.clone(),
+            path_string.clone(),
+            base_attributes,
+            above_character_level,
+        )
+        .unwrap_err();
+        assert!(error.contains("requires character level"), "{error}");
+
+        assert_eq!(
+            fs::read(&path).unwrap(),
+            before,
+            "rejections must not modify the save"
+        );
+    }
+
+    #[test]
+    fn edit_character_gold_enforces_caps_and_writes_verified_values() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("gold");
+        let _guard = DataDirGuard::set(dir.path());
+        let mut save = synthetic_save(10, CharacterClass::Amazon);
+        save.stats.set(StatId::GOLD, 0);
+        save.stats.set(StatId::STASH_GOLD, 0);
+        let path = dir.path().join("Tester.d2s");
+        write_save(&path, &save);
+        let path_string = path.to_string_lossy().to_string();
+
+        edit_character_gold(handle.clone(), path_string.clone(), 100_000, 2_500_000).unwrap();
+        let updated = D2Save::from_bytes(&fs::read(&path).unwrap()).unwrap();
+        assert_eq!(updated.stats.get(StatId::GOLD), 100_000);
+        assert_eq!(updated.stats.get(StatId::STASH_GOLD), 2_500_000);
+
+        let error =
+            edit_character_gold(handle.clone(), path_string.clone(), 100_001, 0).unwrap_err();
+        assert!(error.contains("cannot exceed 100000"), "{error}");
+        let error =
+            edit_character_gold(handle.clone(), path_string.clone(), 0, 2_500_001).unwrap_err();
+        assert!(error.contains("stash gold cannot exceed"), "{error}");
+
+        // Within caps: accepted and lowers the stored values.
+        edit_character_gold(handle.clone(), path_string, 0, 0).unwrap();
+        let updated = D2Save::from_bytes(&fs::read(&path).unwrap()).unwrap();
+        assert_eq!(updated.stats.get(StatId::GOLD), 0);
+        assert_eq!(updated.stats.get(StatId::STASH_GOLD), 0);
+
+        let no_level_path = dir.path().join("NoLevel.d2s");
+        write_save(&no_level_path, &synthetic_save(0, CharacterClass::Amazon));
+        let error =
+            edit_character_gold(handle.clone(), no_level_path.to_string_lossy().into(), 0, 0)
+                .unwrap_err();
+        assert!(error.contains("between 1 and 99"), "{error}");
+
+        let mut unsupported = synthetic_save(10, CharacterClass::Amazon);
+        unsupported.version = 105;
+        let unsupported_path = dir.path().join("Unsupported.d2s");
+        write_save(&unsupported_path, &unsupported);
+        let error = edit_character_gold(
+            handle.clone(),
+            unsupported_path.to_string_lossy().into(),
+            0,
+            0,
+        )
+        .unwrap_err();
+        assert!(error.contains("version 96"), "{error}");
+
+        let broken = dir.path().join("Broken.d2s");
+        fs::write(&broken, b"junk").unwrap();
+        let error =
+            edit_character_gold(handle.clone(), broken.to_string_lossy().into(), 0, 0).unwrap_err();
+        assert!(error.contains("could not decode"), "{error}");
+
+        let error = edit_character_gold(
+            handle,
+            dir.path().join("missing.d2s").to_string_lossy().into(),
+            0,
+            0,
+        )
+        .unwrap_err();
+        assert!(error.contains("does not exist"), "{error}");
+    }
+
+    #[test]
+    fn backup_history_and_restore_round_trip() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("backups");
+        let _guard = DataDirGuard::set(dir.path());
+        let mut save = synthetic_save(10, CharacterClass::Amazon);
+        save.stats.set(StatId::GOLD, 0);
+        save.stats.set(StatId::STASH_GOLD, 0);
+        let path = dir.path().join("Tester.d2s");
+        write_save(&path, &save);
+        let path_string = path.to_string_lossy().to_string();
+        let original = fs::read(&path).unwrap();
+
+        edit_character_gold(handle.clone(), path_string.clone(), 5_000, 100).unwrap();
+        let history = character_backup_history(handle.clone(), path_string.clone()).unwrap();
+        assert_eq!(history.len(), 1);
+        let first_id = history[0].id;
+
+        edit_character_gold(handle.clone(), path_string.clone(), 9_000, 200).unwrap();
+        assert_eq!(
+            character_backup_history(handle.clone(), path_string.clone())
+                .unwrap()
+                .len(),
+            2
+        );
+
+        let message =
+            character_restore_backup(handle.clone(), path_string.clone(), first_id).unwrap();
+        assert!(message.contains("restored"), "{message}");
+        assert_eq!(
+            fs::read(&path).unwrap(),
+            original,
+            "restore brings back the pre-edit snapshot"
+        );
+
+        let again =
+            character_restore_backup(handle.clone(), path_string.clone(), first_id).unwrap();
+        assert_eq!(again, "selected backup already matches the character save");
+
+        let error =
+            character_restore_backup(handle.clone(), path_string.clone(), 999_999).unwrap_err();
+        assert!(error.contains("not found"), "{error}");
+
+        fs::remove_file(&path).unwrap();
+        let error = character_restore_backup(handle, path_string, first_id).unwrap_err();
+        assert!(error.contains("no longer exists"), "{error}");
+    }
+
+    #[test]
+    fn backup_pruning_keeps_the_newest_limit_and_refuses_paths_outside_the_root() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("prune");
+        let _guard = DataDirGuard::set(dir.path());
+        let save_path = dir.path().join("Tester.d2s");
+        write_save(&save_path, &synthetic_save(10, CharacterClass::Amazon));
+        let save_string = save_path.to_string_lossy().to_string();
+
+        edit_character_gold(handle.clone(), save_string.clone(), 1_000, 0).unwrap();
+        let conn = open_app_db(&handle).unwrap();
+        let root = character_backup_root(&handle)
+            .unwrap()
+            .canonicalize()
+            .unwrap();
+        for index in 0..25 {
+            let snapshot = root.join(format!("seed-{index}.d2s"));
+            fs::write(&snapshot, b"x").unwrap();
+            conn.execute(
+                "INSERT INTO character_backups (original_path, snapshot_path, content_fingerprint, file_size, created_at)
+                 VALUES (?1, ?2, 'fp', 1, ?3)",
+                rusqlite::params![save_string, snapshot.to_string_lossy(), index as i64],
+            )
+            .unwrap();
+        }
+
+        prune_character_backup_history(&handle, &save_path).unwrap();
+
+        let remaining: i64 = conn
+            .query_row(
+                "SELECT count(*) FROM character_backups WHERE original_path = ?1",
+                [&save_string],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(remaining, 20);
+        assert!(!root.join("seed-0.d2s").exists(), "oldest snapshot removed");
+        assert!(root.join("seed-24.d2s").exists(), "newest snapshot kept");
+
+        let outside = dir.path().join("outside.d2s");
+        fs::write(&outside, b"x").unwrap();
+        conn.execute(
+            "INSERT INTO character_backups (original_path, snapshot_path, content_fingerprint, file_size, created_at)
+             VALUES (?1, ?2, 'fp', 1, -100)",
+            rusqlite::params![save_string, outside.to_string_lossy()],
+        )
+        .unwrap();
+        let error = prune_character_backup_history(&handle, &save_path).unwrap_err();
+        assert!(error.contains("refusing to prune"), "{error}");
+    }
+
+    #[test]
+    fn scan_characters_with_backups_warns_on_unparsable_saves() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("scan-broken");
+        let _guard = DataDirGuard::set(dir.path());
+        fs::write(dir.path().join("Broken.d2s"), b"junk").unwrap();
+
+        let ParseResult::Ok(listings) =
+            scan_characters(handle, dir.path().to_string_lossy().into(), true)
+        else {
+            panic!("expected listings");
+        };
+
+        assert_eq!(listings.len(), 1);
+        assert!(
+            listings[0]
+                .backup_warning
+                .as_deref()
+                .unwrap()
+                .contains("save could not be parsed for backup")
+        );
+    }
+
+    #[test]
+    fn parse_character_and_stash_wrap_success_and_errors() {
+        let dir = TempDir::new("parse-wrappers");
+        let save_path = dir.path().join("Tester.d2s");
+        write_save(&save_path, &synthetic_save(3, CharacterClass::Amazon));
+        let ParseResult::Ok(data) = parse_character(save_path.to_string_lossy().into()) else {
+            panic!("expected a parsed character");
+        };
+        assert_eq!(data.level, 3);
+        assert!(matches!(
+            parse_character(dir.path().join("missing.d2s").to_string_lossy().into()),
+            ParseResult::Err(_)
+        ));
+
+        let stash_path = dir.path().join("shared.d2x");
+        fs::write(&stash_path, crate::d2x::empty_d2x_stash()).unwrap();
+        let ParseResult::Ok(stash) = parse_stash(stash_path.to_string_lossy().into()) else {
+            panic!("expected a parsed stash");
+        };
+        assert_eq!(stash.item_count, 0);
+        assert!(matches!(
+            parse_stash(dir.path().join("missing.d2x").to_string_lossy().into()),
+            ParseResult::Err(_)
+        ));
+    }
+
+    #[test]
+    fn character_restore_rejects_a_corrupted_backup_snapshot() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("restore-corrupt");
+        let _guard = DataDirGuard::set(dir.path());
+        let save_path = dir.path().join("Tester.d2s");
+        write_save(&save_path, &synthetic_save(10, CharacterClass::Amazon));
+        let save_string = save_path.to_string_lossy().to_string();
+        edit_character_gold(handle.clone(), save_string.clone(), 1_000, 0).unwrap();
+        let backup_id =
+            character_backup_history(handle.clone(), save_string.clone()).unwrap()[0].id;
+        let conn = open_app_db(&handle).unwrap();
+        let snapshot: String = conn
+            .query_row(
+                "SELECT snapshot_path FROM character_backups WHERE id = ?1",
+                [backup_id],
+                |row| row.get(0),
+            )
+            .unwrap();
+        fs::write(&snapshot, b"tampered").unwrap();
+
+        let error = character_restore_backup(handle, save_string, backup_id).unwrap_err();
+
+        assert!(error.contains("failed its integrity check"), "{error}");
+    }
+
+    #[test]
+    fn edit_character_build_rejects_unsupported_and_missing_saves() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("build-mismatch");
+        let _guard = DataDirGuard::set(dir.path());
+        let path = dir.path().join("Tester.d2s");
+        let path_string = path.to_string_lossy().to_string();
+        let attributes = [25, 20, 25, 15];
+
+        let mut unsupported = synthetic_save(30, CharacterClass::Paladin);
+        unsupported.version = 105;
+        write_save(&path, &unsupported);
+        let error =
+            edit_character_build(handle.clone(), path_string.clone(), attributes, vec![0; 30])
+                .unwrap_err();
+        assert!(error.contains("version 96"), "{error}");
+
+        let error = edit_character_build(
+            handle,
+            dir.path().join("missing.d2s").to_string_lossy().into(),
+            attributes,
+            vec![0; 30],
+        )
+        .unwrap_err();
+        assert!(error.contains("does not exist"), "{error}");
+    }
 }

@@ -195,6 +195,10 @@ export async function setAppSetting(key: string, value: string): Promise<void> {
   await invoke<void>('set_app_setting', { key, value })
 }
 
+export async function writeDiagLog(line: string): Promise<void> {
+  await invoke<void>('write_diag_log', { line })
+}
+
 function unwrapParseResult<T>(result: ParseResult<T>): T {
   if (result.type === 'Err') {
     throw new Error(result.data)

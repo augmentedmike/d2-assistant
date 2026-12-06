@@ -443,4 +443,129 @@ mod tests {
         assert_eq!(item_quality_name(None), "Unknown");
         assert_eq!(base_item_details("amu"), Some(("Amulet", "Jewelry")));
     }
+
+    impl BitFixture {
+        fn header(&mut self, ear: bool, simple: bool) {
+            self.push(0x4D4A, 16); // JM
+            self.push(0, 4); // unknown
+            self.push(1, 1); // identified
+            self.push(0, 6); // unknown
+            self.push(0, 1); // socketed
+            self.push(0, 1); // unknown
+            self.push(0, 1); // new
+            self.push(0, 2); // unknown
+            self.push(ear as u64, 1);
+            self.push(0, 1); // starting item
+            self.push(0, 3); // unknown
+            self.push(simple as u64, 1);
+            self.push(0, 1); // ethereal
+            self.push(0, 1); // unknown
+            self.push(0, 1); // personalized
+            self.push(0, 1); // unknown
+            self.push(0, 1); // runeword
+            self.push(0, 5); // unknown
+            self.push(0x60, 8); // item version
+            self.push(0, 2); // unknown
+            self.push(0, 3); // parent
+            self.push(0, 4); // equipped slot
+            self.push(0, 4); // x
+            self.push(0, 4); // y
+            self.push(0, 3); // panel
+        }
+
+        fn ear(name: &[u8]) -> Vec<u8> {
+            let mut fixture = Self::default();
+            fixture.header(true, false);
+            fixture.push(2, 3); // class
+            fixture.push(9, 7); // level
+            for byte in name {
+                fixture.push(*byte as u64, 7);
+            }
+            fixture.push(0, 7); // name terminator
+            fixture.bytes
+        }
+
+        fn complex(code: &[u8; 4], quality: u8, gfx: Option<u8>) -> Vec<u8> {
+            let mut fixture = Self::default();
+            fixture.header(false, false);
+            for byte in code {
+                fixture.push(*byte as u64, 8);
+            }
+            fixture.push(0, 3); // socket count
+            fixture.push(quality as u64, 4);
+            match gfx {
+                Some(id) => {
+                    fixture.push(1, 1);
+                    fixture.push(id as u64, 3);
+                }
+                None => fixture.push(0, 1),
+            }
+            fixture.bytes.extend_from_slice(b"JM");
+            fixture.bytes
+        }
+    }
+
+    #[test]
+    fn parses_ear_items_with_class_level_and_name() {
+        let bytes = BitFixture::ear(b"Bob");
+        let (item, next) = parse_item_at(&bytes, 0).expect("valid ear item");
+        assert_eq!(item.code, "ear");
+        assert!(item.simple);
+        assert!(item.identified);
+        assert!(!item.ethereal);
+        assert_eq!(next, bytes.len());
+    }
+
+    #[test]
+    fn parses_complex_items_with_quality_and_variable_gfx() {
+        let bytes = BitFixture::complex(b"cap ", 7, Some(3));
+        let (item, next) = parse_item_at(&bytes, 0).expect("valid complex item");
+        assert_eq!(item.code, "cap");
+        assert!(!item.simple);
+        assert_eq!(item.quality, Some(7));
+        assert_eq!(item.variable_gfx_id, Some(3));
+        assert_eq!(&bytes[next..next + 2], b"JM");
+
+        let bytes = BitFixture::complex(b"rin ", 4, None);
+        let (item, next) = parse_item_at(&bytes, 0).expect("valid complex item");
+        assert_eq!(item.quality, Some(4));
+        assert_eq!(item.variable_gfx_id, None);
+        assert_eq!(&bytes[next..next + 2], b"JM");
+    }
+
+    #[test]
+    fn display_names_cover_every_supported_gem_rune_and_quality() {
+        for code in [
+            "gcv", "gfv", "gsv", "gzv", "gpv", "gcy", "gfy", "gsy", "gly", "gpy", "gcb", "gfb",
+            "gsb", "glb", "gpb", "gcg", "gfg", "gsg", "glg", "gpg", "gcr", "gfr", "gsr", "glr",
+            "gpr", "gcw", "gfw", "gsw", "glw", "gpw", "skc", "skf", "sku", "skl", "skz",
+        ] {
+            assert_ne!(item_display_name(code), code, "{code} should have a name");
+        }
+        assert_eq!(item_display_name("r15"), "Hel Rune");
+        assert_eq!(
+            item_display_name("r33"),
+            "r33",
+            "unsupported rune passes through"
+        );
+
+        for (quality, label) in [
+            (Some(1), "Low quality"),
+            (Some(2), "Normal"),
+            (Some(3), "Superior"),
+            (Some(4), "Magic"),
+            (Some(5), "Set"),
+            (Some(6), "Rare"),
+            (Some(7), "Unique"),
+            (Some(8), "Crafted"),
+            (Some(9), "Tempered"),
+            (Some(10), "Unknown"),
+            (None, "Unknown"),
+        ] {
+            assert_eq!(item_quality_name(quality), label);
+        }
+
+        assert_eq!(base_item_details("cap"), Some(("Cap", "Armor")));
+        assert_eq!(base_item_details("nope"), None);
+    }
 }

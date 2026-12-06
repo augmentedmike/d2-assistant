@@ -45,3 +45,10 @@ export function runewordPreview(recipe: Recipe): RunewordPreview {
     },
   }
 }
+
+/** True when the recipe's required character level is within the optional min/max bounds. */
+export function matchesRecipeLevel(recipe: Recipe, minLevel: string, maxLevel: string): boolean {
+  if (minLevel && recipe.level < Number(minLevel)) return false
+  if (maxLevel && recipe.level > Number(maxLevel)) return false
+  return true
+}

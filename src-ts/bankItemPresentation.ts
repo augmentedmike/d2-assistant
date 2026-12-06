@@ -1,5 +1,6 @@
 import type { BankItem, CharacterListing } from './lib/tauri'
 import { classicItemIcon } from './itemIcons'
+import { CANONICAL_AFFIXES } from './data/canonical-affixes'
 import skillCatalogJson from './data/classic-skills-v96.json'
 
 export type Compatibility = 'usable' | 'unusable' | 'unknown'
@@ -7,10 +8,25 @@ export type BankTransferFilter = 'all' | 'available' | 'transferred'
 export type BankCompatibilityFilter = 'all' | Compatibility
 
 type SkillCatalogEntry = { skills: { id: number; name: string }[] }
-const skillNamesById = new Map(
-  Object.values(skillCatalogJson as Record<string, SkillCatalogEntry>)
-    .flatMap(({ skills }) => skills.map(({ id, name }) => [id, name] as const)),
+const skillCatalogEntries = Object.values(skillCatalogJson as Record<string, SkillCatalogEntry>)
+  .flatMap(({ skills }) => skills)
+const skillNamesById = new Map(skillCatalogEntries.map(({ id, name }) => [id, name] as const))
+const skillNames = new Set(skillCatalogEntries.map(({ name }) => name))
+/** Skill labels that are also real non-skill affixes (e.g. Pierce missile, Find Item). */
+const skillLabelsWithNonSkillAffix = new Set(
+  CANONICAL_AFFIXES
+    .filter((affix) =>
+      skillNames.has(affix.label) &&
+      (affix.statIds.length === 0 || affix.statIds.some((id) => id !== 'item_singleskill')),
+    )
+    .map((affix) => affix.label),
 )
+/** Paladin "Resist X" skills should still find elemental resistance gear. */
+const resistSkillAliases: Record<string, string> = {
+  'Resist Fire': 'Fire resist',
+  'Resist Cold': 'Cold resist',
+  'Resist Lightning': 'Lightning resist',
+}
 const itemStatLabels: Record<string, string> = {
   maxdamagepercent: 'Maximum Damage Percent',
   mindamagepercent: 'Minimum Damage Percent',
@@ -48,6 +64,15 @@ const itemStatLabels: Record<string, string> = {
   nonclassskill: 'Non-Class Skill',
   restinpeace: 'Slain Monsters Rest in Peace',
   poisonlengthresist: 'Poison Length Reduced',
+  fireresist: 'Fire Resistance',
+  coldresist: 'Cold Resistance',
+  lightresist: 'Lightning Resistance',
+  poisonresist: 'Poison Resistance',
+  maxfireresist: 'Maximum Fire Resistance',
+  maxcoldresist: 'Maximum Cold Resistance',
+  maxlightresist: 'Maximum Lightning Resistance',
+  maxpoisonresist: 'Maximum Poison Resistance',
+  magicresist: 'Magic Resistance',
   ignoretargetac: 'Ignore Target Defense',
   fractionaltargetac: 'Target Defense',
   preventheal: 'Prevent Monster Heal',
@@ -293,6 +318,63 @@ function matchesLevelRange(item: BankItem, minimum: string, maximum: string): bo
   return true
 }
 
+/**
+ * Tokenize affix text for matching. Treats "resist" / "resistance" as the same word
+ * so "Resist Fire" (skill label) and "Fire resistance" both match fire resist gear.
+ */
+function affixMatchTokens(value: string): string[] {
+  return value
+    .toLowerCase()
+    .replace(/\bresistance\b/g, 'resist')
+    .match(/[a-z0-9]+/g) ?? []
+}
+
+/**
+ * True when `haystack` contains `needle` as a substring, or every needle word appears
+ * in haystack (order-independent). Used for both filter matching and dropdown search.
+ */
+export function matchesAffixText(haystack: string, needle: string): boolean {
+  const hay = haystack.trim().toLowerCase()
+  const term = needle.trim().toLowerCase()
+  if (!term) return true
+  if (hay.includes(term)) return true
+
+  const termTokens = affixMatchTokens(term)
+  if (termTokens.length === 0) return false
+  const hayTokens = affixMatchTokens(hay)
+  return termTokens.every((token) => hayTokens.some((hayToken) => hayToken === token || hayToken.startsWith(token)))
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+/** True for "+N to Fire Bolt" / "to Lightning" skill grants, not "Lightning Resistance". */
+export function matchesSkillGrant(property: string, skillName: string): boolean {
+  return new RegExp(`\\bto\\s+${escapeRegExp(skillName.trim())}\\b`, 'i').test(property)
+}
+
+/**
+ * Affix-filter match for one property/base name. Skill names require a "+to Skill" grant
+ * so short names like Lightning/Charge do not match resist, damage, or Charged Bolt.
+ */
+export function matchesAffixFilterTerm(property: string, term: string, baseItem = ''): boolean {
+  const trimmed = term.trim()
+  if (!trimmed) return true
+
+  if (skillNames.has(trimmed)) {
+    if (matchesSkillGrant(property, trimmed)) return true
+    const resistAlias = resistSkillAliases[trimmed]
+    if (resistAlias && matchesAffixText(property, resistAlias)) return true
+    if (skillLabelsWithNonSkillAffix.has(trimmed)) {
+      return matchesAffixText(property, trimmed) || matchesAffixText(baseItem, trimmed)
+    }
+    return false
+  }
+
+  return matchesAffixText(property, trimmed) || matchesAffixText(baseItem, trimmed)
+}
+
 export function filterBankItems(
   items: BankItem[],
   details: ReadonlyMap<number, BankItemDetails>,
@@ -304,8 +386,14 @@ export function filterBankItems(
     const itemDetails = details.get(item.id) ?? bankItemDetails(item)
     if (search && !matchesSearch(item, itemDetails, search)) return false
     if (filters.affix?.length) {
-      const terms = filters.affix.map((a) => a.trim().toLowerCase()).filter(Boolean)
-      if (terms.length > 0 && !terms.every((term) => itemDetails.properties.some((property) => property.toLowerCase().includes(term)) || item.base_item.toLowerCase().includes(term))) return false
+      const terms = filters.affix.map((a) => a.trim()).filter(Boolean)
+      if (
+        terms.length > 0 &&
+        !terms.every((term) =>
+          itemDetails.properties.some((property) => matchesAffixFilterTerm(property, term, item.base_item)) ||
+          matchesAffixFilterTerm(item.base_item, term),
+        )
+      ) return false
     }
     if (filters.type && itemDetails.type !== filters.type) return false
     if (filters.class && item.class_req !== filters.class) return false

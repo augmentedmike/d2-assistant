@@ -1,6 +1,6 @@
 [package]
 name = "d2-assistant"
-version = "0.4.0"
+version = "0.4.1"
 description = "A safer, searchable item bank for offline Diablo II: Lord of Destruction."
 authors = ["augmentedmike"]
 license = "MIT"
@@ -31,3 +31,6 @@ tauri-plugin-opener = "2"
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-process = "2"
 tauri-plugin-updater = "2.10"
+
+[dev-dependencies]
+tauri = { version = "2.12.7", features = ["test"] }
