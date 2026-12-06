@@ -214,8 +214,8 @@ pub(crate) fn item_level_requirement(
     for stat in stats {
         if let Some(entries) = reqs.get(&(stat.id.0 as i32)) {
             for (level, min_val, max_val) in entries {
-                if stat.value >= (*min_val).into()
-                    && stat.value <= (*max_val).into()
+                if stat.value >= i64::from(*min_val)
+                    && stat.value <= i64::from(*max_val)
                     && *level > affix_req
                 {
                     affix_req = *level;
