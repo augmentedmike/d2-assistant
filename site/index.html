@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#120d0d">
-    <meta name="description" content="Organize original Diablo II / LoD offline gear with a searchable shared bank, item transfers, appraisal, character edits, skill respecs, and runeword recipes.">
+    <meta name="description" content="Organize original Diablo II / LoD offline gear with a searchable shared bank, item transfers, appraisal, character edits, skill respecs, runeword recipes, and test-gear crafting.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://d2-assistant.pages.dev/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="D2 Assistant">
     <meta property="og:url" content="https://d2-assistant.pages.dev/">
     <meta property="og:title" content="D2 Assistant | Offline Diablo II &amp; LoD Item Manager">
-    <meta property="og:description" content="Search, organize, move, appraise, and plan your original Diablo II / Lord of Destruction gear in one offline desktop app.">
+    <meta property="og:description" content="Search, organize, move, appraise, craft, and plan your original Diablo II / Lord of Destruction gear in one offline desktop app.">
     <meta property="og:image" content="https://d2-assistant.pages.dev/assets/social-preview.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1280">
@@ -30,7 +30,7 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "D2 Assistant",
-        "description": "An offline desktop item bank, character editor, appraisal tool, and runeword recipe reference for original Diablo II and Lord of Destruction.",
+        "description": "An offline desktop item bank, character editor, appraisal tool, runeword recipe reference, and test-gear crafting bench for original Diablo II and Lord of Destruction.",
         "url": "https://d2-assistant.pages.dev/",
         "downloadUrl": "https://github.com/augmentedmike/d2-assistant/releases/latest",
         "applicationCategory": "UtilitiesApplication",
@@ -271,11 +271,31 @@
             <p>Versioned backups save when character files change. Transfers validate the edited save and never create a second character file.</p>
             <div class="backup-preview"><span class="backup-check">✓</span><span><b>Verified backup</b><small>Saved before the edit</small></span><span class="backup-link">Restore</span></div>
           </article>
-          <article class="feature-card compact-feature">
-            <span class="feature-number">07 / CRAFTING</span>
-            <h3>Try the build before the farm</h3>
-            <p>Create test gear from classic bases, affixes, skill bonuses, sockets, and ethereal rolls. Crafted items land in your bank, clearly labeled and ready to move to a character.</p>
-            <a class="text-link" href="/crafting.html">Open the crafting guide <span aria-hidden="true">→</span></a>
+          <article class="feature-card feature-card-wide">
+            <div class="feature-copy">
+              <span class="feature-number">07 / CRAFTING</span>
+              <h3>Try the build before you farm it</h3>
+              <p>Craft test gear from any classic base with magic or rare affixes, specific skill bonuses, sockets, and ethereal rolls. Every record is validated before it reaches your bank, and crafted items stay clearly labeled so they never masquerade as legitimate drops.</p>
+              <a class="text-link" href="/crafting.html">Read the crafting guide <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="craft-preview" role="img" aria-label="Illustration of the crafting screen: a Short Staff base with two sockets, and +3 Fire Ball and +2 Teleport skill bonuses">
+                        <div class="preview-top"><span class="window-dots"><i></i><i></i><i></i></span><span>CRAFTING</span><span class="preview-count">offline test gear</span></div>
+                        <div class="craft-body">
+                          <span class="craft-field">Base item<b class="craft-input">Short Staff <em>⌄</em></b></span>
+                          <div class="craft-row">
+                            <span class="craft-field">Quality<span class="craft-chips"><b class="active">Normal</b><b>Magic</b><b>Rare</b></span></span>
+                            <span class="craft-field">Sockets<b class="craft-input craft-small">2</b></span>
+                            <span class="craft-field">Flags<b class="craft-check">◻ Ethereal</b></span>
+                          </div>
+                          <span class="craft-divider"></span>
+                          <span class="craft-field">Skill bonuses
+                            <span class="craft-skill-row"><b class="craft-input">Choose a skill…</b><b class="craft-input craft-small">2</b><b class="craft-add">Add</b></span>
+                            <span class="craft-tags"><span>+3 Fire Ball</span><span>+2 Teleport</span></span>
+                          </span>
+                          <p class="craft-meta">Short Staff · Weapon · level req 0 · up to 2 sockets</p>
+                          <b class="craft-submit">Add to bank</b>
+                        </div>
+                      </div>
           </article>
         </div>
       </section>
