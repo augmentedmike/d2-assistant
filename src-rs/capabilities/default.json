@@ -7,8 +7,16 @@
   ],
   "permissions": [
     "core:default",
+    "core:window:allow-close",
     "dialog:allow-open",
-    "opener:allow-open-url",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://github.com/augmentedmike/d2-assistant"
+        }
+      ]
+    },
     "updater:default",
     "process:default"
   ]

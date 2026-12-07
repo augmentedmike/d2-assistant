@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import catalog from './data/runewords.json'
 import { matchesRecipeLevel, runewordPreview, type Recipe } from './runewordPresentation'
+import SearchableSelect from './SearchableSelect'
 
 const recipes = catalog as Recipe[]
 const rulesets = ['Standard LoD', 'LoD Ladder', 'D2R', 'Reign of the Warlock'] as const
@@ -54,9 +55,13 @@ export default function Runewords({ showExtendedRulesets }: { showExtendedRulese
           <p className="mt-1 max-w-3xl text-sm text-gray-400">Ordered recipes, socket counts, and valid base types. The catalog works offline.</p>
         </div>
         <label className="flex flex-col gap-1 text-xs font-medium text-gray-400">Game ruleset
-          <select value={ruleset} onChange={(event) => setSelectedRuleset(event.target.value as Ruleset)} className="min-w-64 rounded border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white">
-            {availableRulesets.map((value) => <option key={value}>{value}</option>)}
-          </select>
+          <SearchableSelect
+            options={availableRulesets.map((value) => ({ value, label: value }))}
+            value={ruleset}
+            onChange={(value) => setSelectedRuleset(value as Ruleset)}
+            className="min-w-64"
+            ariaLabel="Game ruleset"
+          />
         </label>
       </div>
       <div className="mb-5 rounded-lg border border-amber-500/30 bg-amber-950/30 p-3 text-sm text-amber-100">
@@ -64,9 +69,29 @@ export default function Runewords({ showExtendedRulesets }: { showExtendedRulese
       </div>
       <div className="mb-5 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
         <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name, rune, or base" className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-white placeholder:text-gray-500" />
-        <select value={socketCount} onChange={(event) => setSocketCount(event.target.value)} className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-white"><option value="">Any socket count</option>{[2,3,4,5,6].map((n) => <option key={n} value={n}>{n} sockets</option>)}</select>
-        <select value={base} onChange={(event) => setBase(event.target.value)} className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-white"><option value="">Any base type</option>{bases.map((value) => <option key={value}>{value}</option>)}</select>
-        <select value={availability} onChange={(event) => setAvailability(event.target.value)} className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-white"><option value="">Any availability</option><option>Standard LoD</option><option>Ladder</option>{showExtendedRulesets && <><option>D2R</option><option>Reign</option></>}</select>
+        <SearchableSelect
+          options={[{ value: '', label: 'Any socket count' }, ...[2, 3, 4, 5, 6].map((n) => ({ value: String(n), label: `${n} sockets` }))]}
+          value={socketCount}
+          onChange={setSocketCount}
+          ariaLabel="Socket count"
+        />
+        <SearchableSelect
+          options={[{ value: '', label: 'Any base type' }, ...bases.map((value) => ({ value, label: value }))]}
+          value={base}
+          onChange={setBase}
+          ariaLabel="Base type"
+        />
+        <SearchableSelect
+          options={[
+            { value: '', label: 'Any availability' },
+            { value: 'Standard LoD', label: 'Standard LoD' },
+            { value: 'Ladder', label: 'Ladder' },
+            ...(showExtendedRulesets ? [{ value: 'D2R', label: 'D2R' }, { value: 'Reign', label: 'Reign' }] : []),
+          ]}
+          value={availability}
+          onChange={setAvailability}
+          ariaLabel="Availability"
+        />
         <input
           type="number"
           min="0"

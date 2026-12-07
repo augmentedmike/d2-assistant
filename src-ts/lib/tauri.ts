@@ -322,3 +322,54 @@ export async function bankExportItems(
     destination,
   })
 }
+
+export interface CraftBase {
+  code: string
+  name: string
+  item_type: string
+  max_sockets: number
+  level_req: number
+}
+
+export interface CraftAffixOption {
+  id: number
+  name: string
+  required_level: number
+  item_types: string[]
+}
+
+export interface CraftSkillOption {
+  id: number
+  name: string
+  class: string
+}
+
+export interface CraftingCatalog {
+  bases: CraftBase[]
+  prefixes: CraftAffixOption[]
+  suffixes: CraftAffixOption[]
+  skills: CraftSkillOption[]
+}
+
+export interface CraftSkill {
+  id: number
+  level: number
+}
+
+export interface CraftRequest {
+  code: string
+  quality: 'normal' | 'magic' | 'rare'
+  prefix: number | null
+  suffix: number | null
+  sockets: number
+  ethereal: boolean
+  skills: CraftSkill[]
+}
+
+export async function craftingOptions(baseCode?: string): Promise<CraftingCatalog> {
+  return await invoke<CraftingCatalog>('crafting_options', { baseCode: baseCode ?? null })
+}
+
+export async function craftItem(request: CraftRequest): Promise<BankItem> {
+  return await invoke<BankItem>('craft_item', { request })
+}

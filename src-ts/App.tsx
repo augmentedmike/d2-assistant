@@ -1,12 +1,14 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { open } from '@tauri-apps/plugin-dialog'
 import Runewords from './Runewords'
+import Crafting from './Crafting'
 import CharacterBuildEditor from './CharacterBuildEditor'
 import CharacterEquipmentCard from './CharacterEquipmentCard'
 import BankItemAppraisal from './BankItemAppraisal'
 import CharacterStorageGrid from './CharacterStorageGrid'
 import GitHubStarPrompt from './GitHubStarPrompt'
 import AffixFilter from './AffixFilter'
+import SearchableSelect from './SearchableSelect'
 import GemSocketInfo from './GemSocketInfo'
 import { isGemItem } from './data/gem-info'
 import { bankItemDetails, filterBankItems, itemCompatibility, validateGoldDrafts } from './bankItemPresentation'
@@ -58,7 +60,7 @@ const CLASS_COLORS: Record<string, string> = {
   Any: 'text-gray-400',
 }
 
-type Tab = 'characters' | 'bank' | 'runewords' | 'features'
+type Tab = 'characters' | 'bank' | 'crafting' | 'runewords' | 'features'
 
 function formatWhen(epochSecs: number): string {
   return new Date(epochSecs * 1000).toLocaleString()
@@ -567,6 +569,7 @@ const [enableCharacterEditor, setEnableCharacterEditor] = useState(() => localSt
               [
                 ['characters', 'Characters'],
                 ['bank', 'Bank'],
+                ['crafting', 'Crafting'],
                 ['runewords', 'Recipes'],
                 ['features', 'Features'],
               ] as const
@@ -1099,13 +1102,19 @@ const [enableCharacterEditor, setEnableCharacterEditor] = useState(() => localSt
                   <button onClick={() => setSelectedBankIds(new Set())} disabled={selectedBankIds.size === 0} className="rounded border border-neutral-700 px-3 py-2 text-xs text-gray-300 hover:bg-neutral-800 disabled:opacity-40">
                     Clear selection
                   </button>
-                  <select value={transferCharacterPath} onChange={(e) => setTransferCharacterPath(e.target.value)} className="min-w-44 max-w-64 bg-neutral-800 border border-neutral-700 rounded px-3 py-2 text-sm text-white">
-                    {characters.length === 0 ? <option value="">No characters found</option> : characters.map((character) => <option key={character.path} value={character.path}>{character.name} · L{character.level}</option>)}
-                  </select>
-                  <select value={transferDestination} onChange={(e) => setTransferDestination(e.target.value as 'inventory' | 'stash')} className="bg-neutral-800 border border-neutral-700 rounded px-3 py-2 text-sm text-white">
-                    <option value="stash">Personal stash</option>
-                    <option value="inventory">Inventory</option>
-                  </select>
+                  <SearchableSelect
+                    options={characters.length === 0 ? [{ value: '', label: 'No characters found' }] : characters.map((character) => ({ value: character.path, label: `${character.name} · L${character.level}` }))}
+                    value={transferCharacterPath}
+                    onChange={setTransferCharacterPath}
+                    className="min-w-44 max-w-64"
+                    ariaLabel="Transfer character"
+                  />
+                  <SearchableSelect
+                    options={[{ value: 'stash', label: 'Personal stash' }, { value: 'inventory', label: 'Inventory' }]}
+                    value={transferDestination}
+                    onChange={(value) => setTransferDestination(value as 'inventory' | 'stash')}
+                    ariaLabel="Destination"
+                  />
                   <button onClick={() => void handleExportSelected()} disabled={selectedBankIds.size === 0 || !transferCharacterPath || loading || savesReadOnly} title={savesReadOnly ? 'Quit Diablo II before transferring items to a character' : undefined} className="rounded bg-red-800 px-3 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-40">
                     {loading ? 'Transferring…' : 'Transfer selected'}
                   </button>
@@ -1140,29 +1149,46 @@ const [enableCharacterEditor, setEnableCharacterEditor] = useState(() => localSt
                   className="bg-neutral-800 border border-neutral-700 rounded px-3 py-2 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-red-700"
                 />
                 <AffixFilter value={bankAffixFilter} options={bankAffixOptions} onChange={setBankAffixFilter} />
-                <select value={bankTypeFilter} onChange={(e) => setBankTypeFilter(e.target.value)} className="bg-neutral-800 border border-neutral-700 rounded px-3 py-2 text-sm text-white">
-                  <option value="">All item types</option>
-                  {bankTypes.map((type) => <option key={type} value={type}>{type}</option>)}
-                </select>
-                <select value={bankClassFilter} onChange={(e) => setBankClassFilter(e.target.value)} className="bg-neutral-800 border border-neutral-700 rounded px-3 py-2 text-sm text-white">
-                  <option value="">All class requirements</option>
-                  {bankClasses.map((classReq) => <option key={classReq} value={classReq}>{classReq}</option>)}
-                </select>
-                <select value={bankRarityFilter} onChange={(e) => setBankRarityFilter(e.target.value)} className="bg-neutral-800 border border-neutral-700 rounded px-3 py-2 text-sm text-white">
-                  <option value="">All rarities</option>
-                  {bankRarities.map((rarity) => <option key={rarity} value={rarity}>{rarity}</option>)}
-                </select>
-                <select value={bankTransferFilter} onChange={(e) => setBankTransferFilter(e.target.value as typeof bankTransferFilter)} className="bg-neutral-800 border border-neutral-700 rounded px-3 py-2 text-sm text-white">
-                  <option value="all">Include transfer history</option>
-                  <option value="available">Available to transfer</option>
-                  <option value="transferred">Already transferred</option>
-                </select>
-                <select value={bankMatchFilter} onChange={(e) => setBankMatchFilter(e.target.value as typeof bankMatchFilter)} className="bg-neutral-800 border border-neutral-700 rounded px-3 py-2 text-sm text-white" disabled={!matchCharacter}>
-                  <option value="all">All compatibility states</option>
-                  <option value="usable">Usable by {matchCharacter?.name ?? 'character'}</option>
-                  <option value="unusable">Does not meet requirements</option>
-                  <option value="unknown">Requirements unknown</option>
-                </select>
+                <SearchableSelect
+                  options={[{ value: '', label: 'All item types' }, ...bankTypes.map((type) => ({ value: type, label: type }))]}
+                  value={bankTypeFilter}
+                  onChange={setBankTypeFilter}
+                  ariaLabel="Item type"
+                />
+                <SearchableSelect
+                  options={[{ value: '', label: 'All class requirements' }, ...bankClasses.map((classReq) => ({ value: classReq, label: classReq }))]}
+                  value={bankClassFilter}
+                  onChange={setBankClassFilter}
+                  ariaLabel="Class requirement"
+                />
+                <SearchableSelect
+                  options={[{ value: '', label: 'All rarities' }, ...bankRarities.map((rarity) => ({ value: rarity, label: rarity }))]}
+                  value={bankRarityFilter}
+                  onChange={setBankRarityFilter}
+                  ariaLabel="Rarity"
+                />
+                <SearchableSelect
+                  options={[
+                    { value: 'all', label: 'Include transfer history' },
+                    { value: 'available', label: 'Available to transfer' },
+                    { value: 'transferred', label: 'Already transferred' },
+                  ]}
+                  value={bankTransferFilter}
+                  onChange={(value) => setBankTransferFilter(value as typeof bankTransferFilter)}
+                  ariaLabel="Transfer state"
+                />
+                <SearchableSelect
+                  options={[
+                    { value: 'all', label: 'All compatibility states' },
+                    { value: 'usable', label: `Usable by ${matchCharacter?.name ?? 'character'}` },
+                    { value: 'unusable', label: 'Does not meet requirements' },
+                    { value: 'unknown', label: 'Requirements unknown' },
+                  ]}
+                  value={bankMatchFilter}
+                  onChange={(value) => setBankMatchFilter(value as typeof bankMatchFilter)}
+                  disabled={!matchCharacter}
+                  ariaLabel="Compatibility"
+                />
                 <input
                   type="number"
                   min="0"
@@ -1183,10 +1209,17 @@ const [enableCharacterEditor, setEnableCharacterEditor] = useState(() => localSt
                   onChange={(e) => setMaxLevelFilter(e.target.value)}
                   className="bg-neutral-800 border border-neutral-700 rounded px-3 py-2 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-red-700"
                 />
-                <select value={socketFilter} onChange={(e) => setSocketFilter(e.target.value)} className="bg-neutral-800 border border-neutral-700 rounded px-3 py-2 text-sm text-white">
-                  <option value="">Any socket count</option>
-                  {[...new Set(bankItems.map((item) => item.sockets))].sort((a, b) => a - b).map((count) => <option key={count} value={count}>{count < 0 ? 'Socketed (count unknown)' : `${count} sockets`}</option>)}
-                </select>
+                <SearchableSelect
+                  options={[
+                    { value: '', label: 'Any socket count' },
+                    ...[...new Set(bankItems.map((item) => item.sockets))]
+                      .sort((a, b) => a - b)
+                      .map((count) => ({ value: String(count), label: count < 0 ? 'Socketed (count unknown)' : `${count} sockets` })),
+                  ]}
+                  value={socketFilter}
+                  onChange={setSocketFilter}
+                  ariaLabel="Socket count"
+                />
                 <button type="button" onClick={clearBankFilters} className="rounded border border-neutral-700 px-3 py-2 text-sm text-gray-300 hover:bg-neutral-800">
                   Clear filters
                 </button>
@@ -1300,6 +1333,10 @@ const [enableCharacterEditor, setEnableCharacterEditor] = useState(() => localSt
         </main>
       )}
 
+      {/* Kept mounted so in-progress crafted gear (base, affixes, skills) survives tab switches. */}
+      <div className={tab === 'crafting' ? 'contents' : 'hidden'}>
+        <Crafting />
+      </div>
       {tab === 'runewords' && <Runewords showExtendedRulesets={showExtendedRecipes} />}
       {tab === 'features' && (
         <main className="flex-1 overflow-y-auto bg-neutral-950 p-4 sm:p-6 text-left">

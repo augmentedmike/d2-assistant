@@ -19,6 +19,22 @@ export type CanonicalAffix = {
 }
 
 /**
+ * Skill-tab ids used by the `skilltab` property / `item_addskill_tab` stat layer:
+ * class order (Amazon, Sorceress, Necromancer, Paladin, Barbarian, Druid, Assassin)
+ * × each class's three skill trees. Verified against classic MagicPrefix rows
+ * (skilltab 3 = "Burning"/Fire, 6 = "Hexing"/Curses, 8 = "Graverobber's"/Summoning).
+ */
+export const SKILL_TAB_NAMES = [
+  'Bow and Crossbow Skills', 'Passive and Magic Skills', 'Javelin and Spear Skills',
+  'Fire Skills', 'Lightning Skills', 'Cold Skills',
+  'Curses', 'Poison and Bone Skills', 'Summoning Skills',
+  'Combat Skills', 'Offensive Auras', 'Defensive Auras',
+  'Combat Skills', 'Combat Masteries', 'Warcries',
+  'Summoning Skills', 'Shape Shifting Skills', 'Elemental Skills',
+  'Traps', 'Shadow Disciplines', 'Martial Arts',
+] as const
+
+/**
  * Canonical affix list for Diablo II: Lord of Destruction (classic 1.13).
  * Based on the Diablo Wiki Category:Magical_attribute.
  *
@@ -125,6 +141,8 @@ export const CANONICAL_AFFIXES: CanonicalAffix[] = [
   { label: 'All Skills', statIds: ['item_allskills'] },
   { label: 'Non-Class Skill', statIds: ['item_nonclassskill'] },
   { label: 'Skill Tab', statIds: ['item_addskill_tab'] },
+  // Skill-tab affixes: the stat layer selects the tab, so these match by name.
+  ...[...new Set(SKILL_TAB_NAMES)].map((label) => ({ label, statIds: [] })),
   { label: 'Skill on Attack', statIds: ['item_skillonattack'] },
   { label: 'Skill on Kill', statIds: ['item_skillonkill'] },
   { label: 'Skill on Death', statIds: ['item_skillondeath'] },

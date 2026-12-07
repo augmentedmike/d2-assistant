@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import type { BankItem, CharacterListing } from '../src-ts/lib/tauri'
-import { bankItemDetails, filterBankItems, itemCompatibility, matchesAffixFilterTerm, matchesAffixText, matchesSkillGrant, normalizeAffixName, validateGoldDrafts } from '../src-ts/bankItemPresentation'
+import { bankItemDetails, filterBankItems, formatStoredProperty, itemCompatibility, matchesAffixFilterTerm, matchesAffixText, matchesSkillGrant, normalizeAffixName, validateGoldDrafts } from '../src-ts/bankItemPresentation'
+import { canonicalAffixLabels } from '../src-ts/data/canonical-affixes'
 
 const makeItem = (updates: Partial<BankItem> = {}): BankItem => ({
   id: 1,
@@ -407,5 +408,47 @@ describe('validateGoldDrafts', () => {
     expect(validateGoldDrafts(10, '100001', '0').valid).toBe(false)
     expect(validateGoldDrafts(10, '1.5', '0').valid).toBe(false)
     expect(validateGoldDrafts(10, '0', '2500001').valid).toBe(false)
+  })
+})
+
+describe('skill tab affixes', () => {
+  test('formatStoredProperty names the skill tab from the stat layer', () => {
+    expect(formatStoredProperty('Item Add Skill Tab +3 (layer 3)')).toBe('Item Fire Skills +3')
+    expect(formatStoredProperty('item_addskill_tab +2 (layer 8)')).toBe('Summoning Skills +2')
+    expect(formatStoredProperty('Item Add Skill Tab +1 (layer 0)')).toBe('Item Bow and Crossbow Skills +1')
+  })
+
+  test('names single skills from lines without an Item prefix', () => {
+    expect(formatStoredProperty('item_singleskill +3 (layer 47)')).toBe('Item +3 to Fire Ball')
+    expect(formatStoredProperty('Single Skill +2 (layer 54)')).toBe('Item +2 to Teleport')
+  })
+
+  test('keeps the generic label when the tab layer is unknown', () => {
+    expect(formatStoredProperty('Item Add Skill Tab +1 (layer 99)')).toBe('Item Skill Tab +1 (layer 99)')
+  })
+
+  test('offers each skill tab once as a canonical affix', () => {
+    const labels = canonicalAffixLabels()
+    expect(labels).toContain('Fire Skills')
+    expect(labels).toContain('Summoning Skills')
+    expect(labels.filter((label) => label === 'Combat Skills')).toHaveLength(1)
+  })
+
+  test('filters items by their skill tab', () => {
+    const item = makeItem({
+      id: 30,
+      base_item: 'Sacred Globe',
+      affixes_json: JSON.stringify([
+        'Type: Weapon',
+        'Rarity: Magic',
+        'Item Add Skill Tab +3 (layer 3)',
+      ]),
+    })
+    const filters = {
+      search: '', type: '', class: '', rarity: '', transfer: 'all' as const,
+      compatibility: 'all' as const, minLevel: '', maxLevel: '', sockets: '',
+    }
+    expect(filterBankItems([item], new Map(), { ...filters, affix: ['Fire Skills'] }, undefined)).toEqual([item])
+    expect(filterBankItems([item], new Map(), { ...filters, affix: ['Cold Skills'] }, undefined)).toEqual([])
   })
 })

@@ -1,6 +1,6 @@
 import type { BankItem, CharacterListing } from './lib/tauri'
 import { classicItemIcon } from './itemIcons'
-import { CANONICAL_AFFIXES } from './data/canonical-affixes'
+import { CANONICAL_AFFIXES, SKILL_TAB_NAMES } from './data/canonical-affixes'
 import skillCatalogJson from './data/classic-skills-v96.json'
 
 export type Compatibility = 'usable' | 'unusable' | 'unknown'
@@ -226,11 +226,14 @@ export function formatStoredProperty(value: string): string {
     const [, prefix = '', rawName, amount, suffix] = statMatch
     const name = rawName.toLowerCase().replace(/^item_/, '').replace(/[\s_]/g, '')
     const label = itemStatLabels[name] ?? splitStatIdentifier(name)
-    if (label) value = `${prefix}${label} ${amount}${suffix}`
+    const tabLayer = name === 'addskilltab' ? /\(layer\s+(\d+)\)/.exec(suffix) : null
+    const tabName = tabLayer ? SKILL_TAB_NAMES[Number(tabLayer[1])] : undefined
+    if (tabName) value = `${prefix}${tabName} ${amount}`
+    else if (label) value = `${prefix}${label} ${amount}${suffix}`
   }
 
   return value
-    .replace(/\bItem\s+Single\s*Skill\s+([+-]?\d+)\s+\(layer\s+(\d+)\)/gi, (_match, amount: string, id: string) => {
+    .replace(/\b(?:Item\s+)?Single\s*Skill\s+([+-]?\d+)\s+\(layer\s+(\d+)\)/gi, (_match, amount: string, id: string) => {
       const skill = skillNamesById.get(Number(id))
       return skill ? `Item ${amount} to ${skill}` : `Item Single Skill ${amount} (skill ${id})`
     })

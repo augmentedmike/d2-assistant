@@ -167,15 +167,39 @@ pub fn bank_get_items<R: tauri::Runtime>(
     let items: Vec<BankItem> = stmt
         .query_map([], |row| {
             let item_data: Option<Vec<u8>> = row.get(12)?;
-            let variable_gfx_id = item_data.and_then(|bytes| {
-                Item::read(&mut BitReader::new(&bytes), txt, 96)
-                    .ok()
-                    .and_then(|item| item.variable_gfx_id)
-            });
+            let (variable_gfx_id, affix_lines) = match &item_data {
+                Some(bytes) => match Item::read(&mut BitReader::new(bytes), txt, 96) {
+                    Ok(item) => {
+                        let appraisal = crate::item_knowledge::appraise(&item, 96, txt);
+                        let mut lines = appraisal
+                            .affixes
+                            .iter()
+                            .map(|affix| format!("{}: {}", affix.kind, affix.name))
+                            .collect::<Vec<_>>();
+                        if let Some(named) = &appraisal.named_item {
+                            lines.push(format!("Named: {}", named.name));
+                        }
+                        (item.variable_gfx_id, lines)
+                    }
+                    Err(_) => (None, Vec::new()),
+                },
+                None => (None, Vec::new()),
+            };
+            let mut affixes_json: String = row.get(2)?;
+            if !affix_lines.is_empty()
+                && let Ok(mut values) = serde_json::from_str::<Vec<String>>(&affixes_json)
+            {
+                for line in affix_lines {
+                    if !values.contains(&line) {
+                        values.push(line);
+                    }
+                }
+                affixes_json = serde_json::to_string(&values).unwrap_or(affixes_json);
+            }
             Ok(BankItem {
                 id: row.get(0)?,
                 base_item: row.get(1)?,
-                affixes_json: row.get(2)?,
+                affixes_json,
                 level_req: row.get(3)?,
                 class_req: row.get(4)?,
                 sockets: row.get(5)?,
@@ -2032,6 +2056,30 @@ mod tests {
         assert_ne!(
             fingerprint,
             item_selection_fingerprint(&recoded, txt, 96).unwrap()
+        );
+    }
+
+    #[test]
+    fn bank_get_items_adds_affix_names_from_stored_item_data() {
+        let (_app, handle) = mock_handle();
+        let dir = TempDir::new("bank-affix-names");
+        let _guard = DataDirGuard::set(dir.path());
+        let conn = open_app_db(&handle).unwrap();
+        let mut item = test_item("cap", 7);
+        item.quality = ItemQuality::Magic;
+        item.quality_data = Some(::d2s::QualityData::Magic {
+            prefix: 48, // Glimmering
+            suffix: 0,
+        });
+        item.flags |= ::d2s::ItemFlags::IDENTIFIED;
+        insert_bank_item(&conn, "test:affix-names", &item_record(&item));
+
+        let items = bank_get_items(handle).unwrap();
+
+        assert!(
+            items[0].affixes_json.contains("Glimmering"),
+            "existing records should expose decoded affix names: {}",
+            items[0].affixes_json
         );
     }
 }

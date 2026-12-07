@@ -103,35 +103,38 @@ fn number(value: &str) -> Option<u16> {
     value.parse().ok()
 }
 
-fn affix_at(table: &str, id: usize, kind: &'static str) -> Option<AffixKnowledge> {
-    let (headers, rows) = table_rows(table)?;
-    let row = rows.into_iter().find(|(index, _)| *index == id)?.1;
-    let name = field(&row, column(&headers, &["Name"]));
+fn affix_from_row(
+    headers: &[&str],
+    row: &[&str],
+    id: usize,
+    kind: &'static str,
+) -> Option<AffixKnowledge> {
+    let name = field(row, column(headers, &["Name"]));
     if name.is_empty() {
         return None;
     }
 
     let mut properties = Vec::new();
     for slot in 1..=3 {
-        let code = field(&row, column(&headers, &[&format!("mod{slot}code")]));
+        let code = field(row, column(headers, &[&format!("mod{slot}code")]));
         if code.is_empty() {
             continue;
         }
         properties.push(AffixProperty {
             code: code.to_string(),
-            parameter: field(&row, column(&headers, &[&format!("mod{slot}param")]))
+            parameter: field(row, column(headers, &[&format!("mod{slot}param")]))
                 .parse()
                 .ok(),
-            minimum: field(&row, column(&headers, &[&format!("mod{slot}min")]))
+            minimum: field(row, column(headers, &[&format!("mod{slot}min")]))
                 .parse()
                 .ok(),
-            maximum: field(&row, column(&headers, &[&format!("mod{slot}max")]))
+            maximum: field(row, column(headers, &[&format!("mod{slot}max")]))
                 .parse()
                 .ok(),
         });
     }
     let item_types = (1..=7)
-        .map(|slot| field(&row, column(&headers, &[&format!("itype{slot}")])))
+        .map(|slot| field(row, column(headers, &[&format!("itype{slot}")])))
         .filter(|value| !value.is_empty())
         .map(str::to_string)
         .collect();
@@ -140,21 +143,68 @@ fn affix_at(table: &str, id: usize, kind: &'static str) -> Option<AffixKnowledge
         id,
         kind,
         name: name.to_string(),
-        level: number(field(&row, column(&headers, &["level"]))),
-        max_level: number(field(&row, column(&headers, &["maxlevel"]))),
-        required_level: number(field(&row, column(&headers, &["levelreq"]))),
-        group: number(field(&row, column(&headers, &["group"]))),
+        level: number(field(row, column(headers, &["level"]))),
+        max_level: number(field(row, column(headers, &["maxlevel"]))),
+        required_level: number(field(row, column(headers, &["levelreq"]))),
+        group: number(field(row, column(headers, &["group"]))),
         item_types,
         properties,
     })
 }
 
+type AffixTable = Vec<Option<AffixKnowledge>>;
+
+/// Parse an affix table once; rows keep their file index so ids stay stable.
+fn affix_table(
+    table: &str,
+    kind: &'static str,
+    cache: &'static OnceLock<AffixTable>,
+) -> &'static [Option<AffixKnowledge>] {
+    cache.get_or_init(|| {
+        let Some((headers, rows)) = table_rows(table) else {
+            return Vec::new();
+        };
+        rows.into_iter()
+            .map(|(index, row)| affix_from_row(&headers, &row, index, kind))
+            .collect()
+    })
+}
+
+static MAGIC_PREFIX_TABLE: OnceLock<AffixTable> = OnceLock::new();
+static MAGIC_SUFFIX_TABLE: OnceLock<AffixTable> = OnceLock::new();
+
 pub(crate) fn magic_prefix(id: u16) -> Option<AffixKnowledge> {
-    affix_at(MAGIC_PREFIX, usize::from(id), "Prefix")
+    affix_table(MAGIC_PREFIX, "Prefix", &MAGIC_PREFIX_TABLE)
+        .get(usize::from(id))?
+        .clone()
 }
 
 pub(crate) fn magic_suffix(id: u16) -> Option<AffixKnowledge> {
-    affix_at(MAGIC_SUFFIX, usize::from(id), "Suffix")
+    affix_table(MAGIC_SUFFIX, "Suffix", &MAGIC_SUFFIX_TABLE)
+        .get(usize::from(id))?
+        .clone()
+}
+
+pub(crate) fn visit_magic_prefixes(mut visit: impl FnMut(u16, &AffixKnowledge)) {
+    for (id, affix) in affix_table(MAGIC_PREFIX, "Prefix", &MAGIC_PREFIX_TABLE)
+        .iter()
+        .enumerate()
+    {
+        if let Some(affix) = affix {
+            visit(id as u16, affix);
+        }
+    }
+}
+
+pub(crate) fn visit_magic_suffixes(mut visit: impl FnMut(u16, &AffixKnowledge)) {
+    for (id, affix) in affix_table(MAGIC_SUFFIX, "Suffix", &MAGIC_SUFFIX_TABLE)
+        .iter()
+        .enumerate()
+    {
+        if let Some(affix) = affix {
+            visit(id as u16, affix);
+        }
+    }
 }
 
 pub(crate) fn named_unique(id: u16) -> Option<NamedItemKnowledge> {
@@ -345,7 +395,7 @@ fn stat_name(id: u16, version: u32, txt: &::d2s::TxtData) -> Option<String> {
         .map(|line| line.split('\t').next().unwrap_or("").trim().to_string())
 }
 
-fn property_stat_ids(code: &str) -> Vec<(u16, bool)> {
+pub(crate) fn property_stat_ids(code: &str) -> Vec<(u16, bool)> {
     let Some((headers, rows)) = table_rows(PROPERTIES) else {
         return Vec::new();
     };
@@ -781,5 +831,31 @@ mod tests {
         let appraisal = appraise(&charm, 96, txt);
         assert!(appraisal.affixes.is_empty());
         assert!(appraisal.named_item.is_none());
+    }
+
+    #[test]
+    fn visiting_all_prefixes_matches_direct_lookups() {
+        let mut ids = Vec::new();
+        visit_magic_prefixes(|id, affix| {
+            ids.push(id);
+            assert_eq!(affix.id, id as usize);
+        });
+        assert!(ids.len() > 600, "classic prefix table is large");
+        assert!(ids.contains(&1));
+        assert_eq!(magic_prefix(1).unwrap().name, "Sturdy");
+        assert!(magic_prefix(u16::MAX).is_none());
+    }
+
+    #[test]
+    fn visiting_all_suffixes_uses_the_same_table_as_direct_lookups() {
+        let mut first = None;
+        visit_magic_suffixes(|id, affix| {
+            if first.is_none() {
+                first = Some((id, affix.name.clone()));
+            }
+        });
+        let (id, name) = first.unwrap();
+        assert_eq!(magic_suffix(id).unwrap().name, name);
+        assert!(magic_suffix(u16::MAX).is_none());
     }
 }

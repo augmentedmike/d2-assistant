@@ -1,6 +1,6 @@
 # D2 Assistant project site
 
-Static product overview and quick-start/help page for the public D2 Assistant repository. It has no build step, analytics, cookies, APIs, or server functions. Download, source, contribution, and star links go directly to GitHub.
+Static product overview, crafting guide, and quick-start/help pages for the public D2 Assistant repository. It has no build step, analytics, cookies, APIs, or server functions. Download, source, contribution, and star links go directly to GitHub.
 
 Live site: https://d2-assistant.pages.dev/
 

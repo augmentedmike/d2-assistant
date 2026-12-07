@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-07
+
+- Added the Crafting tab: build offline test gear from any classic weapon, armor, or jewelry base with normal, magic, or rare quality, magic affixes, specific skill bonuses (for example +3 Fire Ball), sockets, and an ethereal toggle. Crafted records are validated by an encode/decode round trip, stored in the shared bank with full item data, and labeled as crafted test items.
+- Added skill bonuses to crafted items through `item_singleskill` stats, with validation for unknown skills, level bounds, and duplicates.
+- Consolidated every dropdown into one fuzzy-search select component, with keyboard navigation, across the bank filters, runeword filters, and the crafting screen.
+- Named skill-tab affixes by their real tab (Fire Skills, Curses, Warcries, …) and added every tab to the affix filter.
+- Named single-skill lines by skill (for example +3 to Fire Ball) and kept the skill id in stored metadata so search and display stay accurate.
+- Fixed set-item appraisal metadata by reading the base code from SetItems.txt's `item` column.
+- Recognized classic skull codes (skc/skf/sku/skl/skz) as gems.
+- Added a dedicated crafting guide page to the product site and updated the main page feature list and metadata.
+- The GitHub star prompt now appears on every fourth app open until the star is acknowledged; Later resets the counter. Scoped the opener URL permission and allowed window close so its buttons work.
+- Expanded automated coverage across the TypeScript presentation/filter logic and the Rust parsers, bank, database, and Tauri command layer, including a mock-runtime harness that redirects app data to temp directories.
+
 ## 0.4.1 — 2026-12-05
 
 - Fixed set-item appraisal metadata: the base item code now resolves from SetItems.txt's `item` column instead of only `code`.

@@ -1,5 +1,6 @@
 mod bank;
 mod bank_commands;
+mod crafting;
 mod d2s;
 pub mod d2x;
 mod database;
@@ -13,6 +14,7 @@ use bank_commands::{
     bank_export_items, bank_find_duplicates, bank_get_items, bank_import_stash_items,
     character_delete_storage_items, character_storage_items,
 };
+use crafting::{craft_item, crafting_options};
 use d2s::{CharacterData, parse_d2s};
 use d2x::{StashData, parse_d2x};
 use database::{
@@ -990,6 +992,8 @@ pub fn run() {
             bank_deposit_character_items,
             character_delete_storage_items,
             bank_export_items,
+            crafting_options,
+            craft_item,
         ])
         .run(tauri::generate_context!())
         .expect("error while building tauri application");
